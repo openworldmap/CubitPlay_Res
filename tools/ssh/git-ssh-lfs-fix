@@ -1,0 +1,53 @@
+#!/bin/bash
+# git-lfs SSH wrapper for the OpenWorldMap account
+#
+# 两个职责：
+#
+# 1) 注入正确的 SSH 身份
+#    直接用 `ssh://git@github.com/...` 时，ssh 会挑默认 key（可能是别的账户），
+#    导致 "Repository not found"。这里强制指定 OpenWorldMap 的 key。
+#    （等价于使用 ~/.ssh/config 里的 Host openworldmap-github 别名。）
+#
+# 2) 修正 git-lfs 传给 git-lfs-authenticate 的 repo 参数
+#    git-lfs 发出:  git-lfs-authenticate '/<owner>/<repo>.git' <op>
+#    GitHub 期望:   git-lfs-authenticate '<owner>/<repo>' <op>
+#    不匹配时 GitHub 返回 {"auth_status":"bad_permissions","body":"Repository not found."}
+#
+# 只拦截 git-lfs-authenticate；git-upload-pack / git-receive-pack 原样透传。
+REAL_SSH=/usr/bin/ssh
+KEY="$HOME/.ssh/id_ed25519_openworldmap_github"
+SSH_OPTS=(-i "$KEY" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new)
+
+# 逐参数扫描
+declare -a ARGS=("$@")
+CMD_INDEX=-1
+for i in "${!ARGS[@]}"; do
+  case "${ARGS[$i]}" in
+    git-lfs-authenticate|*"git-lfs-authenticate "*) CMD_INDEX=$i; break ;;
+  esac
+done
+
+if [ "$CMD_INDEX" -lt 0 ]; then
+  exec "$REAL_SSH" "${SSH_OPTS[@]}" "$@"
+fi
+
+REPO=""; OP=""
+if [ "${ARGS[$CMD_INDEX]}" = "git-lfs-authenticate" ]; then
+  REPO="${ARGS[$((CMD_INDEX+1))]:-}"
+  OP="${ARGS[$((CMD_INDEX+2))]:-}"
+else
+  inner="${ARGS[$CMD_INDEX]}"
+  # shellcheck disable=SC2086
+  set -- $inner
+  REPO="${2:-}"; OP="${3:-}"
+fi
+
+if [ -z "$REPO" ]; then
+  exec "$REAL_SSH" "${SSH_OPTS[@]}" "${ARGS[@]}"
+fi
+
+repo="${REPO#/}"
+repo="${repo%.git}"
+
+exec "$REAL_SSH" "${SSH_OPTS[@]}" -T git@github.com \
+     git-lfs-authenticate "$repo" "$OP"

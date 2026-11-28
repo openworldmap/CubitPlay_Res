@@ -149,6 +149,23 @@ git lfs pull          # 还原该目录下的 LFS 对象
 > **不要**把「文件仍是 133 字节的 LFS 指针」误判为资产损坏 —— 那是没下载完。
 > 本仓校验器 E 组会明确报出 `仍是 LFS 指针（未 checkout 还原）`。
 
+### ⚠️ 私有仓的 LFS 认证（重要）
+
+GitHub 的 LFS 服务在 SSH 上可用（`git-lfs-authenticate`），但 git-lfs 3.x 与 GitHub
+之间有两处不兼容，会让推送**静默失败**（报 `Uploading 100% done` 但对象其实没上传）：
+
+1. git-lfs 拼出的 repo 参数带前导 `/` 和 `.git` 后缀，GitHub 认不出 → `Repository not found`
+2. `ssh://git@github.com` 在多账户机器上会挑错 SSH key → `Repository not found`
+
+本仓提供适配器 [`tools/ssh/git-ssh-lfs-fix`](tools/ssh/README.md) 一次解决两者：
+
+```bash
+GIT_SSH_COMMAND=./tools/ssh/git-ssh-lfs-fix \
+  git clone ssh://git@github.com/openworldmap/CubitPlay_Res.git
+```
+
+详见 [`tools/ssh/README.md`](tools/ssh/README.md)。
+
 ---
 
 ## 校验器做了什么
