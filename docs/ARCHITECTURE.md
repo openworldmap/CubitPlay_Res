@@ -43,17 +43,35 @@ CubitPlay_Res/
 ├── catalog/
 │   ├── index.json                # 全量资产索引（由 tools/build_catalog.py 生成）
 │   └── schemas/
-│       ├── asset-manifest.schema.json
-│       └── catalog.schema.json
+│       └── asset-manifest.schema.json   # manifest 契约的机器可读定义
 │
 ├── tools/
 │   ├── build_catalog.py          # 扫描 assets/ 生成 catalog/index.json
-│   ├── validate.py               # 校验：manifest schema + 引用完整性 + LFS 指针检查
-│   └── requirements.txt          # （空/仅可选依赖）
+│   ├── validate.py               # 校验器：7 组检查（结构/Schema/引用/校验和/LFS/许可/卫生）
+│   ├── test_mutations.py         # 校验器的变异测试 —— 证明断言不是恒真
+│   └── requirements.txt          # 空依赖声明（工具链刻意零第三方依赖）
 │
 └── .github/workflows/
-    └── validate.yml              # CI：每次 push/PR 跑 validate.py
+    └── validate.yml              # CI：每次 push/PR 跑 validate.py + 变异测试 + JSON 检查
 ```
+
+### 二进制资产走 Git LFS
+
+| 项 | 规则 |
+|---|---|
+| 追踪方式 | `.gitattributes` 按扩展名声明（`*.vrm` `*.blend` `*.png` … → `filter=lfs`） |
+| 阈值 | **8 MB** —— 超过必须走 LFS（校验器 E 组强制） |
+| 硬阻塞 | GitHub 单文件 >50 MB 无法入库；本仓校验器会直接报错 |
+| 文本例外 | `*.md` `*.json` `*.yml` `*.py` `*.sh` 显式 `-filter -diff` —— 保持可读可 diff |
+| 检出校验 | 校验器检测「仍是 LFS 指针未还原」并报错（`git lfs pull` 可修） |
+
+**为什么用 LFS 而不是直接入库**：33 MB 的 VRM 直接进普通 git，会让每次 clone
+（哪怕只改一行文档）都拖 60 MB 历史。LFS 把大 blob 存到专门的存储，
+git 历史里只留一个 130 字节的指针。
+
+**`.gitattributes` 的书写顺序有讲究**：gitattributes 遵循「后出现的规则覆盖先出现的」，
+所以本文件按「先声明通用，再声明例外」组织，**每个扩展名只在一处被完整定义**，
+避免重复声明互相覆盖。
 
 ### 目录命名规范
 
@@ -176,12 +194,26 @@ python3 tools/validate.py --strict   # 额外要求 warnings 归零
 | A 结构 | 每个 `assets/*/` 有 manifest.json / LICENSE / NOTICE.md / README.md / files/ |
 | B Schema | manifest.json 通过 JSON Schema 校验（内置轻量校验器，无需 `jsonschema`） |
 | C 引用完整性 | manifest 里每个 `path` 文件真实存在；每个 `files/previews` 路径可解析；`licenseFile` / `noticeFile` 存在 |
-| D 校验和 | 重新计算每个文件的 checksum 并与 manifest 比对 |
-| E LFS | 大文件（默认 >8MB）必须是 LFS 指针；LFS 指针文件在 checkout 后必须还原为真实内容 |
-| F 许可 | `commercialUse` 与 SPDX 家族一致（NC ⇒ 禁商用）；`attributionRequired` 时 credits 非空 |
-| G 目录卫生 | 无超大普通文件（>50MB 未走 LFS）、无临时文件、无密钥形态字符串 |
+| D 校验和 | 重新计算每个文件的 size 与 checksum 并与 manifest 比对 |
+| E LFS | 大文件（≥8MB）必须声明 `lfs: true`；检出后不得**仍是** LFS 指针（未 `git lfs pull`） |
+| F 许可 | `commercialUse` 与 SPDX 家族一致（NC ⇒ 禁商用）；`attributionRequired` 时 credits 与 attributionText 非空 |
+| G 目录卫生 | 无超大普通文件（>50MB 未走 LFS）、无临时/隐藏文件、无密钥形态字符串 |
 
-### 5.2 `tools/build_catalog.py` —— 生成消费端索引
+### 5.2 `tools/test_mutations.py` —— 证明断言不是恒真
+
+一个永远返回 true 的断言等于没有断言。本脚本对仓库副本注入 18 类故障，
+验证校验器**确实**报错；再修复，验证**确实**恢复全绿。
+
+```bash
+python3 tools/test_mutations.py    # 39 项断言，期望全部 PASS
+```
+
+覆盖的变异：删必填字段、slug 不一致、篡改 checksum / size、引用不存在的文件、
+目录穿越、NC 却标可商用、要求署名但 credits 为空、大文件标 lfs=false、
+缺 LICENSE / NOTICE.md、坏 JSON、混入临时文件、混入密钥、未知许可、
+enum 值非法、slug 命名违规、preview 指向不存在文件。
+
+### 5.3 `tools/build_catalog.py` —— 生成消费端索引
 
 ```bash
 python3 tools/build_catalog.py           # 写 catalog/index.json
@@ -190,11 +222,18 @@ python3 tools/build_catalog.py --check   # CI 用：索引与实际不一致则�
 
 `catalog/index.json` 是**生成物**，不手改。CI 校验它与 `assets/` 同步。
 
-### 5.3 CI
+### 5.4 CI
 
-`.github/workflows/validate.yml`：push / PR 触发，装 git-lfs 后跑
-`validate.py --strict` + `build_catalog.py --check`。这一步是本仓**防腐化的核心** ——
-它保证「manifest 说的」和「仓库里有的」永远一致。
+`.github/workflows/validate.yml`：push / PR 触发，三个 job：
+
+| Job | 作用 |
+|---|---|
+| `validate` | `validate.py --strict` + `build_catalog.py --check` + LFS 还原检查 + 工作区干净检查 |
+| `mutation-test` | `tools/test_mutations.py` —— 防止校验器退化成恒真断言 |
+| `json-lint` | 所有 `.json` 可解析 |
+
+`validate` job 是本仓**防腐化的核心** —— 它保证「manifest 说的」和「仓库里有的」
+永远一致。`mutation-test` 保证**校验器本身**不退化。
 
 ## 六、许可政策
 

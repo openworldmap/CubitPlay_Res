@@ -148,12 +148,16 @@ NC 标成可商用、混入密钥等）全部能被检出，修复后全部恢�
 
 ## CI
 
-`.github/workflows/validate.yml` 在 push / PR 时自动运行：
+`.github/workflows/validate.yml` 在 push / PR 时自动跑三个 job：
 
-1. `tools/validate.py --strict` —— 警告也视为失败
-2. `tools/build_catalog.py --check` —— 索引必须与 `assets/` 同步
+| Job | 作用 |
+|---|---|
+| `validate` | `tools/validate.py --strict`（警告也视为失败）+ `tools/build_catalog.py --check`（索引必须与 `assets/` 同步）+ LFS 还原检查 + 工作区干净检查 |
+| `mutation-test` | `tools/test_mutations.py` —— 防止校验器退化成恒真断言 |
+| `json-lint` | 所有 `.json` 可解析 |
 
-**这一步是本仓防腐化的核心** —— 它保证「manifest 说的」和「仓库里有的」永远一致。
+**`validate` 是本仓防腐化的核心** —— 它保证「manifest 说的」和「仓库里有的」永远一致。
+**`mutation-test` 保证校验器本身不退化** —— 一个永远返回 true 的断言等于没有断言。
 
 ---
 
