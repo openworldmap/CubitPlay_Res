@@ -137,6 +137,18 @@ git lfs pull          # 还原该目录下的 LFS 对象
 
 **注意**：`git lfs pull` 需网络带宽 ≈ 资产体积（当前单个资产 33.6 MB）。
 
+> ⚠️ **带宽提示**：实测从 GitHub 拉 LFS 对象（62 MB）在本机出口只有 ~6–30 KB/s，
+> 需要数十分钟。若 clone 卡住或超时，改用：
+>
+> ```bash
+> GIT_LFS_SKIP_SMUDGE=1 git clone <url>      # 先只取 git 树，秒级完成
+> cd <repo> && git lfs fetch --all origin    # 再拉 LFS 对象
+> git lfs checkout                          # 还原到工作区
+> ```
+>
+> **不要**把「文件仍是 133 字节的 LFS 指针」误判为资产损坏 —— 那是没下载完。
+> 本仓校验器 E 组会明确报出 `仍是 LFS 指针（未 checkout 还原）`。
+
 ---
 
 ## 校验器做了什么
