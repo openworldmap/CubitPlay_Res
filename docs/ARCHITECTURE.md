@@ -276,7 +276,24 @@ python3 tools/build_catalog.py --check   # CI 用：索引与实际不一致则�
 - **与上游兼容**：manifest 记录 `source.repository` + `source.path` + `retrieved`，
   任何人都能溯源复核。
 
-## 九、命名与元数据一致性
+## 九、仓库可见性与消费端认证
+
+| 项 | 当前状态 | 影响 |
+|---|---|---|
+| 仓库可见性 | **private**（GitHub 用户 `openworldmap` 名下） | 匿名 API / raw 访问返回 404，消费端必须带认证 |
+| 消费端拉取 | SSH key（`openworldmap-github` 别名）或 HTTPS + PAT | 需在部署侧配置凭据 |
+| 索引读取 | `catalog/index.json` 走 raw URL + `Authorization` 头 | 小体积，无需 clone 整个仓 |
+
+**设计意图**：资源仓在「资产未定稿」阶段保持 private，避免半成品资产被外部引用。
+转 public 只需改仓库设置 —— 消费端代码若已按「带认证」写，公开后依然可用
+（多余的认证头不会被拒）。
+
+⚠️ **private 仓的 LFS 流量会计入账户配额**，且 GitHub 对单仓 LFS 存储有上限。
+资产量增长后应评估是否转 public 或迁移 LFS 存储。
+
+---
+
+## 十、命名与元数据一致性
 
 本仓遵循 `.editorconfig`（UTF-8 / LF / 末尾换行 / 缩进 2 空格），与上游
 `AgentSync` 的知识库风格保持一致，便于同生态工具链处理。

@@ -87,11 +87,20 @@ CubitPlay_Res/
 
 ### 1. 拉索引，不拉资产
 
-大部分消费端只需要知道「有什么资产、什么许可、多大」：
+大部分消费端只需要知道「有什么资产、什么许可、多大」—— 读 `catalog/index.json` 即可，
+不必下载几十 MB 的模型本体。
 
 ```bash
-curl -sL https://raw.githubusercontent.com/openworldmap/CubitPlay_Res/main/catalog/index.json
+# 仓库为 private 时需带认证（PAT 或 GitHub CLI）
+gh auth token > /tmp/tok
+curl -sL -H "Authorization: Bearer $(cat /tmp/tok)" \
+  https://raw.githubusercontent.com/openworldmap/CubitPlay_Res/main/catalog/index.json
+
+# 或用已配置 SSH key 的机器直接 clone
+git clone git@openworldmap-github:openworldmap/CubitPlay_Res.git
 ```
+
+> 本仓当前为 **private**。若后续转 public，上述 curl 可去掉认证头。
 
 ### 2. 商用 gate（重要）
 
@@ -118,12 +127,15 @@ for (const asset of catalog.assets) {
 ### 3. 按需取单个资产
 
 ```bash
-# 只下载一个资产目录
-git clone --filter=blob:none --sparse git@openworldmap-github:openworldmap/CubitPlay_Res.git
+# 只下载一个资产目录（--filter + --sparse 让 clone 不拖全部 LFS 对象）
+git clone --filter=blob:none --sparse \
+  git@openworldmap-github:openworldmap/CubitPlay_Res.git
 cd CubitPlay_Res
 git sparse-checkout set assets/deepseek-chan
-git lfs pull
+git lfs pull          # 还原该目录下的 LFS 对象
 ```
+
+**注意**：`git lfs pull` 需网络带宽 ≈ 资产体积（当前单个资产 33.6 MB）。
 
 ---
 
