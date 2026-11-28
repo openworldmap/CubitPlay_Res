@@ -1,0 +1,25 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ── 工具产物 ──
+catalog/index.json.tmp
+*.tmp
+*.bak
+*.log
+
+# ── LFS 本地缓存（不应入库）──
+.lfs/
+
+# ── 编辑器 / 系统 ──
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# ── 本地覆盖 ──
+*.local.json
+.env

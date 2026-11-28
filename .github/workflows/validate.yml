@@ -1,0 +1,105 @@
+name: validate
+
+# ─────────────────────────────────────────────────────────────────────
+# CubitPlay_Res CI
+#
+# 目标：保证「manifest 说的」与「仓库里有的」永远一致。
+# 这是资源仓防腐化的核心 —— 契约与素材分离的仓库最容易腐化。
+# ─────────────────────────────────────────────────────────────────────
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: 结构 / Schema / 校验和 / 许可
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 校验仓库
+        run: python3 tools/validate.py --strict
+
+      - name: 检查索引同步
+        run: python3 tools/build_catalog.py --check
+
+      - name: 确认 LFS 已还原
+        run: |
+          if git lfs ls-files | grep -q .; then
+            echo "检测到 LFS 文件，检查是否有未还原的指针："
+            if grep -rl 'version https://git-lfs.github.com/spec/v1' assets/ 2>/dev/null; then
+              echo "::error::存在未还原的 LFS 指针文件"
+              exit 1
+            fi
+          fi
+          echo "LFS 状态正常"
+
+      - name: 确认工作区干净（索引生成物未被手改）
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::工作区不干净，catalog/index.json 可能被手改"
+            git status --porcelain
+            git diff
+            exit 1
+          fi
+          echo "工作区干净"
+
+  mutation-test:
+    name: 校验器变异测试
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 变异测试（断言有效性）
+        run: |
+          python3 tools/test_mutations.py
+
+  json-lint:
+    name: JSON 语法检查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: 校验所有 JSON 均可解析
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          from pathlib import Path
+          bad = 0
+          for p in sorted(Path('.').rglob('*.json')):
+              if '.git/' in str(p):
+                  continue
+              try:
+                  json.loads(p.read_text(encoding='utf-8'))
+                  print(f"  OK  {p}")
+              except Exception as e:
+                  print(f"FAIL  {p}: {e}")
+                  bad += 1
+          print()
+          print(f"JSON 解析：失败 {bad}")
+          sys.exit(1 if bad else 0)
+          PY

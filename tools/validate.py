@@ -1,0 +1,505 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""CubitPlay_Res 仓库校验器
+
+用法：
+    python3 tools/validate.py            # 校验当前仓
+    python3 tools/validate.py --strict   # 额外要求 warnings 归零
+    python3 tools/validate.py --asset deepseek-chan   # 只校验单个资产
+
+设计约束：
+  * 零第三方依赖 —— 只用 Python 标准库，保证在任何裸 Python 环境可跑
+  * 退出码：0 = 通过；1 = 有 error；2 = 用法错误
+
+检查组：
+  A 结构      每个资产目录的必备文件
+  B Schema    manifest.json 通过 JSON Schema 校验（内置轻量校验器）
+  C 引用完整性 manifest 里引用的路径真实存在
+  D 校验和    重新计算文件 checksum 并比对
+  E LFS       大文件走 LFS；LFS 指针已还原为真实内容
+  F 许可      SPDX 与 commercialUse / attribution 一致性
+  G 目录卫生  超大普通文件、临时文件、密钥形态字符串
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+ASSETS_DIR = REPO_ROOT / "assets"
+CATALOG_DIR = REPO_ROOT / "catalog"
+SCHEMA_PATH = CATALOG_DIR / "schemas" / "asset-manifest.schema.json"
+
+LFS_THRESHOLD = 8 * 1024 * 1024        # 超过 8MB 必须走 LFS
+GIT_HARD_BLOCK = 50 * 1024 * 1024       # GitHub 单文件硬阻塞
+
+REQUIRED_FILES = ("manifest.json", "LICENSE", "NOTICE.md", "README.md")
+REQUIRED_DIRS = ("files", "preview")
+
+SECRET_PATTERNS = [
+    (re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"), "GitHub token"),
+    (re.compile(r"sk-[A-Za-z0-9]{20,}"), "OpenAI-style API key"),
+    (re.compile(r"AKIA[0-9A-Z]{16}"), "AWS access key id"),
+    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "private key"),
+    (re.compile(r"(?i)\b(password|passwd|secret|api[_-]?key)\s*[:=]\s*['\"][^'\"\s]{8,}['\"]"), "hardcoded secret"),
+]
+
+TEXT_SUFFIXES = {".md", ".json", ".yml", ".yaml", ".txt", ".py", ".sh", ".css", ".js", ".ts"}
+
+
+class Report:
+    """收集并渲染校验结果。"""
+
+    def __init__(self, strict=False):
+        self.errors = []
+        self.warnings = []
+        self.passed = 0
+        self.strict = strict
+        self.groups = {}          # 组名 -> 检查项计数
+        self.group_names = []     # 保持出现顺序
+
+    def _touch(self, group):
+        if group not in self.groups:
+            self.groups[group] = {"ok": 0, "err": 0, "warn": 0}
+            self.group_names.append(group)
+
+    def error(self, group, msg):
+        self._touch(group)
+        self.groups[group]["err"] += 1
+        self.errors.append((group, msg))
+
+    def warn(self, group, msg):
+        self._touch(group)
+        self.groups[group]["warn"] += 1
+        self.warnings.append((group, msg))
+
+    def ok(self, group, msg):
+        self._touch(group)
+        self.groups[group]["ok"] += 1
+        self.passed += 1
+
+    def check(self, group, cond, ok_msg, err_msg, warn_only=False):
+        if cond:
+            self.ok(group, ok_msg)
+            return True
+        if warn_only:
+            self.warn(group, err_msg)
+        else:
+            self.error(group, err_msg)
+        return False
+
+    def render(self):
+        total = self.passed + len(self.errors) + len(self.warnings)
+        lines = []
+        lines.append("=" * 72)
+        lines.append("CubitPlay_Res 校验报告")
+        lines.append("=" * 72)
+        lines.append("")
+        lines.append("── 分组汇总 ──")
+        for g in self.group_names:
+            c = self.groups[g]
+            status = "✅" if c["err"] == 0 and c["warn"] == 0 else (
+                "⚠️" if c["err"] == 0 else "❌")
+            lines.append("  %s %-22s  通过 %2d  失败 %2d  警告 %2d"
+                         % (status, g, c["ok"], c["err"], c["warn"]))
+        lines.append("")
+        lines.append("  合计：通过 %d / 失败 %d / 警告 %d  （共 %d 项）"
+                     % (self.passed, len(self.errors), len(self.warnings), total))
+        lines.append("")
+        if self.errors:
+            lines.append("── ERRORS ──")
+            for g, m in self.errors:
+                lines.append("  [%s] %s" % (g, m))
+            lines.append("")
+        if self.warnings:
+            lines.append("── WARNINGS ──")
+            for g, m in self.warnings:
+                lines.append("  [%s] %s" % (g, m))
+            lines.append("")
+        if not self.errors and not self.warnings:
+            lines.append("  ✅ 全部检查通过，无错误无警告。")
+            lines.append("")
+        lines.append("=" * 72)
+        return "\n".join(lines)
+
+
+# ─────────────────────────── JSON Schema 轻量校验器 ───────────────────────────
+
+def validate_json_schema(instance, schema, path="$"):
+    """返回一个错误消息列表。覆盖 draft-07 的常用子集。
+
+    支持：type / required / properties / additionalProperties / enum / pattern /
+          minimum / maximum / minLength / maxLength / minItems / maxItems /
+          items / uniqueItems / format(uri) / allOf / if-then-else / anyOf
+    不支持：$ref（跨文件）、oneOf、not、dependentRequired —— 本仓 schema 未使用。
+    """
+    errs = []
+    t = schema.get("type")
+    if t:
+        types = t if isinstance(t, list) else [t]
+        if not any(_type_ok(instance, tt) for tt in types):
+            errs.append("%s: 期望类型 %s，实际 %s"
+                        % (path, "/".join(types), type(instance).__name__))
+            return errs  # 类型不对，后面的子校验没意义
+
+    if "enum" in schema and instance not in schema["enum"]:
+        errs.append("%s: 值 %r 不在允许集合 %r" % (path, instance, schema["enum"]))
+
+    if isinstance(instance, str):
+        if "pattern" in schema:
+            pat = schema["pattern"]
+            try:
+                if not re.search(pat, instance):
+                    errs.append("%s: 不匹配正则 %s（值=%r）" % (path, pat, instance[:80]))
+            except re.error as e:
+                errs.append("%s: schema 正则非法 %s (%s)" % (path, pat, e))
+        if "minLength" in schema and len(instance) < schema["minLength"]:
+            errs.append("%s: 长度 %d < 最小 %d" % (path, len(instance), schema["minLength"]))
+        if "maxLength" in schema and len(instance) > schema["maxLength"]:
+            errs.append("%s: 长度 %d > 最大 %d" % (path, len(instance), schema["maxLength"]))
+        if schema.get("format") == "uri" and not re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", instance):
+            errs.append("%s: 不是合法 URI (%r)" % (path, instance[:80]))
+
+    if isinstance(instance, (int, float)) and not isinstance(instance, bool):
+        if "minimum" in schema and instance < schema["minimum"]:
+            errs.append("%s: %s < 最小 %s" % (path, instance, schema["minimum"]))
+        if "maximum" in schema and instance > schema["maximum"]:
+            errs.append("%s: %s > 最大 %s" % (path, instance, schema["maximum"]))
+
+    if isinstance(instance, list):
+        if "minItems" in schema and len(instance) < schema["minItems"]:
+            errs.append("%s: 元素数 %d < 最小 %d" % (path, len(instance), schema["minItems"]))
+        if "maxItems" in schema and len(instance) > schema["maxItems"]:
+            errs.append("%s: 元素数 %d > 最大 %d" % (path, len(instance), schema["maxItems"]))
+        if schema.get("uniqueItems"):
+            seen = [json.dumps(x, sort_keys=True) for x in instance]
+            if len(set(seen)) != len(seen):
+                errs.append("%s: 存在重复元素" % path)
+        if "items" in schema:
+            for i, item in enumerate(instance):
+                errs.extend(validate_json_schema(item, schema["items"], "%s[%d]" % (path, i)))
+
+    if isinstance(instance, dict):
+        for req in schema.get("required", []):
+            if req not in instance:
+                errs.append("%s: 缺少必填字段 %r" % (path, req))
+        props = schema.get("properties", {})
+        for key, val in instance.items():
+            if key in props:
+                errs.extend(validate_json_schema(val, props[key], "%s.%s" % (path, key)))
+            else:
+                ap = schema.get("additionalProperties", True)
+                if ap is False:
+                    errs.append("%s: 不允许的额外字段 %r" % (path, key))
+                elif isinstance(ap, dict):
+                    errs.extend(validate_json_schema(val, ap, "%s.%s" % (path, key)))
+
+    for sub in schema.get("allOf", []):
+        errs.extend(validate_json_schema(instance, sub, path))
+    if "anyOf" in schema:
+        if not any(not validate_json_schema(instance, s, path) for s in schema["anyOf"]):
+            errs.append("%s: 不满足 anyOf 的任一分支" % path)
+    if "if" in schema:
+        if not validate_json_schema(instance, schema["if"], path):
+            if "then" in schema:
+                errs.extend(validate_json_schema(instance, schema["then"], path))
+        elif "else" in schema:
+            errs.extend(validate_json_schema(instance, schema["else"], path))
+
+    return errs
+
+
+def _type_ok(v, t):
+    if t == "object":
+        return isinstance(v, dict)
+    if t == "array":
+        return isinstance(v, list)
+    if t == "string":
+        return isinstance(v, str)
+    if t == "integer":
+        return isinstance(v, int) and not isinstance(v, bool)
+    if t == "number":
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+    if t == "boolean":
+        return isinstance(v, bool)
+    if t == "null":
+        return v is None
+    return True
+
+
+# ─────────────────────────── 工具函数 ───────────────────────────
+
+def sha_of(path, algo="md5", chunk=1024 * 1024):
+    h = hashlib.new(algo)
+    with open(path, "rb") as fh:
+        while True:
+            b = fh.read(chunk)
+            if not b:
+                break
+            h.update(b)
+    return h.hexdigest()
+
+
+def is_lfs_pointer(path):
+    """LFS 指针文件以 'version https://git-lfs.github.com/spec/v1' 开头。"""
+    try:
+        with open(path, "rb") as fh:
+            head = fh.read(200)
+    except OSError:
+        return False
+    return head.startswith(b"version https://git-lfs.github.com/spec/v1")
+
+
+def looks_like_secret(text):
+    for pat, label in SECRET_PATTERNS:
+        if pat.search(text):
+            return label
+    return None
+
+
+# ─────────────────────────── 校验各组 ───────────────────────────
+
+def validate_asset(asset_dir, schema, rep):
+    slug = asset_dir.name
+    G = slug
+
+    # ── A 结构 ──
+    for f in REQUIRED_FILES:
+        p = asset_dir / f
+        if not p.is_file():
+            rep.error(G + "/A", "缺少必备文件 %s" % f)
+        elif p.stat().st_size == 0:
+            rep.error(G + "/A", "必备文件为空: %s" % f)
+    for d in REQUIRED_DIRS:
+        if not (asset_dir / d).is_dir():
+            rep.error(G + "/A", "缺少必备目录 %s/" % d)
+    struct_errs = [e for e in rep.errors if e[0] == G + "/A"]
+    if not struct_errs:
+        rep.ok(G + "/A", "必备文件与目录齐备 (%s)" % ", ".join(REQUIRED_FILES))
+    if rep.errors and any("缺少必备" in e[1] for e in rep.errors):
+        return None
+
+    # ── 读 manifest ──
+    mpath = asset_dir / "manifest.json"
+    try:
+        with open(mpath, encoding="utf-8") as fh:
+            manifest = json.load(fh)
+    except json.JSONDecodeError as e:
+        rep.error(G + "/B", "manifest.json 不是合法 JSON: %s" % e)
+        return None
+    except OSError as e:
+        rep.error(G + "/B", "读取 manifest.json 失败: %s" % e)
+        return None
+
+    # ── B Schema ──
+    schema_errs = validate_json_schema(manifest, schema)
+    if schema_errs:
+        for e in schema_errs:
+            rep.error(G + "/B", "manifest schema: " + e)
+    else:
+        rep.ok(G + "/B", "manifest.json 通过 JSON Schema 校验")
+    rep.ok(G + "/B", "manifest.json 解析成功")
+
+    # ── slug 一致性 ──
+    if manifest.get("slug") != slug:
+        rep.error(G + "/B", "manifest.slug(%r) 与目录名(%r) 不一致"
+                  % (manifest.get("slug"), slug))
+    else:
+        rep.ok(G + "/B", "slug 与目录名一致")
+
+    # ── C 引用完整性 ──
+    lic = manifest.get("license", {}) or {}
+    att = manifest.get("attribution", {}) or {}
+    src = manifest.get("source", {}) or {}
+
+    def check_ref(rel, label, group="C"):
+        if not rel:
+            rep.error(G + "/" + group, "%s 引用为空" % label)
+            return None
+        target = asset_dir / rel
+        # 防目录穿越
+        try:
+            target.resolve().relative_to(asset_dir.resolve())
+        except ValueError:
+            rep.error(G + "/" + group, "%s 路径越界资产目录: %s" % (label, rel))
+            return None
+        if not target.is_file():
+            rep.error(G + "/" + group, "%s 指向的文件不存在: %s" % (label, rel))
+            return None
+        return target
+
+    check_ref(lic.get("licenseFile"), "license.licenseFile")
+    check_ref(att.get("noticeFile"), "attribution.noticeFile")
+
+    files = manifest.get("files", []) or []
+    if not files:
+        rep.error(G + "/C", "files 为空，资产没有任何可消费文件")
+    file_ids = set()
+    resolved_files = {}
+    for f in files:
+        fid = f.get("id")
+        if fid in file_ids:
+            rep.error(G + "/C", "files[].id 重复: %r" % fid)
+        file_ids.add(fid)
+        target = check_ref(f.get("path"), "files[%s].path" % fid)
+        if target:
+            resolved_files[fid] = (f, target)
+
+    for p in manifest.get("previews", []) or []:
+        check_ref(p.get("path"), "previews[].path")
+
+    c_errs = [e for e in rep.errors if e[0] == G + "/C"]
+    if not c_errs:
+        rep.ok(G + "/C", "所有引用路径均存在且未越界 (%d 个文件引用)"
+               % (len(resolved_files) + len(manifest.get("previews", []) or []) + 2))
+
+    # ── D 校验和 + E LFS ──
+    for fid, (f, target) in resolved_files.items():
+        actual_size = target.stat().st_size
+        declared_size = f.get("size")
+        if declared_size != actual_size:
+            rep.error(G + "/D", "files[%s] size 不符: manifest=%s 实际=%s"
+                      % (fid, declared_size, actual_size))
+        else:
+            rep.ok(G + "/D", "files[%s] size 一致 (%d)" % (fid, actual_size))
+
+        cs = f.get("checksum", {}) or {}
+        algo = cs.get("algo")
+        want = cs.get("value")
+        if algo and want:
+            got = sha_of(target, algo)
+            if got != want:
+                rep.error(G + "/D", "files[%s] checksum 不符 (%s): manifest=%s 实际=%s"
+                          % (fid, algo, want, got))
+            else:
+                rep.ok(G + "/D", "files[%s] checksum 一致 (%s)" % (fid, algo))
+
+        # E — LFS 判定
+        declared_lfs = bool(f.get("lfs"))
+        too_big = actual_size >= LFS_THRESHOLD
+        if too_big and not declared_lfs:
+            rep.error(G + "/E", "files[%s] 大小 %d ≥ %d 字节但 lfs=false"
+                      % (fid, actual_size, LFS_THRESHOLD))
+        if actual_size > GIT_HARD_BLOCK:
+            rep.error(G + "/E", "files[%s] 超过 GitHub 单文件硬阻塞 %d 字节"
+                      % (fid, GIT_HARD_BLOCK))
+        if is_lfs_pointer(target):
+            rep.error(G + "/E", "files[%s] 仍是 LFS 指针（未 checkout 还原）: %s"
+                      % (fid, f.get("path")))
+
+    d_errs = [e for e in rep.errors if e[0] == G + "/D"]
+    if not d_errs:
+        rep.ok(G + "/D", "全部文件 size 与 checksum 一致")
+    e_errs = [e for e in rep.errors if e[0] == G + "/E"]
+    if not e_errs:
+        rep.ok(G + "/E", "LFS 策略与 checkout 状态正常")
+
+    # ── F 许可 ──
+    spdx = lic.get("spdxId", "") or ""
+    cu = lic.get("commercialUse")
+    ar = lic.get("attributionRequired")
+    if "-NC" in spdx.upper():
+        if cu is not False:
+            rep.error(G + "/F", "SPDX %r 含 -NC 但 commercialUse 不是 false" % spdx)
+        else:
+            rep.ok(G + "/F", "NC 许可与 commercialUse=false 一致")
+    if spdx.upper().endswith("-ND") or "-ND-" in spdx.upper():
+        rep.warn(G + "/F", "ND（禁止改作）许可，改动该资产再发布有合规风险")
+    if ar is True:
+        credits = att.get("credits") or []
+        if not credits:
+            rep.error(G + "/F", "attributionRequired=true 但 credits 为空")
+        elif not (att.get("attributionText") or "").strip():
+            rep.error(G + "/F", "attributionRequired=true 但 attributionText 为空")
+        else:
+            rep.ok(G + "/F", "署名要求完整（%d 条 credits + attributionText）" % len(credits))
+    if not spdx:
+        rep.error(G + "/F", "缺少 SPDX 许可标识")
+    elif spdx.upper() in ("UNKNOWN", "NOASSERTION"):
+        rep.error(G + "/F", "许可不明（%s）的资产不得入库" % spdx)
+    else:
+        rep.ok(G + "/F", "SPDX 许可标识有效: %s" % spdx)
+
+    # ── G 目录卫生 ──
+    for root, dirs, names in os.walk(asset_dir):
+        for name in names:
+            p = Path(root) / name
+            rel = p.relative_to(asset_dir)
+            if name.endswith((".tmp", ".bak", ".log", ".swp")) or name.startswith("."):
+                rep.error(G + "/G", "临时/隐藏文件不应入库: %s" % rel)
+                continue
+            if p.stat().st_size > GIT_HARD_BLOCK:
+                rep.error(G + "/G", "文件超过 GitHub 硬阻塞且未走 LFS: %s" % rel)
+            if p.suffix.lower() in TEXT_SUFFIXES:
+                try:
+                    txt = p.read_text(encoding="utf-8", errors="ignore")
+                except OSError:
+                    continue
+                label = looks_like_secret(txt)
+                if label:
+                    rep.error(G + "/G", "%s 中疑似包含 %s: %s" % (rel, label, rel))
+
+    g_errs = [e for e in rep.errors if e[0] == G + "/G"]
+    if not g_errs:
+        rep.ok(G + "/G", "目录卫生检查通过（无临时文件 / 无密钥 / 无超大普通文件）")
+
+    return manifest
+
+
+def validate_repo(rep, only=None):
+    if not ASSETS_DIR.is_dir():
+        rep.error("A", "assets/ 目录不存在")
+        return []
+    if not SCHEMA_PATH.is_file():
+        rep.error("B", "缺少 %s" % SCHEMA_PATH.relative_to(REPO_ROOT))
+        return []
+    try:
+        with open(SCHEMA_PATH, encoding="utf-8") as fh:
+            schema = json.load(fh)
+    except json.JSONDecodeError as e:
+        rep.error("B", "asset-manifest.schema.json 不是合法 JSON: %s" % e)
+        return []
+
+    asset_dirs = sorted(d for d in ASSETS_DIR.iterdir() if d.is_dir() and not d.name.startswith("."))
+    if only:
+        asset_dirs = [d for d in asset_dirs if d.name == only]
+        if not asset_dirs:
+            rep.error("A", "未找到资产 %r" % only)
+
+    slugs = [d.name for d in asset_dirs]
+    dupes = {s for s in slugs if slugs.count(s) > 1}
+    if dupes:
+        rep.error("A", "slug 重复: %s" % ", ".join(sorted(dupes)))
+
+    manifests = []
+    for ad in asset_dirs:
+        m = validate_asset(ad, schema, rep)
+        if m is not None:
+            manifests.append(m)
+    return manifests
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="CubitPlay_Res 仓库校验器")
+    ap.add_argument("--strict", action="store_true", help="警告也视为失败")
+    ap.add_argument("--asset", help="只校验指定 slug")
+    args = ap.parse_args(argv)
+
+    rep = Report(strict=args.strict)
+    validate_repo(rep, only=args.asset)
+    print(rep.render())
+
+    if rep.errors:
+        return 1
+    if args.strict and rep.warnings:
+        print("--strict 模式下存在警告，判定为失败。\n")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

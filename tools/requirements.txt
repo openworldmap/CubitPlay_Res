@@ -1,0 +1,8 @@
+# CubitPlay_Res 工具链依赖
+#
+# 设计目标：零第三方依赖即可完成全部校验。
+# tools/validate.py 与 tools/build_catalog.py 只用 Python 标准库，
+# 因此在 CI、容器、以及任何只有裸 Python 的环境里都能直接跑。
+#
+# 若将来引入 JSON Schema 官方校验器（可选增强，非必需）：
+#   jsonschema>=4.0

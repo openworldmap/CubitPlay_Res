@@ -1,0 +1,292 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/openworldmap/CubitPlay_Res/blob/main/catalog/schemas/asset-manifest.schema.json",
+  "title": "CubitPlay Asset Manifest",
+  "description": "CubitPlay_Res 中单个资产（assets/<slug>/manifest.json）的契约。新增可选字段属于向后兼容；删除字段或改变语义必须提升 schemaVersion 主版本号。",
+  "type": "object",
+  "required": ["schemaVersion", "slug", "name", "category", "version", "license", "attribution", "files", "previews", "source"],
+  "additionalProperties": false,
+
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "manifest 契约版本。破坏性变更提升主版本号。"
+    },
+
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "minLength": 2,
+      "maxLength": 64,
+      "description": "资产全局唯一主键，小写 kebab-case。改名等同换资产。"
+    },
+
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "资产内部名（技术名），通常与 slug 同源。"
+    },
+
+    "displayName": {
+      "type": "object",
+      "description": "本地化显示名。键为 BCP-47 语言标签。",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+
+    "summary": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "资产描述。可含 markdown。"
+    },
+
+    "category": {
+      "type": "string",
+      "enum": ["character-3d", "environment-3d", "prop-3d", "texture", "audio", "music", "sfx", "animation", "ui", "font", "document", "other"],
+      "description": "资产大类。新增类型需同时更新本 schema 的 enum。"
+    },
+
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+      "uniqueItems": true,
+      "maxItems": 32,
+      "description": "检索标签，小写 kebab-case。"
+    },
+
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$",
+      "description": "资产自身语义化版本。"
+    },
+
+    "updated": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "最后更新日期 YYYY-MM-DD。"
+    },
+
+    "license": {
+      "type": "object",
+      "required": ["spdxId", "commercialUse", "attributionRequired", "url", "licenseFile"],
+      "additionalProperties": false,
+      "properties": {
+        "spdxId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "description": "SPDX 许可标识符，如 CC-BY-NC-SA-4.0。未知许可不得入库。"
+        },
+        "commercialUse": {
+          "type": "boolean",
+          "description": "是否允许商用。消费端据此 gate 商用构建。NC 系列必须为 false。"
+        },
+        "attributionRequired": {
+          "type": "boolean",
+          "description": "是否必须署名。为 true 时 credits 与 attributionText 不得为空。"
+        },
+        "shareAlike": {
+          "type": "boolean",
+          "description": "改作后是否必须以相同协议发布。"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "许可全文 URL。"
+        },
+        "licenseFile": {
+          "type": "string",
+          "description": "资产目录下的许可全文文件名（相对资产根）。"
+        }
+      }
+    },
+
+    "attribution": {
+      "type": "object",
+      "required": ["required", "noticeFile", "credits", "attributionText"],
+      "additionalProperties": false,
+      "properties": {
+        "required": {
+          "type": "boolean",
+          "description": "是否必须展示署名。"
+        },
+        "noticeFile": {
+          "type": "string",
+          "description": "资产目录下的署名声明文件名（相对资产根）。"
+        },
+        "credits": {
+          "type": "array",
+          "description": "署名条目列表。至少包含原作者与制作者。",
+          "items": {
+            "type": "object",
+            "required": ["role", "name"],
+            "additionalProperties": false,
+            "properties": {
+              "role": { "type": "string", "minLength": 1, "maxLength": 80 },
+              "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+              "url": { "type": "string", "format": "uri" }
+            }
+          }
+        },
+        "attributionText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "可直接嵌入 UI 的单行署名串。"
+        }
+      }
+    },
+
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "description": "资产文件列表。同一资产可有多个 variant（不同版本/格式）。",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "format", "path", "size", "checksum", "lfs"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$",
+            "description": "资产目录内的唯一文件标识，如 vrm1 / blend1。"
+          },
+          "role": {
+            "type": "string",
+            "enum": ["primary", "source", "variant", "texture", "audio", "supplementary"],
+            "description": "文件在资产中的角色。primary 为主要消费目标。"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["vrm", "vrm2", "glb", "gltf", "blend", "fbx", "obj", "png", "jpg", "webp", "wav", "mp3", "ogg", "flac", "usdz", "zip", "other"],
+            "description": "文件格式。新增格式需同时更新本 schema 的 enum。"
+          },
+          "formatVersion": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "格式版本，如 VRM 的 1.0 / 1.0-beta。"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(files|preview)/[A-Za-z0-9._/-]+$",
+            "description": "相对资产根的路径，必须位于 files/ 或 preview/ 下。"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "文件字节数。"
+          },
+          "checksum": {
+            "type": "object",
+            "required": ["algo", "value"],
+            "additionalProperties": false,
+            "properties": {
+              "algo": { "type": "string", "enum": ["md5", "sha1", "sha256", "sha512"] },
+              "value": { "type": "string", "pattern": "^[a-f0-9]+$" }
+            }
+          },
+          "lfs": {
+            "type": "boolean",
+            "description": "该文件是否应走 Git LFS。大文件必须为 true。"
+          },
+          "technical": {
+            "type": "object",
+            "description": "引擎无关的技术参数，让消费端选型时无需下载文件即可评估。",
+            "additionalProperties": true,
+            "properties": {
+              "triangles": { "type": "integer", "minimum": 0 },
+              "meshes": { "type": "integer", "minimum": 0 },
+              "nodes": { "type": "integer", "minimum": 0 },
+              "humanoidBones": { "type": "integer", "minimum": 0 },
+              "expressions": { "type": "integer", "minimum": 0 },
+              "springBoneGroups": { "type": "integer", "minimum": 0 },
+              "textures": { "type": "integer", "minimum": 0 },
+              "animations": { "type": "integer", "minimum": 0 },
+              "durationSeconds": { "type": "number", "minimum": 0 },
+              "sampleRate": { "type": "integer", "minimum": 0 },
+              "channels": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+
+    "previews": {
+      "type": "array",
+      "description": "预览图列表。至少应有一张。",
+      "items": {
+        "type": "object",
+        "required": ["path", "role"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string", "pattern": "^preview/[A-Za-z0-9._/-]+$" },
+          "role": {
+            "type": "string",
+            "enum": ["turnaround", "front", "side", "back", "detail", "screenshot", "icon", "poster"]
+          },
+          "caption": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          }
+        }
+      }
+    },
+
+    "source": {
+      "type": "object",
+      "required": ["type", "retrieved"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["upstream", "original", "derived", "mirrored"],
+          "description": "upstream=来自外部仓库；original=本仓原创；derived=由其它资产加工；mirrored=镜像同步。"
+        },
+        "repository": {
+          "type": "string",
+          "description": "上游仓库 URL。type=upstream 时必填。"
+        },
+        "path": {
+          "type": "string",
+          "description": "上游仓库内的文件路径。"
+        },
+        "retrieved": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "获取日期 YYYY-MM-DD。"
+        },
+        "upstreamLicense": {
+          "type": "string",
+          "description": "上游声明的许可 SPDX 标识。"
+        },
+        "commit": {
+          "type": "string",
+          "description": "上游 commit SHA（若可获取）。"
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "upstream" } }, "required": ["type"] },
+          "then": { "required": ["repository", "path"] }
+        }
+      ]
+    },
+
+    "integrity": {
+      "type": "object",
+      "description": "完整性校验记录，用于溯源与审计。",
+      "additionalProperties": false,
+      "properties": {
+        "verified": { "type": "boolean" },
+        "verifiedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "method": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "校验方法描述。"
+        },
+        "notes": { "type": "string", "maxLength": 2000 }
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "deepseek-chan",
+  "name": "DeepSeek-chan",
+  "displayName": {
+    "zh-CN": "DeepSeek 娘",
+    "en": "DeepSeek-chan",
+    "ja": "DeepSeekちゃん"
+  },
+  "summary": "以 DeepSeek 为原型的粉丝角色「DeepSeek-chan」VRM 1.0 模型。使用角色建模工具包 Charakuru（きゃらくる）制作，包含 53 根 humanoid 骨骼、41 个表情预设与部件表情、40 条 springBone 摇摆骨骼（发/裙/鲸尾/丝带）。适用 VRoid Studio / Unity(UniVRM) / Blender(VRM Add-on) / three.js。**非 DeepSeek 官方角色**，为社区同人二创作品。",
+  "category": "character-3d",
+  "tags": [
+    "vrm",
+    "anime",
+    "mascot",
+    "deepseek",
+    "maid",
+    "mmoe",
+    "tts-avatar"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-11-28",
+  "license": {
+    "spdxId": "CC-BY-NC-SA-4.0",
+    "commercialUse": false,
+    "attributionRequired": true,
+    "shareAlike": true,
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans",
+    "licenseFile": "LICENSE"
+  },
+  "attribution": {
+    "required": true,
+    "noticeFile": "NOTICE.md",
+    "credits": [
+      {
+        "role": "Original character 溟月 (Mingyue)",
+        "name": "上善无形",
+        "url": "https://www.bilibili.com/opus/1231977657712771073"
+      },
+      {
+        "role": "Maid design",
+        "name": "ZipZipPipe",
+        "url": "https://t.bilibili.com/1231980045693616162"
+      },
+      {
+        "role": "3D model",
+        "name": "ニケ (Nike)"
+      }
+    ],
+    "attributionText": "Original character 溟月 (Mingyue) by 上善无形 / Maid design by ZipZipPipe / 3D model by ニケ / Licensed under CC BY-NC-SA 4.0"
+  },
+  "files": [
+    {
+      "id": "vrm1",
+      "role": "primary",
+      "format": "vrm",
+      "formatVersion": "1.0",
+      "path": "files/deepseek-chan-vrm1.vrm",
+      "size": 33616628,
+      "checksum": {
+        "algo": "md5",
+        "value": "80d933647b0e134f1c8d5c7f861fc41b"
+      },
+      "lfs": true,
+      "technical": {
+        "triangles": 92344,
+        "meshes": 66,
+        "nodes": 295,
+        "humanoidBones": 53,
+        "expressions": 41,
+        "springBoneGroups": 4,
+        "textures": 8,
+        "animations": 0
+      }
+    },
+    {
+      "id": "blend1",
+      "role": "source",
+      "format": "blend",
+      "path": "files/deepseek-chan-blend1.blend",
+      "size": 26536472,
+      "checksum": {
+        "algo": "md5",
+        "value": "bf902915fbb169a067507940194ca912"
+      },
+      "lfs": true
+    }
+  ],
+  "previews": [
+    {
+      "path": "preview/preview-01.png",
+      "role": "turnaround",
+      "caption": {
+        "zh-CN": "三视图：正面 / 左前方 / 背面",
+        "en": "Turnaround: front / front-left / back"
+      }
+    }
+  ],
+  "source": {
+    "type": "upstream",
+    "repository": "https://github.com/tegnike/deepseek-chan-vrm",
+    "path": "DeepSeek-chan.vrm",
+    "retrieved": "2026-11-28",
+    "upstreamLicense": "CC-BY-NC-SA-4.0"
+  },
+  "integrity": {
+    "verified": true,
+    "verifiedAt": "2026-11-28",
+    "method": "chunked HTTP Range download via mirror + per-chunk length validation + byte-exact segment comparison against upstream (14 sampled segments, 0 mismatch); glTF structure and VRMC_vrm meta parsed and validated",
+    "notes": "首次尝试使用 raw.githubusercontent 直连，因长连接被掐断且 dd 偏移错位写入错误内容（size 恰好匹配但内容全错），改用镜像 + 4MB 对齐分块后修复。上游 raw CDN 同一次请求可返回截断文件，故校验必须做逐字节比对而非仅比对字节数。"
+  }
+}
