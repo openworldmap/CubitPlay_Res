@@ -90,17 +90,15 @@ CubitPlay_Res/
 大部分消费端只需要知道「有什么资产、什么许可、多大」—— 读 `catalog/index.json` 即可，
 不必下载几十 MB 的模型本体。
 
-```bash
-# 仓库为 private 时需带认证（PAT 或 GitHub CLI）
-gh auth token > /tmp/tok
-curl -sL -H "Authorization: Bearer $(cat /tmp/tok)" \
-  https://raw.githubusercontent.com/openworldmap/CubitPlay_Res/main/catalog/index.json
+# 本仓为 public，匿名即可访问
+curl -sL https://raw.githubusercontent.com/openworldmap/CubitPlay_Res/main/catalog/index.json
 
-# 或用已配置 SSH key 的机器直接 clone
-git clone git@openworldmap-github:openworldmap/CubitPlay_Res.git
+# 或 clone
+git clone https://github.com/openworldmap/CubitPlay_Res.git
 ```
 
-> 本仓当前为 **private**。若后续转 public，上述 curl 可去掉认证头。
+> **本仓为 public**（2026-11-28 起）。资产本体受各资产自身许可约束（见
+> `assets/*/manifest.json` 的 `license` 字段），但**仓库读取无需认证**。
 
 ### 2. 商用 gate（重要）
 
@@ -149,10 +147,25 @@ git lfs pull          # 还原该目录下的 LFS 对象
 > **不要**把「文件仍是 133 字节的 LFS 指针」误判为资产损坏 —— 那是没下载完。
 > 本仓校验器 E 组会明确报出 `仍是 LFS 指针（未 checkout 还原）`。
 
-### ⚠️ 私有仓的 LFS 认证（重要）
+### ⚠️ LFS 拉取方式
 
-GitHub 的 LFS 服务在 SSH 上可用（`git-lfs-authenticate`），但 git-lfs 3.x 与 GitHub
-之间有两处不兼容，会让推送**静默失败**（报 `Uploading 100% done` 但对象其实没上传）：
+**消费端（public，匿名）** —— 用标准 HTTPS 端点即可，无需任何凭据：
+
+```bash
+git clone https://github.com/openworldmap/CubitPlay_Res.git
+cd CubitPlay_Res && git lfs pull
+```
+
+匿名 LFS batch 端点 `https://github.com/openworldmap/CubitPlay_Res.git/info/lfs/objects/batch`
+已验证可用（无需 token）。若 clone 时 LFS 拉取失败，走「先 git 树后拉对象」两步法：
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/openworldmap/CubitPlay_Res.git
+cd CubitPlay_Res && git lfs fetch --all origin && git lfs checkout
+```
+
+**贡献端（多账户机器 / SSH 推送）** —— git-lfs 3.x 有两处不兼容会让推送
+**静默失败**（报 `Uploading 100% done` 但对象其实没上传）：
 
 1. git-lfs 拼出的 repo 参数带前导 `/` 和 `.git` 后缀，GitHub 认不出 → `Repository not found`
 2. `ssh://git@github.com` 在多账户机器上会挑错 SSH key → `Repository not found`
