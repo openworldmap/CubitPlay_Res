@@ -156,8 +156,9 @@ git clone https://github.com/openworldmap/CubitPlay_Res.git
 cd CubitPlay_Res && git lfs pull
 ```
 
-匿名 LFS batch 端点 `https://github.com/openworldmap/CubitPlay_Res.git/info/lfs/objects/batch`
-已验证可用（无需 token）。若 clone 时 LFS 拉取失败，走「先 git 树后拉对象」两步法：
+匿名 LFS batch 端点 `https://lfs.github.com/openworldmap/CubitPlay_Res/objects/batch`
+已验证可用（无需 token，返回 HTTP 200 + 三个对象的下载链接）。
+若 clone 时 LFS 拉取失败，走「先 git 树后拉对象」两步法：
 
 ```bash
 GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/openworldmap/CubitPlay_Res.git
