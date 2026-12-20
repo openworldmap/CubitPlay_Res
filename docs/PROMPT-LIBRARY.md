@@ -267,9 +267,9 @@ python3 tools/bundle_prompts.py --out /home/ubuntu/Projects/_bundles/cubitplay_p
 
 | 项 | 值 |
 |---|---|
-| 文件数 | 50 |
-| 字节数 | 187,074 |
-| SHA-256 | `c063d1726ee79bfd19c53c62bd84b88ac98c61b9969bc75eb5bad89fa6813cea` |
+| 文件数 | 51 |
+| 字节数 | 189,529 |
+| SHA-256 | `929cf4436fa7499df4c56f7bd2d7d4f761e59439a7c1fa46ec0b666a59351330` |
 | 归档内验证 | 5 / 5 通过 |
 
 归档是**确定性**的：文件按路径排序、`mtime` 归零、`uid/gid` 归零，
