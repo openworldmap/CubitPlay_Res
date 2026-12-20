@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "id": "astra-6-3-gt-race-stunning-visuals",
+  "title": "GPT-6.3 Astra：两句话做出《GT 赛车》级惊艳画面",
+  "model": {
+    "name": "GPT-6.3 Astra",
+    "vendor": "OpenAI",
+    "versionClaim": "GPT-6.3 Astra",
+    "versionVerified": true,
+    "notes": "模型名已由 OpenAI 官方发布页 https://openai.com/index/introducing-gpt-6-3-astra/ 确认（og:title「Introducing GPT‑6.3 Astra」）。原文作者 AI信息Gap 于 2026-12-13 发布。"
+  },
+  "source": {
+    "url": "https://juejin.cn/post/7718219697041113124",
+    "publisher": "掘金 / AI信息Gap",
+    "visibility": "public-readable",
+    "retrievedAt": "2026-12-20",
+    "publishedAt": "2026-12-13",
+    "quoteMethod": "api-json",
+    "evidence": [
+      {
+        "kind": "line-range",
+        "value": "文章正文 4 空格缩进引用块",
+        "note": "mark_content 原文"
+      },
+      {
+        "kind": "sha256",
+        "value": "8021275b05e9fea5456be63fe9428ab7d3b3da8ba39b6cf3f7e7c8e81ef381a1",
+        "note": "sourceText SHA-256"
+      }
+    ],
+    "kind": "community-blog",
+    "language": "zh",
+    "license": null
+  },
+  "scope": {
+    "granularity": "full-scene",
+    "target": "racing game with stunning visuals / Blender-made assets",
+    "renderTarget": "Browser game (continuous mode, ~24h build reported)"
+  },
+  "sourceText": {
+    "text": "给我做一款类似《GT 赛车》的游戏，画面效果要足够惊艳，所有游戏素材都用 Blender 制作。别满足于追平目前的行业最高水平，你的任务是超越它。",
+    "lang": "zh",
+    "extraction": "api-json: data.article_info.mark_content 正文中的 4 空格缩进引用块，逐字复制"
+  },
+  "tags": [
+    "astra",
+    "gpt6",
+    "game",
+    "racing",
+    "blender",
+    "visuals",
+    "zh",
+    "3d-game"
+  ],
+  "template": {
+    "template": "给我做一款类似《{gameType}》的游戏，{visualGoal}，所有游戏素材都用 {assetTool} 制作。{standard}。",
+    "params": {
+      "gameType": {
+        "default": "竞速类游戏",
+        "description": "游戏类型"
+      },
+      "visualGoal": {
+        "default": "画面效果要足够惊艳",
+        "description": "画面质量目标"
+      },
+      "assetTool": {
+        "default": "Blender",
+        "description": "素材制作工具"
+      },
+      "standard": {
+        "default": "别满足于追平目前的行业最高水平，你的任务是超越它",
+        "description": "质量基线"
+      }
+    }
+  },
+  "provenance": "fetched by tools/crawl_juejin.py (Juejin content API, article_id=7718219697041113124) on 2026-12-20; sourceText copied verbatim from the article's indented prompt block"
+}

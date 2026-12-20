@@ -21,13 +21,19 @@
 
 ```
 prompts/
-  astra-isometric-fantasy-game-scene/
+  astra-isometric-fantasy-game-scene/          # 等距幻想游戏画面
     prompt.json                       # 条目定义（唯一数据源）
-  astra-retro-rpg-voxel-bonfire/
+  astra-retro-rpg-voxel-bonfire/                # 复古 RPG 美术规格
     prompt.json
-  fable-52-handpainted-art-history-speedrun/
+  fable-52-handpainted-art-history-speedrun/    # 手绘画风连续重绘
     prompt.json
-  astra-handdrawn-vector-explainer/
+  astra-handdrawn-vector-explainer/            # 手绘矢量插画动画
+    prompt.json
+  astra-6-3-gt-race-stunning-visuals/          # GT 赛车级惊艳画面
+    prompt.json
+  astra-6-3-naval-battle-cinematic-visuals/     # 电影感海战 + 自试玩
+    prompt.json
+  astra-6-3-yuanming-realism-iteration/         # 两轮式画质迭代
     prompt.json
 catalog/
   schemas/
@@ -104,7 +110,66 @@ tools/
 画风序列：洞穴壁画 → 古埃及壁画 → 阿提卡黑绘陶 → 哥特手抄本 → 文艺复兴 →
 浮世绘巨浪 → 印象派 → 立体主义 → 早期光线追踪 CGI → 扁平现代矢量插画。
 
-### 3.4 补充：手绘矢量插画科普动画
+### 3.4 GPT-6.3 Astra：两句话做出《GT 赛车》级惊艳画面
+
+- **条目**：`astra-6-3-gt-race-stunning-visuals`
+- **模型**：GPT-6.3 Astra（**已由 OpenAI 官方页独立确认**）
+- **来源**：<https://juejin.cn/post/7718219697041113124>（掘金 / AI信息Gap，2026-12-13）
+- **粒度**：`full-scene`
+
+> 给我做一款类似《GT 赛车》的游戏，画面效果要足够惊艳，所有游戏素材都用 Blender 制作。
+> 别满足于追平目前的行业最高水平，你的任务是超越它。
+
+**为什么值得单独收**：这是**两句话**级别的极简指令 —— 游戏类型、画面质量目标、
+素材管线、质量基线，四件事一次说清，没有任何冗余。原文记录该提示词由
+GPT-6.3 Astra 持续模式实际完成（自述工作 24 小时，产出 8 车 8 赛道、雨刷动画、
+轮胎水花、车身变形、双人同屏）。
+
+**参数化**：`gameType` / `visualGoal` / `assetTool` / `standard` —— 换成任何类型
+（竞速 / 射击 / 解谜）只需改四个值。
+
+### 3.5 GPT-6.3 Astra：电影感 3D 海战 + 交付前自试玩
+
+- **条目**：`astra-6-3-naval-battle-cinematic-visuals`
+- **来源**：同上
+- **粒度**：`full-scene`
+
+> 做一款 3D 海战游戏，让海盗船在遍布岩石岛屿的海面上用大炮展开激战。天气晴朗，
+> 海浪汹涌，画面要有电影般的真实感和视觉冲击力。核心玩法是操控船只，抢占有利的
+> 炮击位置。游戏还要支持切换视角。做完后自己运行并试玩一遍，确保游戏真的能玩。
+
+**结构拆解**（可直接套用到任何画面类任务）：
+场景 → 天气 → **画面质量目标** → 核心玩法 → 视角要求 → **交付前自验证**。
+
+最后一句是整条提示词的关键：它把「模型自己验收」写进了指令，
+原文明确标注「划重点，最后一句千万别删」。
+
+### 3.6 GPT-6.3 Astra：圆明园复原 —— 两轮式画质迭代（`pipeline-refine`）
+
+- **条目**：`astra-6-3-yuanming-realism-iteration`
+- **来源**：同上
+- **粒度**：`pipeline-refine`
+
+**第一轮**（目标 + 参考来源 + 工具 + 时间盒 + 自查）：
+
+> 把圆明园大水法复原成 1860 年被毁前的样子，记得让喷泉喷出水来。先去查找历史铜版画、
+> 老照片和测绘图，参考这些资料在 Blender 中建模，再渲染一段 20 秒的视频。画面要逼真到
+> 像用摄像机现场拍摄的一样。你有 45 分钟，拿出你的最高水平。做完后自己从头到尾看一遍
+> 视频，哪里看着假，就修哪里。
+
+**第二轮**（具体缺陷 + 子智能体判定 + 终止条件）：
+
+> 看起来还是像电子游戏。室内假，室外假，周围的环境也假。我要的是实拍般的效果，
+> 一点渲染味都不要有。先去研究如何让场景看起来足够真实，再动手重新渲染。派几个
+> 子智能体，让它们分别检查视频的不同片段，判断画面是否像实拍的，并说明理由。
+> 根据它们的反馈反复修改，直到它们一致认为画面足够以假乱真。过不了它们这关，
+> 就不许停。
+
+**这是本库最值得学的结构**：返修提示词不泛泛说「再改好一点」，而是
+**指名具体缺陷（室内假/室外假/环境假）→ 换一套研究方法 → 引入独立判定者
+（子智能体）→ 设置不可绕过的终止条件**。把「我觉得不够好」变成可执行的验收流程。
+
+### 3.7 补充：手绘矢量插画科普动画
 
 - **条目**：`astra-handdrawn-vector-explainer`
 - **模型**：GPT-6.3 Astra（**已由 OpenAI 官方页独立确认**；原文同时注明「Fable 5.2 应该也行」）
@@ -185,7 +250,7 @@ hits = search(tag="astra", granularity="full-scene")
 `model.versionClaim`（来源自述）与 `model.versionVerified`（是否经官方页独立确认）
 分开存。
 
-**当前 4 条已全部完成官方核验**（`versionVerified: true`）：
+**当前 7 条已全部完成官方核验**（`versionVerified: true`）：
 
 | 模型 | 官方核验页 | 核验到的信息 |
 |---|---|---|
@@ -285,8 +350,8 @@ python3 tools/bundle_prompts.py --out /home/ubuntu/Projects/_bundles/cubitplay_p
 | 项 | 值 |
 |---|---|
 | 文件数 | 51 |
-| 字节数 | 190,679 |
-| SHA-256 | `a5aeb5488bcd273aae72157764619b63f76aa9c000735de3db063ab8b1569d59` |
+| 字节数 | 194,595 |
+| SHA-256 | `be4b3a8707f957ca8b913abc0dc6b0b955501418fbc80ea7e899c06cbb195515` |
 | 归档内验证 | 5 / 5 通过 |
 
 归档是**确定性**的：文件按路径排序、`mtime` 归零、`uid/gid` 归零，

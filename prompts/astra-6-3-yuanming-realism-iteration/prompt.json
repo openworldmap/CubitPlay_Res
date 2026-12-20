@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0",
+  "id": "astra-6-3-yuanming-realism-iteration",
+  "title": "GPT-6.3 Astra：圆明园复原 —— 初版 + 「看着假就修」返修两轮提示词",
+  "model": {
+    "name": "GPT-6.3 Astra",
+    "vendor": "OpenAI",
+    "versionClaim": "GPT-6.3 Astra",
+    "versionVerified": true,
+    "notes": "模型名已由 OpenAI 官方发布页 https://openai.com/index/introducing-gpt-6-3-astra/ 确认。原文作者 AI信息Gap 于 2026-12-13 发布。"
+  },
+  "source": {
+    "url": "https://juejin.cn/post/7718219697041113124",
+    "publisher": "掘金 / AI信息Gap",
+    "visibility": "public-readable",
+    "retrievedAt": "2026-12-20",
+    "publishedAt": "2026-12-13",
+    "quoteMethod": "api-json",
+    "evidence": [
+      {
+        "kind": "line-range",
+        "value": "文章正文两处 4 空格缩进引用块（初版 + 返修）",
+        "note": "mark_content 原文，逐字"
+      },
+      {
+        "kind": "sha256",
+        "value": "aa5dd8022f38bb472a9a9ceb6e54273bf70d277884a23bc4321ffb19e05a5bf6",
+        "note": "sourceText SHA-256"
+      }
+    ],
+    "kind": "community-blog",
+    "language": "zh",
+    "license": null
+  },
+  "scope": {
+    "granularity": "pipeline-refine",
+    "target": "photoreal video render of the Yuanmingyuan Great Fountain, with two-round realism iteration",
+    "renderTarget": "Blender model + rendered 20s video"
+  },
+  "sourceText": {
+    "text": "把圆明园大水法复原成 1860 年被毁前的样子，记得让喷泉喷出水来。先去查找历史铜版画、老照片和测绘图，参考这些资料在 Blender 中建模，再渲染一段 20 秒的视频。画面要逼真到像用摄像机现场拍摄的一样。你有 45 分钟，拿出你的最高水平。做完后自己从头到尾看一遍视频，哪里看着假，就修哪里。\n\n看起来还是像电子游戏。室内假，室外假，周围的环境也假。我要的是实拍般的效果，一点渲染味都不要有。先去研究如何让场景看起来足够真实，再动手重新渲染。派几个子智能体，让它们分别检查视频的不同片段，判断画面是否像实拍的，并说明理由。根据它们的反馈反复修改，直到它们一致认为画面足够以假乱真。过不了它们这关，就不许停。",
+    "lang": "zh",
+    "extraction": "api-json: data.article_info.mark_content 正文中两处 4 空格缩进引用块（初版提示词与返修提示词），按原文顺序拼接"
+  },
+  "tags": [
+    "astra",
+    "gpt6",
+    "video",
+    "realism",
+    "iteration",
+    "self-critique",
+    "subagent",
+    "zh",
+    "blender"
+  ],
+  "template": {
+    "template": "[第一轮]\n{brief}\n\n[第二轮：返修]\n{critique}",
+    "params": {
+      "brief": {
+        "default": "把圆明园大水法复原成 1860 年被毁前的样子，记得让喷泉喷出水来。先去查找历史铜版画、老照片和测绘图，参考这些资料在 Blender 中建模，再渲染一段 20 秒的视频。画面要逼真到像用摄像机现场拍摄的一样。你有 45 分钟，拿出你的最高水平。做完后自己从头到尾看一遍视频，哪里看着假，就修哪里。",
+        "description": "第一轮：目标、参考来源、工具、时间盒、交付前自查"
+      },
+      "critique": {
+        "default": "看起来还是像电子游戏。室内假，室外假，周围的环境也假。我要的是实拍般的效果，一点渲染味都不要有。先去研究如何让场景看起来足够真实，再动手重新渲染。派几个子智能体，让它们分别检查视频的不同片段，判断画面是否像实拍的，并说明理由。根据它们的反馈反复修改，直到它们一致认为画面足够以假乱真。过不了它们这关，就不许停。",
+        "description": "第二轮：指出具体缺陷（哪里假）+ 派子智能体判定 + 不通过不許停的终止条件"
+      }
+    }
+  },
+  "provenance": "fetched by tools/crawl_juejin.py (Juejin content API, article_id=7718219697041113124) on 2026-12-20; sourceText = two verbatim indented prompt blocks from the article, concatenated in article order"
+}
