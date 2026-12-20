@@ -39,7 +39,8 @@
   },
   "sourceText": {
     "text": "Create a 15-second high-speed art history speedrun animation.Show a person sitting at a small table with a drink, and a cat nearby, continuously repainted in rapid succession through major art styles across 40,000 years.Each style transition is very fast. Corner text labels the year/era.Throughout the video, the cat is doing its own little subplot, and in the final 2026 frame the cat knocks over or breaks the cup.Keep it playful, fluid, and cinematic.",
-    "lang": "en"
+    "lang": "en",
+    "extraction": "html-text: Prompt block copied verbatim from article body; style list transcribed from adjacent section"
   },
   "enhancedText": {
     "text": "Create a 15-second high-speed art history speedrun animation. Show a person sitting at a small table with a drink, and a cat nearby, continuously repainted in rapid succession through major art styles across 40,000 years. Each style transition is very fast. Corner text labels the year/era. Throughout the video, the cat is doing its own little subplot, and in the final 2026 frame the cat knocks over or breaks the cup. Keep it playful, fluid, and cinematic.\n\n风格段落（按原文中文版的画风清单展开，用于高品质手绘画面）：洞穴壁画 → 古埃及壁画 → 公元前 530 年阿提卡黑绘陶 → 哥特手抄本 → 1503 年盛期文艺复兴 → 日本浮世绘巨浪 → 1889 年后印象派 → 1912 年立体主义 → 1993 年早期光线追踪 CGI → 2026 年扁平现代矢量插画。每个风格段落保持同一人物与猫的轮廓特征可辨认，只换笔触、上色方式与材质表现。",
@@ -49,7 +50,8 @@
         "default": "cave painting → ancient Egyptian → Attic black-figure → Gothic manuscript → Renaissance → ukiyo-e great wave → Impressionism → Cubism → early ray-traced CGI → flat modern vector",
         "description": "画风切换序列"
       }
-    }
+    },
+    "delta": "added"
   },
   "template": {
     "template": "Create a {duration}-second high-speed art history speedrun animation. Show {subject}, continuously repainted in rapid succession through major art styles across {span}. Each style transition is very fast. Corner text labels the year/era. Throughout the video, {subplot}. Keep it playful, fluid, and cinematic.\n\nStyle sequence: {styleSequence}.",

@@ -101,6 +101,31 @@ class TestLibraryShape(unittest.TestCase):
             self.assertIn(longest.rstrip("."), et["text"],
                           f"{p['id']} 增强版丢失了原文主干句")
 
+    def test_source_text_declares_lang_and_extraction(self):
+        """原文必须自述语言与提取方式 —— 抓取链路是否可靠要能被看出来。"""
+        for p in _all_prompts():
+            st = p["sourceText"]
+            self.assertIn(st["lang"], ("zh", "en", "mixed"),
+                          f"{p['id']} lang 非法")
+            self.assertGreaterEqual(len(st.get("extraction", "")), 10,
+                                    f"{p['id']} 缺 extraction 说明")
+
+    def test_granularity_matches_entry_intent(self):
+        """粒度必须与条目用途相符，防止把手绘风格条目标成 full-scene。"""
+        by_id = {p["id"]: p for p in _all_prompts()}
+        self.assertEqual(
+            by_id["astra-handdrawn-vector-explainer"]["scope"]["granularity"],
+            "style-and-look")
+        self.assertEqual(
+            by_id["fable-52-handpainted-art-history-speedrun"]["scope"]["granularity"],
+            "style-and-look")
+        self.assertEqual(
+            by_id["astra-isometric-fantasy-game-scene"]["scope"]["granularity"],
+            "full-scene")
+        self.assertEqual(
+            by_id["astra-retro-rpg-voxel-bonfire"]["scope"]["granularity"],
+            "full-scene")
+
     def test_provenance_present(self):
         for p in _all_prompts():
             self.assertTrue(p.get("provenance", "").strip(),

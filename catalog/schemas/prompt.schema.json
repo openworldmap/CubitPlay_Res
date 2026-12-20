@@ -204,7 +204,8 @@
       "additionalProperties": false,
       "required": [
         "text",
-        "lang"
+        "lang",
+        "extraction"
       ],
       "properties": {
         "text": {
@@ -223,6 +224,16 @@
         "notes": {
           "type": "string",
           "description": "OCR 误差、截断等需要说明的地方。"
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "description": "原文语言标签（如 en / zh-CN）"
+        },
+        "extraction": {
+          "type": "string",
+          "minLength": 1,
+          "description": "原文提取方式说明（从页面哪个元素、经过何种处理取得）"
         }
       }
     },
@@ -250,6 +261,11 @@
           "additionalProperties": {
             "type": "string"
           }
+        },
+        "delta": {
+          "type": "string",
+          "minLength": 1,
+          "description": "增强类型标记（如 added / parameterized / localized）"
         }
       }
     },

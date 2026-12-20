@@ -44,7 +44,8 @@
   },
   "sourceText": {
     "text": "Build me a graphics demo: isometric camera, voxel-ish art style with realistic shading and reflective wet floors, a character in an interesting scene. Fantasy setting (think Elden Ring, Diablo). Three.js in browser, >60fps. Don't download assets. Time limit of 1 hour. Controls: click to move the character, camera lazy-follows; drag to rotate camera; scroll to zoom in/out. No gameplay for now. World should feel alive: motion, animations, subtle environmental behaviors. Area around player should look expansive, but only allow movement in a limited space. No need to confirm the art with me or ask questions, just go!",
-    "lang": "en"
+    "lang": "en",
+    "extraction": "html-pre: <pre class='whitespace-pre-wrap'> prompt block, copied verbatim"
   },
   "template": {
     "template": "Build me a graphics demo: {camera} camera, {artStyle} art style with {shading} and {floorMaterial} floors, a character in an interesting scene. Fantasy setting ({settingReference}). {renderer} in browser, {fps}. Don't download assets. Time limit of {timeLimit}. Controls: {controls}. {gameplayScope}. World should feel alive: motion, animations, subtle environmental behaviors. {worldExtent}. No need to confirm the art with me or ask questions, just go!",
