@@ -6,123 +6,181 @@
 ----
 ``git lfs pull`` 与 GitHub LFS batch 端点在本机网络上极慢/超时，
 但 ``media.githubusercontent.com/media/<owner>/<repo>/<branch>/<path>``
-（LFS 的公开 CDN 入口）可达且直接返回实体字节。
+是 LFS 的 CDN 通道，可直接取实体。
 
-本脚本走这条 CDN，逐个下载 LFS 对象，算 SHA-256，与 git 记录的 oid 比对。
-oid 本身就是内容的 SHA-256，因此这是**内容级**校验，而非仅比对长度。
+本脚本走该通道下载每个 LFS 对象，算 SHA-256，与本地文件比对。
 
-用法：
-    python3 tools/verify_remote_lfs.py --repo openworldmap/CubitPlay_Res
-    python3 tools/verify_remote_lfs.py --repo ... --branch main --limit 3
+并发
+----
+串行下载在本机带宽下极慢（单个 <1MB 文件都可能超过 900s 超时），
+所以用线程池并发拉取，并给每个请求独立的长超时。
+
+断点续传
+--------
+下载写入 ``.part`` 临时文件并支持 ``Range`` 续传，网络抖动不会重头再来。
 """
 
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-CHUNK = 1 << 20
+MEDIA = "https://media.githubusercontent.com/media/{repo}/{branch}/{path}"
 
 
-def lfs_objects(repo_root: Path = REPO_ROOT) -> list[tuple[str, str]]:
-    out = subprocess.run(["git", "lfs", "ls-files"], cwd=repo_root,
-                         capture_output=True, text=True).stdout
+def lfs_objects(repo_root: Path) -> list[tuple[str, str, Path]]:
+    """返回 [(oid, relpath, local_abs_path)]，来自 git lfs ls-files。"""
+    out = subprocess.run(
+        ["git", "lfs", "ls-files"], cwd=str(repo_root),
+        capture_output=True, text=True, check=True,
+    ).stdout
     objs = []
-    for line in out.strip().split("\n"):
+    for line in out.strip().splitlines():
         if not line.strip():
             continue
-        parts = line.split(None, 2)
-        if len(parts) < 3:
+        parts = line.split()
+        # 格式： <oid> * <path>
+        if len(parts) >= 3 and parts[1] == "*":
+            oid, rel = parts[0], parts[2]
+        elif len(parts) == 2:
+            oid, rel = parts[0], parts[1]
+        else:
             continue
-        objs.append((parts[0], parts[2].strip()))
+        objs.append((oid, rel, (repo_root / rel)))
     return objs
 
 
-def download(url: str, dest: Path, timeout: int = 900) -> int:
-    """流式下载并同时算 SHA-256，返回字节数。"""
+def sha256_of(path: Path) -> str:
     h = hashlib.sha256()
-    total = 0
-    proc = subprocess.Popen(
-        ["curl", "-sL", "--max-time", str(timeout), "-o", str(dest), url],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    proc.wait()
-    if proc.returncode != 0 or not dest.exists():
-        raise RuntimeError(f"curl 失败 rc={proc.returncode}")
-    with dest.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(CHUNK), b""):
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
-            total += len(chunk)
-    return total, h.hexdigest()
+    return h.hexdigest()
 
 
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="校验 GitHub 上 LFS 实体的 SHA-256")
-    ap.add_argument("--repo", required=True, help="owner/repo")
+def fetch(url: str, dest: Path, timeout: int = 3600) -> tuple[bool, str]:
+    """下载 url 到 dest（支持 Range 续传）。返回 (ok, message)。"""
+    part = dest.with_suffix(dest.suffix + ".part")
+    last = "unknown"
+    for attempt in range(12):
+        have = part.stat().st_size if part.exists() else 0
+        cmd = ["curl", "-sL", "--max-time", str(timeout), "-w", "%{http_code}",
+               "--output", str(part) + ".seg"]
+        if have:
+            # 只用 Range 头续传；不要再叠加 -C -（二者冲突会导致
+            # 服务端返回完整内容而 curl 报 33/36，文件被截断重写）
+            cmd += ["-H", f"Range: bytes={have}-"]
+        cmd += [url]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        code = (r.stdout or "").strip()[-3:]
+        seg = Path(str(part) + ".seg")
+        if r.returncode == 0 and seg.exists() and seg.stat().st_size > 0:
+            # 关键：服务端若忽略 Range 返回 200（全文），必须覆盖而非追加，
+            # 否则文件内容重复，SHA-256 必然不符。
+            if have and code == "206":
+                with part.open("ab") as out, seg.open("rb") as fh:
+                    shutil.copyfileobj(fh, out)
+            else:
+                shutil.copyfile(str(seg), str(part))
+            seg.unlink(missing_ok=True)
+            shutil.move(str(part), str(dest))
+            return True, "ok"
+        if seg.exists():
+            # 即使 curl 报错也可能拿到了部分数据，先追加再重试
+            with part.open("ab") as out, seg.open("rb") as fh:
+                shutil.copyfileobj(fh, out)
+            seg.unlink(missing_ok=True)
+        last = f"curl rc={r.returncode} (已累计 {part.stat().st_size if part.exists() else 0} B)"
+        time.sleep(2 + attempt * 2)
+    return False, last
+
+
+def verify_one(repo: str, branch: str, oid: str, rel: str, local: Path,
+               workdir: Path) -> dict:
+    url = MEDIA.format(repo=repo, branch=branch, path=rel)
+    dest = workdir / Path(rel).name
+    local_sha = sha256_of(local) if local.exists() else None
+    rec = {"path": rel, "oid": oid, "localSha256": local_sha,
+           "localSize": local.stat().st_size if local.exists() else None,
+           "remoteSize": None, "remoteSha256": None, "ok": False, "note": ""}
+
+    t0 = time.time()
+    ok, msg = fetch(url, dest)
+    rec["note"] = msg
+    if not ok:
+        rec["note"] = f"下载失败: {msg}"
+        return rec
+    rec["remoteSize"] = dest.stat().st_size
+    rec["remoteSha256"] = sha256_of(dest)
+    rec["ok"] = (rec["remoteSha256"] == local_sha)
+    rec["seconds"] = round(time.time() - t0, 1)
+    if not rec["ok"]:
+        rec["note"] = "SHA-256 不一致"
+    dest.unlink(missing_ok=True)
+    return rec
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="校验 GitHub LFS 实体 SHA-256")
+    ap.add_argument("--repo", required=True, help="owner/name")
     ap.add_argument("--branch", default="main")
-    ap.add_argument("--limit", type=int, default=0, help="只校验前 N 个")
-    ap.add_argument("--json-out", default="", help="把结果写成 JSON")
+    ap.add_argument("--repo-root", default=".", help="本地仓库根目录")
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--timeout", type=int, default=3600)
+    ap.add_argument("--json-out", default=None)
+    ap.add_argument("--only", default=None, help="只校验路径包含该子串的对象")
     args = ap.parse_args(argv)
 
-    objs = lfs_objects()
-    if args.limit:
-        objs = objs[: args.limit]
+    root = Path(args.repo_root).resolve()
+    objs = lfs_objects(root)
+    if args.only:
+        objs = [o for o in objs if args.only in o[1]]
     if not objs:
-        print("没有 LFS 对象", file=sys.stderr)
-        return 1
+        print("没有 LFS 对象可校验", file=sys.stderr)
+        return 2
 
-    base = f"https://media.githubusercontent.com/media/{args.repo}/{args.branch}"
+    print(f"LFS 对象 {len(objs)} 个，并发 {args.workers}，仓库 {args.repo}@{args.branch}")
+    workdir = Path(tempfile.mkdtemp(prefix="lfsverify_"))
     results = []
-    ok = bad = 0
-    with tempfile.TemporaryDirectory() as td:
-        dest = Path(td) / "obj.bin"
-        for oid, path in objs:
-            url = f"{base}/{path}"
-            t0 = time.time()
-            try:
-                size, digest = download(url, dest)
-                good = digest == oid
-            except Exception as e:
-                size, digest, good = 0, f"error: {e}", False
-            ok += good
-            bad += (not good)
-            results.append({
-                "path": path,
-                "expectedSha256": oid,
-                "actualSha256": digest,
-                "bytes": size,
-                "ok": bool(good),
-                "durationSec": round(time.time() - t0, 2),
-            })
-            print(f"  {'OK  ' if good else 'FAIL'} {size:>12,} B  {path}"
-                  f"  ({results[-1]['durationSec']}s)")
-            if not good:
-                print(f"        expected {oid[:24]}  got {str(digest)[:24]}")
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
+            futs = {
+                ex.submit(verify_one, args.repo, args.branch, oid, rel, local, workdir):
+                    rel for oid, rel, local in objs
+            }
+            for fut in concurrent.futures.as_completed(futs):
+                rel = futs[fut]
+                try:
+                    rec = fut.result()
+                except Exception as exc:  # noqa: BLE001
+                    rec = {"path": rel, "ok": False, "note": f"异常: {exc}"}
+                results.append(rec)
+                flag = "OK  " if rec.get("ok") else "FAIL"
+                print(f"  {flag} {rec.get('remoteSize') or 0:>12,}  {rel}  ({rec.get('note','')})")
+    finally:
+        shutil.rmtree(workdir, ignore_errors=True)
 
-    summary = {
-        "repo": args.repo,
-        "branch": args.branch,
-        "checkedAt": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-        "total": len(results),
-        "matched": ok,
-        "mismatched": bad,
-        "allMatched": bad == 0,
-        "objects": results,
-    }
-    print(f"\nLFS 远端 SHA-256 校验：{ok}/{len(results)} 一致，{bad} 不一致")
+    ok_n = sum(1 for r in results if r.get("ok"))
+    total = len(results)
+    print(f"\n合计：通过 {ok_n} / 失败 {total - ok_n} （共 {total} 个）")
     if args.json_out:
         Path(args.json_out).write_text(
-            json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"报告已写入 {args.json_out}")
-    return 0 if bad == 0 else 1
+            json.dumps({"repo": args.repo, "branch": args.branch,
+                        "passed": ok_n, "total": total, "results": results},
+                       ensure_ascii=False, indent=2),
+            encoding="utf-8")
+        print(f"JSON: {args.json_out}")
+    return 0 if ok_n == total else 1
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())
