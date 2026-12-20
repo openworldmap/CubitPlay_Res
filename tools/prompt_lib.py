@@ -420,8 +420,20 @@ def _fmt_entry(p: dict) -> str:
             f"  标签    : {', '.join(p.get('tags') or [])}")
 
 
+def _resolve_dir() -> "Path | None":
+    """当前生效的提示词目录；None 表示使用库默认。"""
+    return globals().get("_DEFAULT_PROMPTS_DIR")
+
+
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="CubitPlay_Res 提示词库")
+    ap = argparse.ArgumentParser(
+        description="CubitPlay_Res 提示词库",
+        epilog="示例：python3 tools/prompt_lib.py --prompts-dir ./prompts render <id>")
+    # 全局参数：所有子命令共用，便于消费端从任意目录调用
+    ap.add_argument("--prompts-dir", default=None,
+                    help="提示词条目目录（默认 <repo>/prompts）")
+    ap.add_argument("--repo-root", default=None,
+                    help="仓库根目录（默认按本文件位置推断）")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("list", help="列出全部条目")
@@ -444,9 +456,22 @@ def main(argv=None) -> int:
 
     args = ap.parse_args(argv) if argv is not None else ap.parse_args()
 
+    # 解析目录：显式 --prompts-dir > --repo-root/prompts > 默认仓库位置
+    prompts_dir = None
+    if getattr(args, "prompts_dir", None):
+        prompts_dir = Path(args.prompts_dir).expanduser()
+    elif getattr(args, "repo_root", None):
+        prompts_dir = Path(args.repo_root).expanduser() / "prompts"
+    if prompts_dir is not None:
+        if not prompts_dir.is_dir():
+            print(f"[error] 提示词目录不存在：{prompts_dir}", file=sys.stderr)
+            return 2
+        # 让库函数统一走这个目录
+        globals()["_DEFAULT_PROMPTS_DIR"] = prompts_dir
+
     try:
         if args.cmd == "list":
-            items = load_prompts()
+            items = load_prompts(_resolve_dir())
             for p in items:
                 print(_fmt_entry(p))
                 print()
@@ -454,11 +479,11 @@ def main(argv=None) -> int:
             return 0
 
         if args.cmd == "show":
-            print(_fmt_entry(get_prompt(args.id)))
+            print(_fmt_entry(get_prompt(args.id, _resolve_dir())))
             return 0
 
         if args.cmd == "render":
-            p = get_prompt(args.id)
+            p = get_prompt(args.id, _resolve_dir())
             if args.original:
                 print(original_text(p))
                 return 0
@@ -473,14 +498,15 @@ def main(argv=None) -> int:
 
         if args.cmd == "search":
             items = search(query=args.query, tag=args.tag,
-                           granularity=args.granularity, model=args.model)
+                           granularity=args.granularity, model=args.model,
+                           prompts_dir=_resolve_dir())
             for p in items:
                 print(f"{p.get('id'):42s} | {p.get('title')[:48]}")
             print(f"\n共 {len(items)} 条")
             return 0
 
         if args.cmd == "verify":
-            rep = verify()
+            rep = verify(_resolve_dir())
             for e in rep.errors:
                 print(f"[error] {e}", file=sys.stderr)
             for w_ in rep.warnings:

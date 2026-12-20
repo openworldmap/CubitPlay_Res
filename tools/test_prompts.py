@@ -18,6 +18,7 @@ from __future__ import annotations
 import copy
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -233,6 +234,62 @@ class TestSearch(unittest.TestCase):
     def test_search_empty_result_is_empty_list(self):
         self.assertEqual(search(query="zzzzz-not-present-zzzzz",
                                 prompts_dir=PROMPTS_DIR), [])
+
+
+class TestCLI(unittest.TestCase):
+    """CLI 行为 —— 消费端必须能从任意目录调用。"""
+
+    def _run(self, *args):
+        r = subprocess.run(
+            [sys.executable, str(Path(__file__).resolve().parent / "prompt_lib.py"),
+             *args],
+            capture_output=True, text=True, cwd=str(REPO_ROOT))
+        return r
+
+    def test_verify_via_cli(self):
+        r = self._run("verify")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("错误 0", r.stdout)
+
+    def test_prompts_dir_flag_allows_any_cwd(self):
+        """消费端只下载少量文件时，用 --prompts-dir 指定目录即可。"""
+        with tempfile.TemporaryDirectory() as td:
+            dst = Path(td) / "prompts"
+            shutil.copytree(PROMPTS_DIR, dst)
+            r = subprocess.run(
+                [sys.executable,
+                 str(Path(__file__).resolve().parent / "prompt_lib.py"),
+                 "--prompts-dir", str(dst), "verify"],
+                capture_output=True, text=True, cwd=td)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("错误 0", r.stdout)
+
+    def test_prompts_dir_missing_is_clean_error(self):
+        r = subprocess.run(
+            [sys.executable,
+             str(Path(__file__).resolve().parent / "prompt_lib.py"),
+             "--prompts-dir", "/nonexistent/prompts", "verify"],
+            capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("不存在", r.stderr)
+
+    def test_render_via_cli_with_override(self):
+        r = self._run("render", "astra-isometric-fantasy-game-scene",
+                      "--set", "artStyle=hand-painted")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("hand-painted", r.stdout)
+
+    def test_render_original_via_cli_is_verbatim(self):
+        r = self._run("render", "fable-52-handpainted-art-history-speedrun",
+                      "--original")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(r.stdout.startswith("Create a 15-second high-speed art history"))
+
+    def test_bad_set_syntax_is_clean_error(self):
+        r = self._run("render", "astra-isometric-fantasy-game-scene",
+                      "--set", "noEqualsSign")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("KEY=VALUE", r.stderr)
 
 
 class TestMutations(unittest.TestCase):

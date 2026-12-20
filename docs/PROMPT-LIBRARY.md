@@ -138,6 +138,23 @@ python3 tools/prompt_lib.py render fable-52-handpainted-art-history-speedrun --o
 python3 tools/prompt_lib.py verify
 ```
 
+### 消费端：从任意目录调用
+
+`--prompts-dir` 是**全局参数**，所有子命令共用。消费端只下载需要的文件时：
+
+```bash
+# 只拉 schema + 库 + 需要的条目，然后从任意 cwd 调用
+curl -sLO https://raw.githubusercontent.com/openworldmap/CubitPlay_Res/main/tools/prompt_lib.py
+curl -sLO https://raw.githubusercontent.com/openworldmap/CubitPlay_Res/main/catalog/schemas/prompt.schema.json
+curl -sLO https://raw.githubusercontent.com/openworldmap/CubitPlay_Res/main/prompts/<slug>/prompt.json
+
+python3 tools/prompt_lib.py --prompts-dir ./prompts verify
+python3 tools/prompt_lib.py --prompts-dir ./prompts render <id>
+```
+
+> ⚠️ `raw.githubusercontent.com` 有速率限制。批量拉取时请在请求之间加 2–3 秒间隔，
+> 否则会静默返回空响应（本机实测：连续 6 个请求无间隔只成功 1 个）。
+
 代码内调用：
 
 ```python
@@ -268,8 +285,8 @@ python3 tools/bundle_prompts.py --out /home/ubuntu/Projects/_bundles/cubitplay_p
 | 项 | 值 |
 |---|---|
 | 文件数 | 51 |
-| 字节数 | 189,529 |
-| SHA-256 | `929cf4436fa7499df4c56f7bd2d7d4f761e59439a7c1fa46ec0b666a59351330` |
+| 字节数 | 190,679 |
+| SHA-256 | `a5aeb5488bcd273aae72157764619b63f76aa9c000735de3db063ab8b1569d59` |
 | 归档内验证 | 5 / 5 通过 |
 
 归档是**确定性**的：文件按路径排序、`mtime` 归零、`uid/gid` 归零，
