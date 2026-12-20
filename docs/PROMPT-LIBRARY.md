@@ -35,6 +35,8 @@ prompts/
     prompt.json
   astra-6-3-yuanming-realism-iteration/         # 两轮式画质迭代
     prompt.json
+  astra-6-3-pixel-miniature-world-webgl/         # 3D 像素微缩世界（图片 OCR）
+    prompt.json
 catalog/
   schemas/
     prompt.schema.json                # 条目 Schema（校验器读它）
@@ -182,7 +184,36 @@ GPT-6.3 Astra 持续模式实际完成（自述工作 24 小时，产出 8 车 8
 **指名具体缺陷（室内假/室外假/环境假）→ 换一套研究方法 → 引入独立判定者
 （子智能体）→ 设置不可绕过的终止条件**。把「我觉得不够好」变成可执行的验收流程。
 
-### 3.5 补充：手绘矢量插画科普动画
+### 3.5 3D 像素微缩世界（WebGL2 三段式）—— **图片 OCR 来源**
+
+- **条目**：`astra-6-3-pixel-miniature-world-webgl`
+- **模型**：GPT-6.3 Astra（已由 OpenAI 官方页确认）
+- **来源**：<https://news.qq.com/rain/a/20261213A065US00>（腾讯新闻 / 藏师傅，2026-12-13）
+- **取得方式**：**`image-ocr`** —— 该提示词在原文里是**一张图**，不是 HTML 正文
+- **粒度**：`full-scene`
+
+原文图是 **1920×1080 原图，三栏并列版式**：
+
+| 栏 | 标题 | 内容 |
+|---|---|---|
+| 01 | 场景设计与建模 | 场景（**方括号内可替换主题**）、任务、构图、造型 |
+| 02 | 光照与像素渲染 | 延迟渲染 G-buffer、光照、SSAO、体积光、像素合成、移轴 |
+| 03 | 动态、镜头与验收 | 模拟、Boids 群体、互动、运镜、性能、验收 |
+
+**结构亮点**：
+- `场景` 段落用**方括号**包住可替换主题 —— 原图明确写「只需替换方括号 [ ] 内的场景描述」
+- 02 段给出**可执行的渲染规格**：`gl.drawBuffers` 写 G-buffer、`DEPTH_COMPONENT24` 存深度、
+  SSAO 邻域 12 点、Blinn-Phong 高光指数 64→8、体积光 16 步 Ray Marching、
+  4×4 Bayer 抖动锁像素格、最终 `gl.NEAREST` 放大 4 倍到 1920×1080
+- 03 段的**验收**段要求「实际运行并截取四幅全景、主体近景与夜景，逐张检查遮挡、穿模、
+  空背面和过曝，回放查闪烁」—— 把 QA 写进提示词本身
+
+**参数化**：三栏分别对应 `sceneDesign` / `rendering` / `dynamics` 三个参数。
+
+> ⚠️ 本条 `quoteMethod` 标记为 **`image-ocr`**，与文字版条目严格区分；
+> OCR 结果经人工校正噪声，但个别技术名词（如材质段）可能有 OCR 偏差。
+
+### 3.6 补充：手绘矢量插画科普动画
 
 - **条目**：`astra-handdrawn-vector-explainer`
 - **模型**：GPT-6.3 Astra（**已由 OpenAI 官方页独立确认**；原文同时注明「Fable 5.2 应该也行」）
@@ -263,7 +294,7 @@ hits = search(tag="astra", granularity="full-scene")
 `model.versionClaim`（来源自述）与 `model.versionVerified`（是否经官方页独立确认）
 分开存。
 
-**当前 7 条已全部完成官方核验**（`versionVerified: true`）：
+**当前 8 条已全部完成官方核验**（`versionVerified: true`）：
 
 | 模型 | 官方核验页 | 核验到的信息 |
 |---|---|---|
@@ -349,6 +380,30 @@ hits = search(tag="astra", granularity="full-scene")
 
 ---
 
+## 8.5 抓取通道：浏览器兜底（`tools/browser_fetch.py`）
+
+纯 HTTP 抓取在中文站点上经常拿到空壳页。实测：
+
+| 站点 | curl | Patchright 浏览器 |
+|---|---|---|
+| 腾讯新闻文章 | 0 字（正文在 JS） | ✅ 6,272 字 + 42 张图 |
+| 掘金文章 | 14 字 | ✅（但 API 更直接） |
+| 百度移动版 | 403 | ✅ 1,695 字 |
+| 头条搜索 | 403 | ✅ 2,093 字 |
+| Sogou | anticaptcha | 仍被拦 |
+
+```bash
+python3 tools/browser_fetch.py --url <URL> --images --json-out /tmp/page.json
+```
+
+解释器自动探测顺序：`$SCRAPLING_PYTHON` → `~/Projects/Scrapling/.venv/bin/python` → 当前解释器。
+
+**配合图片 OCR**：腾讯新闻那篇的关键提示词只在**图片**里，正文 HTML 拿不到。
+做法是 `--images` 取到正文图 → 去掉 URL 尾部的 `/641` 拿**原图**（1440~1920px 宽）
+→ tesseract `chi_sim+eng`，**三栏并列版式必须先按栏裁切再 OCR**，否则串栏。
+
+---
+
 ## 9. 打包与交付
 
 ```bash
@@ -362,9 +417,9 @@ python3 tools/bundle_prompts.py --out /home/ubuntu/Projects/_bundles/cubitplay_p
 
 | 项 | 值 |
 |---|---|
-| 文件数 | 55 |
-| 字节数 | 197,944 |
-| SHA-256 | `7c6a84cec3a0c163e68831153e1682e8ab0f3653977dcfe3ee65201a2a96bb00` |
+| 文件数 | 57 |
+| 字节数 | 205,469 |
+| SHA-256 | `0b11beaabf1b30557525af3a56b4b2e4e6f33d94d66a517049bc206a5eaeffdc` |
 | 归档内验证 | 5 / 5 通过 |
 
 归档内容包含 `reports/remote-lfs-verify.json` —— GitHub 上 9 个 LFS 对象的

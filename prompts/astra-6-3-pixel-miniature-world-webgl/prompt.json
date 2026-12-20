@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0",
+  "id": "astra-6-3-pixel-miniature-world-webgl",
+  "title": "GPT-6.3 Astra：3D 像素微缩世界 —— WebGL2 三段式生成提示词",
+  "model": {
+    "name": "GPT-6.3 Astra",
+    "vendor": "OpenAI",
+    "versionClaim": "GPT-6.3 Astra",
+    "versionVerified": true,
+    "notes": "模型名已由 OpenAI 官方发布页 https://openai.com/index/introducing-gpt-6-3-astra/ 确认。原文出处为藏师傅《藏师傅的 6.3 Astra 玩法和提示词大全》（腾讯新闻，2026-12-13），该文以图片形式给出本提示词模板。"
+  },
+  "source": {
+    "kind": "community-blog",
+    "url": "https://news.qq.com/rain/a/20261213A065US00",
+    "publisher": "腾讯新闻 / 藏师傅",
+    "publishedAt": "2026-12-13",
+    "retrievedAt": "2026-12-20",
+    "visibility": "public-readable",
+    "language": "zh",
+    "license": null,
+    "quoteMethod": "image-ocr",
+    "evidence": [
+      {
+        "kind": "sha256",
+        "value": "1c5ede7f2a517bcc405bcc91d9e901f80bba22bfe218efca7ac25471e0b390ee",
+        "note": "sourceText（OCR 复原文本）SHA-256"
+      },
+      {
+        "kind": "ocr-text",
+        "value": "https://inews.gtimg.com/om_bt/OKfdYWngdnCa_BxGfdGOQeAw3pzic0DtxCyjtoqq4BnX4AA/0",
+        "note": "原文图片：1920x1080 原图，正文为三栏并列版式"
+      },
+      {
+        "kind": "screenshot",
+        "value": "https://inews.gtimg.com/om_bt/OKfdYWngdnCa_BxGfdGOQeAw3pzic0DtxCyjtoqq4BnX4AA/0",
+        "note": "模板标题「3D 像素微缩世界，生成提示词」，三栏依次为 01 场景设计与建模 / 02 光照与像素渲染 / 03 动态、镜头与验收"
+      }
+    ]
+  },
+  "scope": {
+    "granularity": "full-scene",
+    "target": "3D voxel miniature diorama scene rendered with native WebGL 2 + GLSL ES 3.00",
+    "renderTarget": "Single-file HTML (WebGL 2, offline double-click runnable), 1920x1080"
+  },
+  "sourceText": {
+    "text": "01 | 场景设计与建模\n\n场景 [《西游记》东海龙宫。海水深蓝，琉璃金瓦、朱柱、琥珀窗光。双檐水晶宫居中含后，石阶连桥。通天金箍棒竖立于殿前圆台正中，顶端出画，台面刻金浪纹，调机位让棒身偏左避开正门。青龙盘游獠后，只入远景。南有琉璃明珠门，东有沉船，北有钟鼓亭，西有水母洞。近处珊瑚转过，海面折射的焦散沿瓦脊流动。]\n\n任务 用原生 WebGL 2 与 GLSL ES 3.00 写引擎。按主题补全地貌、光色和动态。程序生成网格和材质，全部内嵌单文件 HTML，双击离线运行。禁用外链、平面布景或占位模型。\n\n构图 做一座可绕行的 3D 体素微缩景观。主景宽 8X12 单位，正交视宽 44，初始方位角 30 度、俯角 28 度。前景压住两角，中景留出通向主体的路径，远景分层降对比。每转 90 度都有独立地标，补齐背面与地形边界。\n\n造型 先搭轮廓和高差，再沿结构线排布构件，补接缝、压边与发光细节。硬边用阶梯体块，曲面用 Catmull-Rom 样条扫掠截面，避免尖刺。\n\n02 | 光照与像素渲染\n\n延迟渲染 用 gl.drawBuffers 写 960x540 的 G-buffer。两张 RGBAS8 存底色与自发光、法线与粗糙度。用 DEPTH_COMPONENT24 存深度，逆投影重建世界坐标。\n\n光照 冷色天光加斜侧主光。静态阴影图 2048x2048，动态 1024x1024，PCF 四点滤波。SSAO 邻域取 12 点压暗接缝。Blinn-Phong 高光指数随粗糙度从 64 降至 8。暖灯按 pow(max(0.,1.-d*d/(r*r)),2.) 衰减。\n\n体积光 沿视线 Ray Marching 至可见表面，16 步查阴影累积散射。双层流动噪声调制光束。高亮阈值 0.8，半分辨率与 1/6 分辨率分离高斯模糊。\n\n像素合成 2x2 降采样至 480x270，再 Bayer 抖动。高光。四邻域深度差给前景内侧描一格暗边。提升 8 级明度，4x4 Bayer 拌色强度 0.02，锁定像素格防闪烁。\n\n移轴 焦平面穿过主体，斜率约 0.7。设 d 为离焦距离，散焦半径为 3.*smoothstep(4.,18.,abs(d)) 像素。按深度拒绝跨层采样。最后用 gl.NEAREST 放大 4 倍至 1920x1080。\n\n03 | 动态、镜头与验收\n\n模拟 固定步长 dt = 1/60 秒，每帧最多追 4 步。按题材用风场或流场驱动粒子，柔性结构根部固定、末端滞后。鱼群群体用 Boids 分离、对齐、聚合，权重 1.5、1、0.8，额外避障并限速。\n\n互动 拖动环视，滚轮或双指缩放，双击物体平滑移近。用深度拾取点击位置，施加半径 6 的径向脉冲，强度按 exp(-2.*t) 衰减，粒子和生物避让后回归。给核心地标设计一次专属触发动画与局部光照反馈。\n\n运镜 提供自由游览和自动导览。前 5 秒交代全景，第 6 秒横移展示主体，10 秒绕至侧后方，16 秒依次看四处细节，4 秒触发地标，最后 5 秒拉远至夜景。用 smoothstep 缓动，焦点锁定世界坐标。日光渐转月光，灯火逐层亮起。\n\n性能 静态网格合批，重复件用实例绘制，复用粒子池。低于 30 fps 时减少光线步数和远景粒子。支持横竖屏重构图、暂停、隐藏界面和截图。\n\n验收 实际运行并截取四幅全景、主体近景与夜景。逐张检查遮挡、穿模、空背面和过曝，回放查闪烁。修正后复测交互，交付完整代码，禁止伪代码或省略实现。",
+    "lang": "zh",
+    "extraction": "image-ocr: 腾讯新闻文章第 8 张正文图（1920x1080 原图），三栏并列版式；按栏裁切后以 tesseract chi_sim+eng（--psm 4/6，2~4 倍 LANCZOS 放大）逐栏识别，人工校正 OCR 噪声"
+  },
+  "tags": [
+    "astra",
+    "gpt6",
+    "webgl",
+    "voxel",
+    "diorama",
+    "pixel-art",
+    "threejs",
+    "g-buffer",
+    "ssao",
+    "volumetric-light",
+    "boids",
+    "zh",
+    "3d-game"
+  ],
+  "template": {
+    "template": "{sceneDesign}\n\n{rendering}\n\n{dynamics}",
+    "params": {
+      "sceneDesign": {
+        "default": "场景 [《西游记》东海龙宫。海水深蓝，琉璃金瓦、朱柱、琥珀窗光。双檐水晶宫居中含后，石阶连桥。通天金箍棒竖立于殿前圆台正中，顶端出画，台面刻金浪纹，调机位让棒身偏左避开正门。青龙盘游獠后，只入远景。南有琉璃明珠门，东有沉船，北有钟鼓亭，西有水母洞。近处珊瑚转过，海面折射的焦散沿瓦脊流动。]\n\n任务 用原生 WebGL 2 与 GLSL ES 3.00 写引擎。按主题补全地貌、光色和动态。程序生成网格和材质，全部内嵌单文件 HTML，双击离线运行。禁用外链、平面布景或占位模型。\n\n构图 做一座可绕行的 3D 体素微缩景观。主景宽 8X12 单位，正交视宽 44，初始方位角 30 度、俯角 28 度。前景压住两角，中景留出通向主体的路径，远景分层降对比。每转 90 度都有独立地标，补齐背面与地形边界。\n\n造型 先搭轮廓和高差，再沿结构线排布构件，补接缝、压边与发光细节。硬边用阶梯体块，曲面用 Catmull-Rom 样条扫掠截面，避免尖刺。",
+        "description": "第 01 段：场景描述（方括号内可替换主题）、任务、构图、造型"
+      },
+      "rendering": {
+        "default": "延迟渲染 用 gl.drawBuffers 写 960x540 的 G-buffer。两张 RGBAS8 存底色与自发光、法线与粗糙度。用 DEPTH_COMPONENT24 存深度，逆投影重建世界坐标。\n\n光照 冷色天光加斜侧主光。静态阴影图 2048x2048，动态 1024x1024，PCF 四点滤波。SSAO 邻域取 12 点压暗接缝。Blinn-Phong 高光指数随粗糙度从 64 降至 8。暖灯按 pow(max(0.,1.-d*d/(r*r)),2.) 衰减。\n\n体积光 沿视线 Ray Marching 至可见表面，16 步查阴影累积散射。双层流动噪声调制光束。高亮阈值 0.8，半分辨率与 1/6 分辨率分离高斯模糊。\n\n像素合成 2x2 降采样至 480x270，再 Bayer 抖动。高光。四邻域深度差给前景内侧描一格暗边。提升 8 级明度，4x4 Bayer 拌色强度 0.02，锁定像素格防闪烁。\n\n移轴 焦平面穿过主体，斜率约 0.7。设 d 为离焦距离，散焦半径为 3.*smoothstep(4.,18.,abs(d)) 像素。按深度拒绝跨层采样。最后用 gl.NEAREST 放大 4 倍至 1920x1080。",
+        "description": "第 02 段：延迟渲染 G-buffer、光照、SSAO、体积光、像素合成、移轴"
+      },
+      "dynamics": {
+        "default": "模拟 固定步长 dt = 1/60 秒，每帧最多追 4 步。按题材用风场或流场驱动粒子，柔性结构根部固定、末端滞后。鱼群群体用 Boids 分离、对齐、聚合，权重 1.5、1、0.8，额外避障并限速。\n\n互动 拖动环视，滚轮或双指缩放，双击物体平滑移近。用深度拾取点击位置，施加半径 6 的径向脉冲，强度按 exp(-2.*t) 衰减，粒子和生物避让后回归。给核心地标设计一次专属触发动画与局部光照反馈。\n\n运镜 提供自由游览和自动导览。前 5 秒交代全景，第 6 秒横移展示主体，10 秒绕至侧后方，16 秒依次看四处细节，4 秒触发地标，最后 5 秒拉远至夜景。用 smoothstep 缓动，焦点锁定世界坐标。日光渐转月光，灯火逐层亮起。\n\n性能 静态网格合批，重复件用实例绘制，复用粒子池。低于 30 fps 时减少光线步数和远景粒子。支持横竖屏重构图、暂停、隐藏界面和截图。\n\n验收 实际运行并截取四幅全景、主体近景与夜景。逐张检查遮挡、穿模、空背面和过曝，回放查闪烁。修正后复测交互，交付完整代码，禁止伪代码或省略实现。",
+        "description": "第 03 段：模拟、Boids 群体、互动、运镜、性能、验收"
+      }
+    }
+  },
+  "provenance": "fetched by tools/browser_fetch.py (Patchright/Chromium) on 2026-12-20; page text via DOM innerText, body image original fetched from inews.gtimg.com; prompt text recovered by per-column OCR of the 1920x1080 original image (tesseract chi_sim+eng) and manually corrected. This is IMAGE-OCR derived content, not HTML article text."
+}
