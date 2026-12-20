@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "id": "fable-52-handpainted-art-history-speedrun",
+  "title": "Fable 5.2 手绘画风连续重绘动画（跨 4 万年画风切换）",
+  "model": {
+    "name": "Claude Fable 5.2",
+    "vendor": "Anthropic",
+    "versionClaim": "Claude Fable 5.2",
+    "versionVerified": true,
+    "notes": "模型名与发布日期均已由 Anthropic 官方页独立确认：https://www.anthropic.com/claude-fable-and-mythos-5-2 —— 标题『Introducing Claude Fable 5.2 and Claude Mythos 5.2』，页面标注发布日 November 9, 2026。"
+  },
+  "source": {
+    "kind": "community-blog",
+    "url": "https://www.163.com/dy/article/LBDBC6QO0511CSAO.html",
+    "publisher": "爱范儿 / ifanr（转载 APPSO 整理的社区提示词）",
+    "publishedAt": "2026-11-09",
+    "retrievedAt": "2026-12-20",
+    "visibility": "public-readable",
+    "language": "en",
+    "license": null,
+    "quoteMethod": "html-text",
+    "evidence": [
+      {
+        "kind": "sha256",
+        "value": "0e691b997f4a3e3bbb83262223f457b61f6abeb630a49245fb1287c8f731009e",
+        "note": "英文 Prompt 原文 SHA-256"
+      },
+      {
+        "kind": "line-range",
+        "value": "Anthropic 官方页标题与日期 November 9, 2026",
+        "note": "模型名与发布日期核验证据"
+      }
+    ]
+  },
+  "scope": {
+    "granularity": "style-and-look",
+    "target": "15s 手绘/插画风连续重绘动画（跨艺术史画风切换）",
+    "renderTarget": "video generation via model native animation"
+  },
+  "sourceText": {
+    "text": "Create a 15-second high-speed art history speedrun animation.Show a person sitting at a small table with a drink, and a cat nearby, continuously repainted in rapid succession through major art styles across 40,000 years.Each style transition is very fast. Corner text labels the year/era.Throughout the video, the cat is doing its own little subplot, and in the final 2026 frame the cat knocks over or breaks the cup.Keep it playful, fluid, and cinematic.",
+    "lang": "en"
+  },
+  "enhancedText": {
+    "text": "Create a 15-second high-speed art history speedrun animation. Show a person sitting at a small table with a drink, and a cat nearby, continuously repainted in rapid succession through major art styles across 40,000 years. Each style transition is very fast. Corner text labels the year/era. Throughout the video, the cat is doing its own little subplot, and in the final 2026 frame the cat knocks over or breaks the cup. Keep it playful, fluid, and cinematic.\n\n风格段落（按原文中文版的画风清单展开，用于高品质手绘画面）：洞穴壁画 → 古埃及壁画 → 公元前 530 年阿提卡黑绘陶 → 哥特手抄本 → 1503 年盛期文艺复兴 → 日本浮世绘巨浪 → 1889 年后印象派 → 1912 年立体主义 → 1993 年早期光线追踪 CGI → 2026 年扁平现代矢量插画。每个风格段落保持同一人物与猫的轮廓特征可辨认，只换笔触、上色方式与材质表现。",
+    "rationale": "在英文原文基础上补入来源文章中文版已列出的具体画风序列，使『手绘画面』落到可复现的风格清单；叙事结构、时长、切换速度与结尾彩蛋均保持原文不变。",
+    "params": {
+      "styleSequence": {
+        "default": "cave painting → ancient Egyptian → Attic black-figure → Gothic manuscript → Renaissance → ukiyo-e great wave → Impressionism → Cubism → early ray-traced CGI → flat modern vector",
+        "description": "画风切换序列"
+      }
+    }
+  },
+  "template": {
+    "template": "Create a {duration}-second high-speed art history speedrun animation. Show {subject}, continuously repainted in rapid succession through major art styles across {span}. Each style transition is very fast. Corner text labels the year/era. Throughout the video, {subplot}. Keep it playful, fluid, and cinematic.\n\nStyle sequence: {styleSequence}.",
+    "params": {
+      "duration": {
+        "default": "15-second",
+        "description": "时长"
+      },
+      "subject": {
+        "default": "a person sitting at a small table with a drink, and a cat nearby",
+        "description": "画面主体"
+      },
+      "span": {
+        "default": "40,000 years",
+        "description": "画风跨越的时间跨度"
+      },
+      "subplot": {
+        "default": "the cat is doing its own little subplot, and in the final 2026 frame the cat knocks over or breaks the cup",
+        "description": "贯穿的叙事小线"
+      },
+      "styleSequence": {
+        "default": "cave painting → ancient Egyptian → Attic black-figure → Gothic manuscript → Renaissance → ukiyo-e great wave → Impressionism → Cubism → early ray-traced CGI → flat modern vector",
+        "description": "画风切换序列"
+      }
+    }
+  },
+  "tags": [
+    "fable",
+    "claude",
+    "anthropic",
+    "hand-drawn",
+    "illustration",
+    "art-style",
+    "animation",
+    "speedrun"
+  ],
+  "provenance": "fetched by tools/web_fetch.py from 163.com (ifANr) on 2026-12-20; Prompt block copied verbatim; style sequence mirrored from the article's own Chinese restatement."
+}

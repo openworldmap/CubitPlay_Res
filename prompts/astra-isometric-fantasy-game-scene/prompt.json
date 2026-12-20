@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.0",
+  "id": "astra-isometric-fantasy-game-scene",
+  "title": "等距幻想游戏画面（镜头 / 画风 / 性能 / 交互 / 终止条件一次写全）",
+  "model": {
+    "name": "GPT-6.3 Astra",
+    "vendor": "OpenAI",
+    "versionClaim": "GPT-6.3 Astra",
+    "versionVerified": true,
+    "notes": "模型名已由 OpenAI 官方发布页独立确认：https://openai.com/index/introducing-gpt-6-3-astra/ （og:title 'Introducing GPT‑6.3 Astra'，og:description 'We're introducing GPT-6.3 Astra, our new flagship model for your hardest work.'）。该页未暴露发布日期，故 publishedAt 留空。来源提示词站自身写作 'GPT-6 Astra'，本条目按官方名归一为 6.3 并保留原文。"
+  },
+  "source": {
+    "kind": "aggregator",
+    "url": "https://astra3d.app/prompts/isometric-fantasy-graphics-demo",
+    "publisher": "astra3d.app（GPT-6 Astra 3D Prompts 索引站）",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-20",
+    "visibility": "public-readable",
+    "language": "en",
+    "license": null,
+    "quoteMethod": "html-pre",
+    "evidence": [
+      {
+        "kind": "sha256",
+        "value": "c1a41e22b8fff3529448c7d6f6263c46bebf497636e32eb6e717b8260ac5edb4",
+        "note": "sourceText 原文 SHA-256"
+      },
+      {
+        "kind": "line-range",
+        "value": "OpenAI 官方页 og:title / og:description",
+        "note": "模型名核验证据"
+      },
+      {
+        "kind": "sha256",
+        "value": "",
+        "note": "官方页 URL 见 notes"
+      }
+    ]
+  },
+  "scope": {
+    "granularity": "full-scene",
+    "target": "isometric fantasy game scene / graphics demo",
+    "renderTarget": "Three.js (browser)"
+  },
+  "sourceText": {
+    "text": "Build me a graphics demo: isometric camera, voxel-ish art style with realistic shading and reflective wet floors, a character in an interesting scene. Fantasy setting (think Elden Ring, Diablo). Three.js in browser, >60fps. Don't download assets. Time limit of 1 hour. Controls: click to move the character, camera lazy-follows; drag to rotate camera; scroll to zoom in/out. No gameplay for now. World should feel alive: motion, animations, subtle environmental behaviors. Area around player should look expansive, but only allow movement in a limited space. No need to confirm the art with me or ask questions, just go!",
+    "lang": "en"
+  },
+  "template": {
+    "template": "Build me a graphics demo: {camera} camera, {artStyle} art style with {shading} and {floorMaterial} floors, a character in an interesting scene. Fantasy setting ({settingReference}). {renderer} in browser, {fps}. Don't download assets. Time limit of {timeLimit}. Controls: {controls}. {gameplayScope}. World should feel alive: motion, animations, subtle environmental behaviors. {worldExtent}. No need to confirm the art with me or ask questions, just go!",
+    "params": {
+      "camera": {
+        "default": "isometric",
+        "description": "相机类型",
+        "enum": [
+          "isometric",
+          "orthographic",
+          "third-person",
+          "top-down"
+        ]
+      },
+      "artStyle": {
+        "default": "voxel-ish",
+        "description": "主画风",
+        "enum": [
+          "voxel-ish",
+          "cel-shaded",
+          "hand-painted",
+          "watercolor",
+          "pixel art",
+          "low-poly",
+          "painterly",
+          "gouache storybook"
+        ]
+      },
+      "shading": {
+        "default": "realistic shading",
+        "description": "着色方式"
+      },
+      "floorMaterial": {
+        "default": "reflective wet",
+        "description": "地面材质特征"
+      },
+      "settingReference": {
+        "default": "think Elden Ring, Diablo",
+        "description": "题材参照"
+      },
+      "renderer": {
+        "default": "Three.js",
+        "description": "渲染栈",
+        "enum": [
+          "Three.js",
+          "Babylon.js",
+          "PlayCanvas",
+          "WebGPU + Three.js"
+        ]
+      },
+      "fps": {
+        "default": ">60fps",
+        "description": "帧率目标"
+      },
+      "timeLimit": {
+        "default": "1 hour",
+        "description": "硬性时间预算"
+      },
+      "controls": {
+        "default": "click to move the character, camera lazy-follows; drag to rotate camera; scroll to zoom in/out",
+        "description": "交互映射"
+      },
+      "gameplayScope": {
+        "default": "No gameplay for now.",
+        "description": "玩法范围边界"
+      },
+      "worldExtent": {
+        "default": "Area around player should look expansive, but only allow movement in a limited space.",
+        "description": "观感与可移动范围的关系"
+      }
+    }
+  },
+  "tags": [
+    "astra",
+    "gpt6",
+    "isometric",
+    "fantasy",
+    "game-scene",
+    "threejs",
+    "voxel"
+  ],
+  "provenance": "crawled by tools/crawl_astra3d.py from astra3d.app on 2026-12-20; sourceText verbatim from the page <pre> block."
+}

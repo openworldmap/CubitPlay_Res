@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "id": "astra-handdrawn-vector-explainer",
+  "title": "手绘矢量插画科普动画（分层构图 + 贝塞尔轮廓 + 自检流程）",
+  "model": {
+    "name": "GPT-6.3 Astra",
+    "vendor": "OpenAI",
+    "versionClaim": "GPT-6.3 Astra",
+    "versionVerified": true,
+    "notes": "原文页面标题即『6.3 Astra』，与 OpenAI 官方发布页 /index/introducing-gpt-6-3-astra/ 一致，模型名已独立确认。原文同时写明『Fable 5.2 应该也行』，但该表述不构成对 Fable 版本的独立确认。"
+  },
+  "source": {
+    "kind": "community-blog",
+    "url": "https://www.woshipm.com/ai/6509676.html",
+    "publisher": "人人都是产品经理（@歸藏的AI工具箱 原创）",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-20",
+    "visibility": "public-readable",
+    "language": "zh",
+    "license": null,
+    "quoteMethod": "html-text",
+    "evidence": [
+      {
+        "kind": "sha256",
+        "value": "562555613bd04e8748b9aeaf4988dc7f4fc3560fdba2c88ed1da1acfdaf621f0",
+        "note": "sourceText 原文 SHA-256"
+      },
+      {
+        "kind": "line-range",
+        "value": "正文段落 42（按 <p> 顺序）",
+        "note": "原文所在段落定位"
+      },
+      {
+        "kind": "ocr-text",
+        "value": "https://news.qq.com/rain/a/20261213A065US00",
+        "note": "同一篇的腾讯新闻图文版；图片版经 tesseract OCR 交叉比对"
+      },
+      {
+        "kind": "line-range",
+        "value": "OpenAI 官方页 og:title / og:description",
+        "note": "模型名核验证据"
+      }
+    ]
+  },
+  "scope": {
+    "granularity": "full-scene",
+    "target": "手绘矢量插画科普动画（画面分层 + 曲线勾勒 + 节奏自检）",
+    "renderTarget": "SVG 动画 / 矢量 MG"
+  },
+  "sourceText": {
+    "text": "帮我做一条几十秒的矢量科普动画，讲清楚「【换成你想问的问题】」。可以参考 Kurzgesagt 讲故事的方式，结合 Yukai Du 的插画质感和 Ordinary Folk 的动效。具体怎么画、怎么讲，你根据题材来发挥。从一个让人好奇的情境开场，讲完原理再回到这一刻，让观众亲眼看到它改变了什么。最精彩的一幕要能当封面。前景从画边错落探入，中景留足空间让主角和环境互动，远景用两三层明暗拉开距离。镜头横移时近快远慢。自然轮廓用三次贝塞尔曲线勾勒，平滑接点保持相切。重复细节沿曲线按弧长排布，大小和间距随透视变化。纹理贴着形体走，颗粒随明暗有疏密。最难讲的那段，关掉字幕看一遍，从原理到结果，能不能一路看清它是怎么变的？中间有跳步，就把它接起来。先挑几个精彩镜头连成小样。放大两倍慢放，检查曲线接缝、细节错位和动作衔接。咱们看完一起调，再做整片。",
+    "lang": "zh"
+  },
+  "template": {
+    "template": "帮我做一条 {duration}的矢量科普动画，讲清楚「{topic}」。可以参考 {storytellingRef} 讲故事的方式，结合 {illustrationRef} 的插画质感和 {motionRef} 的动效。具体怎么画、怎么讲，你根据题材来发挥。从一个让人好奇的情境开场，讲完原理再回到这一刻，让观众亲眼看到它改变了什么。最精彩的一幕要能当封面。前景从画边错落探入，中景留足空间让主角和环境互动，远景用两三层明暗拉开距离。镜头横移时近快远慢。自然轮廓用三次贝塞尔曲线勾勒，平滑接点保持相切。重复细节沿曲线按弧长排布，大小和间距随透视变化。纹理贴着形体走，颗粒随明暗有疏密。最难讲的那段，关掉字幕看一遍，从原理到结果，能不能一路看清它是怎么变的？中间有跳步，就把它接起来。先挑几个精彩镜头连成小样。放大两倍慢放，检查曲线接缝、细节错位和动作衔接。咱们看完一起调，再做整片。",
+    "params": {
+      "duration": {
+        "default": "几十秒",
+        "description": "动画时长"
+      },
+      "topic": {
+        "default": "【换成你想问的问题】",
+        "description": "科普主题"
+      },
+      "storytellingRef": {
+        "default": "Kurzgesagt",
+        "description": "叙事参考"
+      },
+      "illustrationRef": {
+        "default": "Yukai Du",
+        "description": "插画质感参考"
+      },
+      "motionRef": {
+        "default": "Ordinary Folk",
+        "description": "动效参考"
+      }
+    }
+  },
+  "tags": [
+    "astra",
+    "gpt6",
+    "hand-drawn",
+    "vector",
+    "svg",
+    "explainer",
+    "illustration",
+    "zh"
+  ],
+  "provenance": "fetched by tools/web_fetch.py from woshipm.com on 2026-12-20; sourceText copied verbatim from the article's <p> body."
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0",
+  "id": "astra-retro-rpg-voxel-bonfire",
+  "title": "复古 RPG 游戏画面美术规格（Art Direction / Post-Processing / 状态机 / 相机 / HUD / 程序化音频）",
+  "model": {
+    "name": "GPT-6.3 Astra",
+    "vendor": "OpenAI",
+    "versionClaim": "GPT-6.3 Astra",
+    "versionVerified": true,
+    "notes": "同 astra-isometric-fantasy-game-scene：模型名经 OpenAI 官方发布页确认（引入页 /index/introducing-gpt-6-3-astra/）。"
+  },
+  "source": {
+    "kind": "aggregator",
+    "url": "https://astra3d.app/prompts/interactive-voxel-knight-campfire-scene",
+    "publisher": "astra3d.app（GPT-6 Astra 3D Prompts 索引站）",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-20",
+    "visibility": "public-readable",
+    "language": "en",
+    "license": null,
+    "quoteMethod": "html-pre",
+    "evidence": [
+      {
+        "kind": "sha256",
+        "value": "78fdefbc1ec4bf21328ff7521e619a13a9a58961ce67dcd9907d263dd29ffd47",
+        "note": "sourceText 原文 SHA-256"
+      },
+      {
+        "kind": "line-range",
+        "value": "OpenAI 官方页 og:title / og:description",
+        "note": "模型名核验证据"
+      }
+    ]
+  },
+  "scope": {
+    "granularity": "full-scene",
+    "target": "retro RPG camp scene：美术方向 + 场景几何 + 状态机 + 相机 + HUD + 程序化音频",
+    "renderTarget": "Three.js + WebGL (single standalone index.html)"
+  },
+  "sourceText": {
+    "text": "You are a Senior Creative WebGL & Three.js Developer. Your task is to build a complete, production-ready, interactive 3D scene contained entirely within a single standalone HTML file (index.html) using Three.js + webgl\n\n### 1. Visual Theme & Art Direction\n\n- Atmosphere: Deep night forest, cozy glowing campfire, solitary weary knight resting at the campsite (Dark Souls bonfire / classic retro RPG aesthetic).\n- Aesthetic: 3D Pixel Art / Voxel / Low-Poly aesthetic.\n- Shading & Post-Processing: Integrate Three.js post-processing (RenderPixelatedPass or an equivalent low-resolution pixelation/dithering effect) to achieve an authentic 16-bit/32-bit retro look.\n\n### 2. Scene Geometry & Assets (100% Procedural — No External .gltf/.obj Files)\n\nAll assets must be constructed procedurally using Three.js geometric primitives (BoxGeometry, CylinderGeometry, etc.) and basic materials so the file runs locally without CORS issues.\n\n1. Forest Environment:\n\n - Ground: Dark stylized terrain with procedural voxel stones, mushrooms, and low-poly foliage.\n - Trees: Procedural pine/spruce or blocky canopy trees surrounding the clearing to create depth and seclusion.\n - Sky & Lighting: Deep midnight sky with flickering voxel stars and a cool moonlight DirectionalLight casting soft shadows.\n - Depth: THREE.FogExp2 with a dark atmospheric color to blend the horizon.\n\n2. Campfire:\n\n - Stone circle surrounding smoldering logs and procedural ember embers.\n - Fire System: Animated pixelated particles (Points or pulsing voxel meshes) rising upward.\n - Dynamic Lighting: Warm orange-red PointLight with continuous, natural flicker logic (using Math.sin, noise, or pseudo-random variations).\n\n3. The Knight:\n\n - Hierarchical scene graph (groups for head, torso, upper/lower arms, legs, cape, and sword) built from voxelized primitives.\n - Visual details: Slotted helmet, chest armor, pauldrons, gauntlets, and a sheath/sword.\n - Pivot points must be aligned correctly at joints (shoulders, elbows, hips, knees) for clean procedural rotation animations.\n\n### 3. Interactive Knight State Machine\n\nImplement smooth procedural animations using linear interpolation (lerp) or trigonometric curves inside the render loop for the following selectable states:\n\n- Sit by Fire (Default Idle): Sits cross-legged or crouched, subtle breathing cycles, warming hands near the flames.\n- Add Firewood: Knight stands up, retrieves a log, and tosses it onto the fire. The fire visibly flares up, expands its light radius temporarily, and emits a burst of sparks.\n- Sword Practice: Stands up, draws the sword, executes a clean 3-part attack/parry routine, and returns to a combat guard stance.\n- Look into the Distance: Walks to the edge of the clearing, plants the sword into the ground, and stares out into the dark while the cape sways.\n- Sleep: Lies down on a bedroll beside the fire; floating animated pixel \"Z z z\" particles rise from the helmet.\n- Roast Meat: Holds a stick with food over the flame; emits subtle procedural smoke/steam particles.\n\n### 4. Camera System\n\nProvide preset camera switches with smooth transition interpolation (lerping position and target):\n\n- Cozy Close-up: Medium shot focusing on the knight and the firelight.\n- Isometric RPG: Classic high 45-degree tactical overview of the clearing.\n- Cinematic Ground: Low-angle dramatic shot looking upward at the knight against the starry sky and pine canopies.\n- Free Orbit: Seamless switch to standard OrbitControls for interactive inspection.\n\n### 5. UI & Audio\n\n- UI Style: Retro 8-bit/16-bit RPG HUD layout using semi-transparent dark frames with pixelated borders and an embedded Google Font (e.g., 'Press Start 2P').\n- Bottom Panel: Interactive action buttons triggering each knight state.\n- Top-Right Panel: Camera angle switcher buttons.\n- Firewood Counter: Tracks logs added and current fire intensity.\n- Sound (Web Audio API): Procedurally synthesized fire crackle and ambient night breeze/crickets, with a mute/unmute toggle button.\n\n### 6. Technical Specifications\n\n- Single, self-contained index.html file.\n- Use ES Modules loaded via CDN (https://t.co/W8o3SZwkCj or unpkg).\n- Modular, well-commented code structure (initScene, buildEnvironment, buildKnight, buildCampfire, setupUI, setupAudio, animate).\n- Fully responsive window resize handler updating camera aspect ratio and pixelation pass resolution.",
+    "lang": "en"
+  },
+  "template": {
+    "template": "{rolePrompt}\n\n### 1. Visual Theme & Art Direction\n\n- Atmosphere: {atmosphere}.\n- Aesthetic: {aesthetic}.\n- Shading & Post-Processing: {shading}.\n\n### 2. Scene Geometry & Assets (100% Procedural — No External .gltf/.obj Files)\n\n{geometry}\n\n### 3. Interactive {subject} State Machine\n\n{stateMachine}\n\n### 4. Camera System\n\n{camera}\n\n### 5. UI & Audio\n\n{uiAudio}\n\n### 6. Technical Specifications\n\n{technical}\n",
+    "params": {
+      "rolePrompt": {
+        "default": "You are a Senior Creative WebGL & Three.js Developer. Your task is to build a complete, production-ready, interactive 3D scene contained entirely within a single standalone HTML file (index.html) using Three.js + webgl",
+        "description": "角色与权限边界句"
+      },
+      "atmosphere": {
+        "default": "Deep night forest, cozy glowing campfire, solitary weary knight resting at the campsite (Dark Souls bonfire / classic retro RPG aesthetic)",
+        "description": "氛围设定"
+      },
+      "aesthetic": {
+        "default": "3D Pixel Art / Voxel / Low-Poly aesthetic",
+        "description": "美术风格基线",
+        "enum": [
+          "3D Pixel Art / Voxel / Low-Poly aesthetic",
+          "hand-painted storybook / gouache",
+          "cel-shaded anime",
+          "painterly oil",
+          "watercolor storybook",
+          "claymation / stop-motion",
+          "ink-wash"
+        ]
+      },
+      "shading": {
+        "default": "Integrate Three.js post-processing (RenderPixelatedPass or an equivalent low-resolution pixelation/dithering effect) to achieve an authentic 16-bit/32-bit retro look",
+        "description": "着色与后期处理"
+      },
+      "geometry": {
+        "section": 2,
+        "description": "场景几何与资产段落（自动取自原文第 2 节）"
+      },
+      "stateMachine": {
+        "section": 3,
+        "description": "交互状态机段落（自动取自原文第 3 节）"
+      },
+      "camera": {
+        "section": 4,
+        "description": "相机系统段落（自动取自原文第 4 节）"
+      },
+      "uiAudio": {
+        "section": 5,
+        "description": "UI 与音频段落（自动取自原文第 5 节）"
+      },
+      "subject": {
+        "default": "Knight",
+        "description": "状态机主体名"
+      },
+      "technical": {
+        "section": 6,
+        "description": "技术规格段落（自动取自原文第 6 节）"
+      }
+    }
+  },
+  "tags": [
+    "astra",
+    "gpt6",
+    "retro-rpg",
+    "pixel-art",
+    "art-direction",
+    "post-processing",
+    "state-machine",
+    "hud",
+    "threejs"
+  ],
+  "provenance": "crawled by tools/crawl_astra3d.py from astra3d.app on 2026-12-20; sourceText verbatim from the page <pre> block."
+}
