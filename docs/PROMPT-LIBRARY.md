@@ -362,10 +362,14 @@ python3 tools/bundle_prompts.py --out /home/ubuntu/Projects/_bundles/cubitplay_p
 
 | 项 | 值 |
 |---|---|
-| 文件数 | 51 |
-| 字节数 | 196,544 |
-| SHA-256 | `addbc79dfbcc7ea787a1e3b6760c94b4c02835d0d5e4634bae2ddf235abed4ce` |
+| 文件数 | 55 |
+| 字节数 | 197,944 |
+| SHA-256 | `7c6a84cec3a0c163e68831153e1682e8ab0f3653977dcfe3ee65201a2a96bb00` |
 | 归档内验证 | 5 / 5 通过 |
+
+归档内容包含 `reports/remote-lfs-verify.json` —— GitHub 上 9 个 LFS 对象的
+**内容级 SHA-256 校验报告**（9/9 通过，合计 110,022,776 字节），
+随归档一起交付，便于复核远端实体与仓内资产逐字节一致。
 
 归档是**确定性**的：文件按路径排序、`mtime` 归零、`uid/gid` 归零，
 所以同样内容重复打包得到同样的字节流（gzip 头仍可能带时间戳，

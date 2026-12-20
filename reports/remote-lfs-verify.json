@@ -1,0 +1,109 @@
+{
+  "repo": "openworldmap/CubitPlay_Res",
+  "branch": "main",
+  "passed": 9,
+  "total": 9,
+  "results": [
+    {
+      "path": "assets/codex-pet-3d-cyber-cat/files/cyber-cat.glb",
+      "oid": "7903a33b97",
+      "localSha256": "7903a33b97dad1360de03e0da0a62b535dbb48f73450eb5dd5471442cb31ee6b",
+      "localSize": 694524,
+      "remoteSize": 694524,
+      "remoteSha256": "7903a33b97dad1360de03e0da0a62b535dbb48f73450eb5dd5471442cb31ee6b",
+      "ok": true,
+      "note": "ok",
+      "seconds": 52.4
+    },
+    {
+      "path": "assets/kurocat-naiwa-3d/files/naiwa.glb",
+      "oid": "9e7c9c3b13",
+      "localSha256": "9e7c9c3b132a3a7ce5da95abf8460b9837d9ead1f2147aa0a0bec5929d6e9d5b",
+      "localSize": 509852,
+      "remoteSize": 509852,
+      "remoteSha256": "9e7c9c3b132a3a7ce5da95abf8460b9837d9ead1f2147aa0a0bec5929d6e9d5b",
+      "ok": true,
+      "note": "ok",
+      "seconds": 56.7
+    },
+    {
+      "path": "assets/pixiv-avatarsample-a-landing/files/avatarsample-a-landing.vrm",
+      "oid": "6fe2485317",
+      "localSha256": "6fe2485317efc505fb2fc5991da0bb0b8918ccd77838a8e92f87dae958f32b08",
+      "localSize": 9684112,
+      "remoteSize": 9684112,
+      "remoteSha256": "6fe2485317efc505fb2fc5991da0bb0b8918ccd77838a8e92f87dae958f32b08",
+      "ok": true,
+      "note": "ok",
+      "seconds": 639.2
+    },
+    {
+      "path": "assets/deepseek-chan/preview/preview-01.png",
+      "oid": "3a6b7a1abc",
+      "localSha256": "3a6b7a1abc224c433437992125b29cb05ddec6741237f7e25f719136493b2179",
+      "localSize": 959356,
+      "remoteSize": 959356,
+      "remoteSha256": "3a6b7a1abc224c433437992125b29cb05ddec6741237f7e25f719136493b2179",
+      "ok": true,
+      "note": "ok",
+      "seconds": 1062.8
+    },
+    {
+      "path": "assets/quaternius-robot-expressive/files/robot-expressive.glb",
+      "oid": "047f5e5fb3",
+      "localSha256": "047f5e5fb3bb6d378bd1df16ca6137f2a596c99b3a1b5690b4020c05aaf6f319",
+      "localSize": 463988,
+      "remoteSize": 463988,
+      "remoteSha256": "047f5e5fb3bb6d378bd1df16ca6137f2a596c99b3a1b5690b4020c05aaf6f319",
+      "ok": true,
+      "note": "ok",
+      "seconds": 21.3
+    },
+    {
+      "path": "assets/deepseek-chan/files/deepseek-chan-blend1.blend",
+      "oid": "b9326bcc62",
+      "localSha256": "b9326bcc62988be97a22d3ef73c8401121dfbd321a5bfca95a84238d3052602a",
+      "localSize": 26536472,
+      "remoteSize": 26536472,
+      "remoteSha256": "b9326bcc62988be97a22d3ef73c8401121dfbd321a5bfca95a84238d3052602a",
+      "ok": true,
+      "note": "ok",
+      "seconds": 1255.7
+    },
+    {
+      "path": "assets/pixiv-vrm1-constraint-twist-sample/files/vrm1-constraint-twist-sample.vrm",
+      "oid": "12c2b97e95",
+      "localSha256": "12c2b97e95e700783a6a550dc0eee2d7880aeedccef9ae67bc4c5a2f0f2631a2",
+      "localSize": 10776032,
+      "remoteSize": 10776032,
+      "remoteSha256": "12c2b97e95e700783a6a550dc0eee2d7880aeedccef9ae67bc4c5a2f0f2631a2",
+      "ok": true,
+      "note": "ok",
+      "seconds": 1089.6
+    },
+    {
+      "path": "assets/pixiv-avatarsample-a/files/avatarsample-a.vrm",
+      "oid": "2a0ccd8488",
+      "localSha256": "2a0ccd84880b03d7b65503d8b6287f7a97f3bb4fab70a5fd0a47b433c97827f5",
+      "localSize": 26781812,
+      "remoteSize": 26781812,
+      "remoteSha256": "2a0ccd84880b03d7b65503d8b6287f7a97f3bb4fab70a5fd0a47b433c97827f5",
+      "ok": true,
+      "note": "ok",
+      "seconds": 2123.9
+    },
+    {
+      "path": "assets/deepseek-chan/files/deepseek-chan-vrm1.vrm",
+      "oid": "9fa455e48e",
+      "localSha256": "9fa455e48ee2271dc7c2b62f2f2edcd47709406ca89067b6f544979589958f42",
+      "localSize": 33616628,
+      "remoteSize": 33616628,
+      "remoteSha256": "9fa455e48ee2271dc7c2b62f2f2edcd47709406ca89067b6f544979589958f42",
+      "ok": true,
+      "note": "ok",
+      "seconds": 2534.7
+    }
+  ],
+  "verifiedAt": "2026-12-20",
+  "method": "media.githubusercontent.com CDN 直取 LFS 实体 → SHA-256 与本地比对"
+}

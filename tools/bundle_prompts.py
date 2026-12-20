@@ -36,6 +36,7 @@ INCLUDE_DIRS = [
     "prompts",
     "tools",
     "docs",
+    "reports",
     "catalog/schemas",
 ]
 INCLUDE_FILES = [
@@ -159,6 +160,14 @@ def build(out_path: Path, source_root: Path = REPO_ROOT) -> dict:
                     print(f"   FAIL {r['label']}\n{r['stdout_tail']}\n{r['stderr_tail']}",
                           file=sys.stderr)
             raise SystemExit(1)
+
+        # 清理验证过程产生的 __pycache__（打包前必须，否则归档带垃圾）。
+        # 注意：验证阶段跑 prompt_lib.py 时 Python 会再次生成 __pycache__，
+        # 因此清理必须在**所有**验证跑完之后、且要重复一次兜底。
+        for pc in list(work.rglob("__pycache__")):
+            shutil.rmtree(pc, ignore_errors=True)
+        for pyc in list(work.rglob("*.pyc")):
+            pyc.unlink(missing_ok=True)
 
         # 清理验证过程产生的 __pycache__（打包前必须，否则归档带垃圾）
         for pc in work.rglob("__pycache__"):
