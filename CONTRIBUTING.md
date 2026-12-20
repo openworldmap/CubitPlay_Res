@@ -175,6 +175,144 @@ CI 会再跑一遍 `--strict` 和 `--check`。
 
 ---
 
+## 自动化入库流程（推荐）
+
+手写 manifest 容易漏字段、算错校验和、或踩到许可红线。仓库提供了完整的
+「检索 → 验证 → 入库 → 索引」工具链：
+
+```
+candidates.json  ──►  tools/ingest_asset.py  ──►  assets/<slug>/  ──►  tools/build_catalog.py
+   （候选清单）          （入库器）                  （合规资产目录）      （消费端索引）
+```
+
+### 1. 写候选清单
+
+`candidates.json` 是一个数组，每项描述一个候选资产。两种来源模式：
+
+```jsonc
+// A. 本地已下载（需要字节级验证）
+{
+  "slug": "my-vrm",
+  "name": "My VRM",
+  "localPath": "/tmp/my.vrm",
+  "fileName": "my-vrm.vrm",
+  "format": "vrm",
+  "repository": "https://github.com/owner/repo",
+  "sourcePath": "models/my.vrm",
+  "license": { "spdxId": "MIT", "commercialUse": false,
+               "attributionRequired": true, "shareAlike": false,
+               "url": "https://.../LICENSE" },
+  "credits": [{ "role": "Author", "name": "someone" }]
+}
+
+// B. 仅上游元数据（大文件 / 不允许再分发）
+{
+  "slug": "big-glb",
+  "format": "glb",
+  "remoteUrl": "https://github.com/owner/repo/releases/download/v1/x.glb",
+  "fileName": "x.glb",
+  "redistributable": false,
+  "redistributionBlockReason": "上游 NOTICE 明确未核实再分发许可",
+  "upstreamMetadata": { "size": 144074864, "sha256": "08c3bf...",
+                        "triangles": 4875602, "vertices": 2563954 },
+  "license": { ... }, "credits": [ ... ]
+}
+```
+
+### 2. 干跑 → 实跑 → 校验
+
+```bash
+python3 tools/ingest_asset.py --candidates candidates.json --dry-run   # 先看分级结果
+python3 tools/ingest_asset.py --candidates candidates.json --reindex   # 入库 + 生成索引
+python3 tools/validate.py --strict                                     # 必须全绿
+```
+
+### 3. 入库器替你做的决定
+
+| 情况 | 入库器行为 |
+|---|---|
+| VRM 内嵌 meta 声明 `allowRedistribution=false` / `modification=prohibited` | 强制 `metadata-only`，**文件不落地** |
+| 候选写了 `redistributable: false` | 同上，并记录 `redistributionBlockReason` |
+| 上游给了 SHA-256（`upstreamMetadata.sha256`） | 用作 `checksum`，`verificationLevel=upstream-declared` |
+| 本地文件 | 解析 GLB + 提取 VRM 元数据，`verificationLevel=local-byte-verified` |
+| 候选缺 `attributionText` | 用 `credits` 自动拼一条（schema 要求非空） |
+
+> ⚠️ `--allow-nonredistributable` 可以强制把禁止再分发的文件写进仓库。
+> **默认不要用。** 这条红线由 `tools/test_ingest.py` 的变异测试守着。
+
+### 4. 在副本里演练
+
+```bash
+python3 tools/ingest_asset.py --candidates candidates.json --repo /tmp/sandbox --reindex
+python3 tools/validate.py --repo /tmp/sandbox --strict
+```
+
+`--repo` 让工具链可以在仓库副本/沙箱里跑，不会污染工作区。
+
+---
+
+## 检索与验证工具
+
+| 工具 | 用途 |
+|---|---|
+| `tools/vrm_census.py` | GitHub 全网普查 `.vrm`/`.glb`，按关键词打分 |
+| `tools/deep_repo_scan.py` | codeload tarball 深扫描（绕开 GitHub API 配额） |
+| `tools/scan_repo_assets.py` | 单仓 3D 资产树扫描，产出 raw 链接 |
+| `tools/fetch_from_tarball.py` | codeload tarball 提取单个文件（raw 直连极慢时的通路） |
+| `tools/booth_search.py` | Booth 多语种检索（商品页需 SSR 绕过 Cloudflare） |
+| `tools/validate_vrm.py` | VRM 0.x / 1.0 解析，含 humanoid / expression / springBone / LFS / GLB 完整性 |
+| `tools/test_validate_vrm.py` | 解析器自检，覆盖 6 种真实导出变体（38 项断言） |
+| `tools/resume_fetch.py` | 大文件下载（自动探测直连/镜像通道，选实测最快的；断点续传 + sha256 校验） |
+| `tools/parallel_fetch.py` | 并发分片下载（备用；注意 GitHub API 未认证只有 60 次/小时，分片数超配额会被限流） |
+| `tools/gen_download_links.py` | 从上游 `catalog.json` + `SHA256SUMS` 生成下载清单（数据自相矛盾则拒绝生成） |
+| `tools/make_local_bundle.py` | 把本地下载的模型文件打成独立分发包（不进主仓） |
+
+### 大文件下载：通道选择才是关键
+
+GitHub Release 资产走 `release-assets.githubusercontent.com`。本机实测：
+
+| 通道 | 速度 | 备注 |
+|---|---:|---|
+| GitHub 直连 | ~10 KB/s | 本 IP 被限速，且并发 Range 请求会被限流到 0 字节 |
+| GitHub API 资产端点 | ~22 KB/s | 未认证配额 60 次/小时/IP，分片数超配额直接 403 |
+| **`gh-proxy.com` 镜像** | **~9.7 MB/s** | 整文件下载最快（Range 请求仍只有 ~70 KB/s） |
+
+所以 `tools/resume_fetch.py` 的做法是：**探测所有候选通道的实测吞吐，选最快的那个，然后走整文件下载**（镜像下整文件比 Range 快一个数量级）。
+
+```bash
+python3 tools/resume_fetch.py \
+  "https://github.com/dora2114/ai-girls-3d/releases/download/v1.0.0/grok-classic.glb" \
+  out.glb --sha256 08c3bfd6...
+```
+
+下载完自动校验 sha256，不匹配则返回非零退出码。
+
+**踩过的坑（已在工具里规避）**：
+
+- `curl -C -` 在"新建空文件 + 服务端 Range 定位"组合下会写出**稀疏文件**（apparent size 正确但内容全是空洞），sha256 必然不匹配。工具改用「显式 Range + 追加写」。
+- 预分配成全尺寸再下载，会让 `-C -` 认为已下完，得到全零文件。
+- 「第一个可用通道就返回」会误选慢速直连（直连能连通但只有 10 KB/s）。工具改为**测完所有通道取最快**。
+- 续传卡死时，前缀可能来自另一条字节流。工具会丢弃已有内容改走整文件路径。
+
+### 为什么模型文件不在主仓里
+
+上游许可禁止再分发，把文件打进本仓并对外分发是合规事故。因此：
+
+- 主仓只收录**元数据**（`assetLevel: metadata-only`）+ 上游直链 + 许可原文
+- 想拿文件，用上面的下载器，或让 `tools/make_local_bundle.py` 打成**本地分发包**
+
+```bash
+python3 tools/make_local_bundle.py --out local_models.tar.gz \
+  --file ~/Downloads/grok-classic.glb --file ~/Downloads/Claude_Toon.vrm
+```
+
+这个包不进 git、不对外分发，只供本机使用。
+
+**验证顺序固定为**：先确认来源与角色身份，再做文件级结构验证，最后核许可。
+结构有效不代表是目标角色；文件名/README 命中也不构成证据。
+
+---
+
 ## 常见问题
 
 ### Q：校验器报 `checksum 不符`
@@ -230,8 +368,81 @@ python3 /tmp/verify_validator.py
 
 ---
 
+## 加一条提示词（Prompt Library）
+
+提示词库是**独立子系统**：`prompts/<slug>/prompt.json`，Schema 见
+`catalog/schemas/prompt.schema.json`，校验器 `tools/prompt_lib.py`。
+
+### 1. 建目录
+
+```bash
+mkdir -p prompts/<slug>
+```
+
+### 2. 写 `prompt.json`
+
+必填字段：
+
+| 字段 | 说明 |
+|---|---|
+| `id` | 小写短横线，必须等于目录名 |
+| `title` | 用途标签（自撰，不是原文标题） |
+| `model.name` / `model.vendor` | 模型名与发布方 |
+| `model.versionClaim` | **来源自述**的版本号，原样保留 |
+| `model.versionVerified` | 是否已用官方页独立确认；没有就填 `false` |
+| `source.url` / `source.publisher` | 原文出处 |
+| `source.visibility` | `public-readable` 或 `public-preview` |
+| `source.retrievedAt` | `YYYY-MM-DD` |
+| `source.quoteMethod` | `html-text` / `html-pre` / `image-ocr` / `api-json` / `manual-transcription` |
+| `scope.granularity` | `full-scene` / `partial-subject` / `style-and-look` / `pipeline-refine` |
+| `sourceText.text` | **来源原文，逐字保留，不改写** |
+| `tags` | 小写短横线标签 |
+
+### 3. 铁律
+
+- **原文不改写。** 你的加工放 `enhancedText`，必须带 `rationale`，
+  且必须仍包含原文主干句（校验器会查）。
+- **增强版不等于原文。** 校验器会把「复制粘贴冒充增强」判为 error。
+- **版本没核实就写 `versionVerified: false`。** 校验器会给 warning —— 这是提醒，
+  不是错误。别为了消警告而假装核实过。
+- **图片 OCR 的原文**必须把 `source.quoteMethod` 写成 `image-ocr`，
+  并在 `source.evidence` 里附 `ocr-text` 说明。
+
+### 4. 可选：参数化模板
+
+```json
+"template": {
+  "template": "Build a {sceneType} with {artStyle} art style in {renderer}.",
+  "params": {
+    "sceneType": { "default": "fantasy game scene", "description": "场景类型" },
+    "artStyle":  { "default": "hand-painted", "description": "画风" },
+    "renderer":  { "default": "Three.js", "description": "渲染器" }
+  }
+}
+```
+
+参数有两种取值方式：
+
+- `default` —— 固定文本；
+- `section` —— `{"section": 3}` 表示「从 `sourceText` 按 `### 3.` 标题自动抽节」，
+  渲染出的是**真实原文内容**，而不是一句人话占位。
+
+### 5. 校验 + 测试
+
+```bash
+python3 tools/prompt_lib.py verify        # 必须 0 error
+python3 tools/test_prompts.py             # 必须全绿
+```
+
+### 6. 新增检索维度
+
+在 `tools/prompt_lib.py` 的 `_match()` 里加规则即可，其余代码不用动。
+
+---
+
 ## 相关
 
+- [提示词库说明](docs/PROMPT-LIBRARY.md)
 - [资产目录约定](docs/ASSET_CONVENTION.md)
 - [许可政策](docs/LICENSING.md)
 - [架构设计](docs/ARCHITECTURE.md)

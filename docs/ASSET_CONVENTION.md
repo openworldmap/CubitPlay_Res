@@ -104,6 +104,27 @@ assets/<slug>/
 | `previews` | array | — | 预览图列表 |
 | `source` | object | ✅ | 来源溯源 |
 | `integrity` | object | — | 完整性校验记录 |
+| `assetLevel` | enum | — | 入库级别：`full`（文件已入库）/ `metadata-only`（仅元数据，文件不入库）。省略视为 `full` |
+
+### `assetLevel`（入库级别）
+
+本仓把「收录元数据」与「收录文件本体」显式分开。
+
+| 值 | 含义 | 配套字段 |
+|---|---|---|
+| `full` | 文件本体已入库 | `files[].distributed = true`，`integrity.notVendored = false` |
+| `metadata-only` | **文件本体不入库** | `files[].distributed = false`，`files[].notVendoredReason` 非空，`integrity.notVendored = true`，`source.type = "metadata-only"` |
+
+`metadata-only` 用于两种情形：
+
+1. 上游 VRM 内嵌 meta 声明 `allowRedistribution=false` 或 `modification=prohibited`；
+2. 上游许可文本未明确授予再分发（如「未核实具体文件的再分发许可」）。
+
+**规则**：`assetLevel=metadata-only` 时，`files[].path` 指向的文件**允许不存在**；
+校验器只检查路径格式与防目录穿越，不检查存在性。
+但反过来，声称 `full` 而文件缺失，校验器必须报错 —— 这是防止「谎报入库级别」的底线。
+
+消费端必须先读 `assetLevel` 再决定是否去取文件。
 
 ### `category` 枚举
 

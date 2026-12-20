@@ -76,6 +76,106 @@ jobs:
         run: |
           python3 tools/test_mutations.py
 
+  vrm-parser-test:
+    name: VRM 解析器单元测试
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: VRM 解析器自检（覆盖 6 种真实导出变体）
+        run: |
+          python3 tools/test_validate_vrm.py
+
+      - name: 语法检查（全部工具）
+        run: |
+          python3 -m py_compile tools/*.py && echo "全部工具语法 OK"
+
+  download-links:
+    name: 下载清单与上游数据一致性
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 重新生成下载清单并确认无漂移
+        run: |
+          python3 tools/gen_download_links.py
+          if [ -n "$(git status --porcelain docs/DOWNLOAD-LINKS.md)" ]; then
+            echo "::error::docs/DOWNLOAD-LINKS.md 与上游数据不一致，请重新生成"
+            git diff docs/DOWNLOAD-LINKS.md
+            exit 1
+          fi
+          echo "下载清单与上游数据一致 ✅"
+
+  ingest-mutation-test:
+    name: 入库器变异测试
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 入库器变异测试（再分发红线不可绕过）
+        run: |
+          python3 tools/test_ingest.py
+
+  prompt-library:
+    name: 提示词库校验与测试
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 提示词库校验（Schema / 原文完整性 / 可渲染性）
+        run: |
+          python3 tools/prompt_lib.py verify
+
+      - name: 提示词库测试（含变异测试）
+        run: |
+          python3 tools/test_prompts.py
+
+      - name: 提示词库可渲染性冒烟
+        run: |
+          python3 - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools')
+          from prompt_lib import load_prompts, PromptRenderer
+          bad = 0
+          for p in load_prompts(Path('prompts')):
+              try:
+                  out = PromptRenderer(p).render()
+                  assert len(out) > 20, 'render too short'
+                  assert '{' not in out, 'unresolved placeholder'
+                  print(f"  OK  {p['id']}  ({len(out)} chars)")
+              except Exception as e:
+                  print(f"FAIL  {p.get('id')}: {e}")
+                  bad += 1
+          print()
+          print(f"渲染冒烟：失败 {bad}")
+          sys.exit(1 if bad else 0)
+          PY
+
   json-lint:
     name: JSON 语法检查
     runs-on: ubuntu-latest

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "codex-pet-3d-cyber-cat",
+  "name": "Cyber Cat (Codex Pet 3D)",
+  "displayName": {
+    "zh-CN": "赛博猫 · Codex 3D 桌宠",
+    "en": "Cyber Cat (Codex Pet 3D)",
+    "ja": "サイバキャット（Codex Pet 3D）"
+  },
+  "summary": "Igloo302/codex-pet-3d 项目自带的 Codex 3D 桌宠模型，作者 jyshen。GLB 格式，已绑定骨骼（Root / Head / LeftArm / RightArm / Tail），并含 **9 个动画 clip**：Idle、Wave、Jump、Run_Right、Run_Left、Work、Waiting、Review、Failed——分别对应 Codex 的空闲、挥手、跳跃、左右跑动、工作、等待、审阅与任务失败状态。是目前社区唯一有完整状态动画映射的 Codex 3D 角色模型。配套仓内提供 Three.js 查看器、Electron 桌宠（30Hz 光标轮询 + LookAt 头骨跟随）与 2D 烘焙管线。",
+  "category": "character-3d",
+  "tags": [
+    "animated",
+    "cat",
+    "codex",
+    "desktop-pet",
+    "glb",
+    "mascot",
+    "openai",
+    "rigged"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-19",
+  "license": {
+    "spdxId": "MIT",
+    "commercialUse": true,
+    "attributionRequired": true,
+    "shareAlike": false,
+    "url": "https://github.com/Igloo302/codex-pet-3d/blob/main/LICENSE",
+    "licenseFile": "LICENSE"
+  },
+  "attribution": {
+    "required": true,
+    "noticeFile": "NOTICE.md",
+    "credits": [
+      {
+        "role": "3D model & animation",
+        "name": "jyshen",
+        "url": "https://github.com/Igloo302/codex-pet-3d"
+      },
+      {
+        "role": "Runtime & spec",
+        "name": "Codex Pet 3D Contributors",
+        "url": "https://github.com/Igloo302/codex-pet-3d"
+      }
+    ],
+    "attributionText": "Cyber Cat model by jyshen, from Igloo302/codex-pet-3d (MIT)"
+  },
+  "files": [
+    {
+      "id": "vrm1",
+      "role": "primary",
+      "format": "glb",
+      "formatVersion": "none",
+      "path": "files/cyber-cat.glb",
+      "size": 694524,
+      "checksum": {
+        "algo": "sha256",
+        "value": "7903a33b97dad1360de03e0da0a62b535dbb48f73450eb5dd5471442cb31ee6b"
+      },
+      "lfs": false,
+      "technical": {
+        "triangles": 9146,
+        "meshes": 1,
+        "humanoidBones": 5,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "textures": 2,
+        "animations": 9,
+        "vertices": 5547,
+        "qualityLevel": "character-lowpoly",
+        "qualityNotes": [
+          "几何简化（9146 面），风格化低模"
+        ]
+      },
+      "distributed": true
+    }
+  ],
+  "previews": [],
+  "source": {
+    "type": "upstream",
+    "repository": "https://github.com/Igloo302/codex-pet-3d",
+    "path": "assets/cyber-cat/model.glb",
+    "retrieved": "2026-12-19",
+    "upstreamLicense": "MIT"
+  },
+  "integrity": {
+    "verified": true,
+    "verifiedAt": "2026-12-19",
+    "method": "gh-proxy mirror codeload tarball extraction; GLB container length header verified against actual file size (694524 == 694524); glTF skin/animation/material parsed; assets/cyber-cat/pet-3d.json cross-checked",
+    "notes": "骨骼仅 5 根（Root/Head/LeftArm/RightArm/Tail）——猫型角色刻意简化，不适用 VRM humanoid 标准。5,547 顶点 / 9,146 三角面，5 材质、2 贴图。角色身份依据 pet-3d.json 的 id=cyber-cat--jyshen 与 display_name=Cyber Cat，非仅凭文件名。",
+    "verificationLevel": "local-byte-verified"
+  },
+  "assetLevel": "full"
+}

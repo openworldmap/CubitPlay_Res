@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "quaternius-robot-expressive",
+  "name": "RobotExpressive (Quaternius / three.js)",
+  "displayName": {
+    "zh-CN": "RobotExpressive · Quaternius 机器人（CC0）",
+    "en": "RobotExpressive (Quaternius / three.js)",
+    "ja": "RobotExpressive · Quaternius ロボット（CC0）"
+  },
+  "summary": "Quaternius（Tomás Laulhé）的经典低模机器人，three.js 示例资产。**CC0 1.0 公有领域**——可再分发、可修改、可商用、无需署名。463,988 B，7,214 顶点 / 3,237 三角面，3 材质，**43 关节的 skin**，**14 个动画 clip**（Dance / Death / Idle / Jump / No / Punch / Running / Sitting / Standing / ThumbsUp / Walking / WalkJump / Wave / Yes），头部 3 个表情 morph target（Angry / Surprised / Sad）。FBX2glTF 转换，作者 Don McCurdy 添加了表情 morph target。**几何刻意低模且无贴图（0 textures）**，适合作为程序化动画/表情演示载体，而非精细角色。",
+  "category": "character-3d",
+  "tags": [
+    "animated",
+    "cc0",
+    "glb",
+    "lowpoly",
+    "morph-targets",
+    "quaternius",
+    "robot",
+    "threejs"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-19",
+  "license": {
+    "spdxId": "CC0-1.0",
+    "commercialUse": true,
+    "attributionRequired": false,
+    "shareAlike": false,
+    "url": "https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive",
+    "licenseFile": "LICENSE"
+  },
+  "attribution": {
+    "required": false,
+    "noticeFile": "NOTICE.md",
+    "credits": [
+      {
+        "role": "Original model",
+        "name": "Tomás Laulhé (Quaternius)",
+        "url": "https://quaternius.com/"
+      },
+      {
+        "role": "Modifications (morph targets, FBX2GLTF)",
+        "name": "Don McCurdy",
+        "url": "https://donmccurdy.com/"
+      }
+    ],
+    "attributionText": "RobotExpressive by Tomás Laulhé (Quaternius) — CC0 1.0. Modifications by Don McCurdy."
+  },
+  "files": [
+    {
+      "id": "vrm1",
+      "role": "primary",
+      "format": "glb",
+      "formatVersion": "none",
+      "path": "files/robot-expressive.glb",
+      "size": 463988,
+      "checksum": {
+        "algo": "sha256",
+        "value": "047f5e5fb3bb6d378bd1df16ca6137f2a596c99b3a1b5690b4020c05aaf6f319"
+      },
+      "lfs": false,
+      "technical": {
+        "triangles": 3237,
+        "meshes": 14,
+        "humanoidBones": 43,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 14,
+        "vertices": 7214,
+        "textures": 0,
+        "qualityLevel": "experimental",
+        "qualityNotes": [
+          "几何简化（3237 面），风格化低模",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    }
+  ],
+  "previews": [],
+  "source": {
+    "type": "upstream",
+    "repository": "https://github.com/LuisCarlosOrobio/andropia",
+    "path": "avatars/robot/RobotExpressive.glb",
+    "retrieved": "2026-12-19",
+    "upstreamLicense": "CC0-1.0"
+  },
+  "integrity": {
+    "verified": true,
+    "verifiedAt": "2026-12-19",
+    "method": "gh-proxy mirror raw.githubusercontent.com single-file download (463988 B); GLB container length header verified against actual file size; glTF parsed (skins/joints, animation clips, materials, morph targets)",
+    "notes": "上游 andropia 项目的 ASSET-LICENSES.md 记录了完整许可与内嵌元数据 dump；本次独立解析确认与文档一致（463,988 B / FBX2glTF / 3 材质 / 43 关节 / 14 clips）。",
+    "verificationLevel": "local-byte-verified"
+  },
+  "assetLevel": "full"
+}

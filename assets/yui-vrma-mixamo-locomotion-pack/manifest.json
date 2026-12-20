@@ -1,0 +1,349 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "yui-vrma-mixamo-locomotion-pack",
+  "name": "YUI VRMA Locomotion Pack (Mixamo)",
+  "displayName": {
+    "zh-CN": "YUI 移动动作包 · Mixamo（8 个 VRMA）",
+    "en": "YUI VRMA Locomotion Pack (Mixamo)",
+    "ja": "YUI ロケーション・モーションパック（Mixamo）"
+  },
+  "summary": "yw0nam/YUI 项目 `public/motions/` 中来源于 **Mixamo** 的 8 个 VRM 1.0 动画片段：walk / jump / falling / landing / climb_up / climb_up_done / climb_down / climb_down_landing。每个片段均为合法 GLB 容器，带 `VRMC_vrm_animation` 扩展，驱动 51 根 humanoid 目标骨骼、52 条动画通道，时长 1.3–7.1 秒。Mixamo 条款为 royalty-free，**允许商业使用与再分发**——这是本仓唯一无附加限制的动作资产。",
+  "category": "animation",
+  "tags": [
+    "ai-agent",
+    "animation",
+    "desktop-pet",
+    "motion",
+    "vrm1-0",
+    "vrma",
+    "yui"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-19",
+  "license": {
+    "spdxId": "CC-BY-4.0-Mixamo-Terms",
+    "commercialUse": true,
+    "attributionRequired": false,
+    "shareAlike": false,
+    "url": "https://www.mixamo.com/",
+    "licenseFile": "LICENSE"
+  },
+  "attribution": {
+    "required": false,
+    "noticeFile": "NOTICE.md",
+    "credits": [
+      {
+        "role": "Motion assets",
+        "name": "Adobe Mixamo (royalty-free)",
+        "url": "https://www.mixamo.com/"
+      }
+    ],
+    "attributionText": "Motion clips from Adobe Mixamo (royalty-free terms), packaged by YUI (yw0nam/YUI)"
+  },
+  "files": [
+    {
+      "id": "climb_down",
+      "role": "primary",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/climb_down.vrma",
+      "size": 69832,
+      "checksum": {
+        "algo": "sha256",
+        "value": "5019eff86aa1505c45ea68039ec4d8b1ab3db337642708379336d6982388990a"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "triangles": 0,
+        "textures": 0,
+        "qualityLevel": "animation-clip",
+        "vrmaClips": 1,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 1.967,
+        "vrmaTargetBones": 51,
+        "assetKind": "animation",
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "climb_down_landing",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/climb_down_landing.vrma",
+      "size": 54036,
+      "checksum": {
+        "algo": "sha256",
+        "value": "5bb8e85936760b9fb51f5c856bbe4939baf228212514d1ea639e0ebcbe1a96f6"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 1.333,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "climb_up",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/climb_up.vrma",
+      "size": 69016,
+      "checksum": {
+        "algo": "sha256",
+        "value": "a9f5b23783553eabf0661bc306ad9cfc5e77b7f519bb9583c9b1e02d6eae89dd"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 1.933,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "climb_up_done",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/climb_up_done.vrma",
+      "size": 119864,
+      "checksum": {
+        "algo": "sha256",
+        "value": "54ce5e0804dd220fe34e7ed8536b7554a2ce1533d50156f0891f7a448964bfa2"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 3.967,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "falling",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/falling.vrma",
+      "size": 89040,
+      "checksum": {
+        "algo": "sha256",
+        "value": "7398d935917d1203dce1394cbe130508fea3bb3c549ae3b7aa04a8d86a12ce19"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 2.733,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "jump",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/jump.vrma",
+      "size": 60696,
+      "checksum": {
+        "algo": "sha256",
+        "value": "7184f8b8085d9cbda7d0f896ec5e115f34b0f7702bb9b0b512e17248395eb145"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 1.6,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "landing",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/landing.vrma",
+      "size": 198948,
+      "checksum": {
+        "algo": "sha256",
+        "value": "e4b7e7f1f811a32434776348241e37a2e47aff8c2263d0ec41699446f9aabf5e"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 7.133,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "walk",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/walk.vrma",
+      "size": 52356,
+      "checksum": {
+        "algo": "sha256",
+        "value": "d832964e7b3e544619b19e23dbe41eb6a6a6da936bafcd8f14abbdec855338c0"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 1.267,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    }
+  ],
+  "previews": [],
+  "source": {
+    "type": "upstream",
+    "repository": "https://github.com/yw0nam/YUI",
+    "path": "public/motions/",
+    "retrieved": "2026-12-19",
+    "upstreamLicense": "CC-BY-4.0-Mixamo-Terms"
+  },
+  "integrity": {
+    "verified": true,
+    "verifiedAt": "2026-12-19",
+    "method": "gh-proxy mirror raw.githubusercontent.com single-file download; GLB container length header verified against actual file size; VRMC_vrm_animation extension parsed (channels, target humanoid bones, keyframe timestamps decoded from BIN chunk)",
+    "notes": "76 个 .vrma 全量下载并逐个做字节级解析，76/76 通过；本包收录其中许可无限制的 8 个 Mixamo 片段。",
+    "verificationLevel": "local-byte-verified"
+  },
+  "assetLevel": "full"
+}

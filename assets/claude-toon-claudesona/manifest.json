@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "claude-toon-claudesona",
+  "name": "Claude_Toon (Claudesona)",
+  "displayName": {
+    "zh-CN": "Claude 卡通形象（Claudesona）",
+    "en": "Claude_Toon (Claudesona)",
+    "ja": "Claude_Toon（クロード・トゥーン）"
+  },
+  "summary": "以互联网广为流传的 Claude 卡通形象（Claudesona，12 瓣锈橙色星芒鬃毛 + 圆形脸 + 紫色背心 + 蓝裤 + 橙尾）为原型的 VRM 1.0 模型。原画作者 vgel，3D 建模与绑定由 SkyeShark 完成。使用 MToon 卡通渲染（身体 0.02m 反向外壳描边，面部 0.01m），身高 2.21m，原点在双脚之间。**非 Anthropic 官方角色**，为社区同人二创作品。",
+  "category": "character-3d",
+  "tags": [
+    "ai-assistant",
+    "anime",
+    "anthropic",
+    "claude",
+    "desktop-pet",
+    "mascot",
+    "rigged",
+    "toon",
+    "vrm"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-18",
+  "license": {
+    "spdxId": "MIT",
+    "commercialUse": false,
+    "attributionRequired": true,
+    "shareAlike": false,
+    "url": "https://github.com/SkyeShark/claudes-body/blob/main/LICENSE",
+    "licenseFile": "LICENSE"
+  },
+  "attribution": {
+    "required": true,
+    "noticeFile": "NOTICE.md",
+    "credits": [
+      {
+        "role": "Original character design (Claudesona)",
+        "name": "vgel",
+        "url": "https://github.com/vgel"
+      },
+      {
+        "role": "3D model, rigging, build pipeline",
+        "name": "SkyeShark",
+        "url": "https://github.com/SkyeShark/claudes-body"
+      }
+    ],
+    "attributionText": "Original character 'Claudesona' by vgel / 3D model by SkyeShark / Source: SkyeShark/claudes-body"
+  },
+  "files": [
+    {
+      "id": "vrm1",
+      "role": "primary",
+      "format": "vrm",
+      "formatVersion": "1.0",
+      "path": "files/claude-toon-vrm1.vrm",
+      "size": 848636,
+      "checksum": {
+        "algo": "sha256",
+        "value": "883eb1d6c63c7409e1cbebb335509af346e92d046c4c9916ebc7695da4c64073"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 6,
+        "humanoidBones": 22,
+        "expressions": 19,
+        "springBoneGroups": 1,
+        "springJoints": 10,
+        "animations": 0,
+        "triangles": 17598,
+        "vertices": 9889,
+        "textures": 0,
+        "qualityLevel": "simplified",
+        "qualityNotes": [
+          "几何简化（17598 面），风格化低模",
+          "无任何贴图，全部纯色材质",
+          "文件内无动画",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": false,
+      "notVendoredReason": "allowRedistribution=false, modification=prohibited, avatarPermission=onlyAuthor"
+    }
+  ],
+  "previews": [],
+  "source": {
+    "type": "metadata-only",
+    "repository": "https://github.com/SkyeShark/claudes-body",
+    "path": "models/Claude_Toon.vrm",
+    "retrieved": "2026-12-18",
+    "upstreamLicense": "MIT"
+  },
+  "integrity": {
+    "verified": true,
+    "verifiedAt": "2026-12-18",
+    "method": "codeload tarball extraction; GLB container length header verified against actual file size (848636 == 848636); VRM 1.0 structure parsed and validated via tools/validate_vrm.py (specVersion, humanoid bones, expressions, springBone, meta license fields)",
+    "notes": "VRM 内嵌 meta 声明 avatarPermission=onlyAuthor / modification=prohibited / allowRedistribution=false，与仓级 MIT LICENSE 存在冲突。入库器按保守原则处理：默认仅收录元数据，不写入文件本体。另：上游 VRM 的 meta.name / meta.version / meta.authors 被导出器写成字面量字符串 \"undefined\"（Blender 未填字段的常见退化），解析器已识别并置空，署名信息以仓库 README 与 NOTICE.md 为准。 | Upstream VRM metadata restricts redistribution (allowRedistribution=false, modification=prohibited, avatarPermission=onlyAuthor); the file is NOT vendored into this repository. Manifest records metadata only; consumers must fetch the asset from the upstream repository themselves.",
+    "notVendored": true,
+    "verificationLevel": "local-byte-verified"
+  },
+  "assetLevel": "metadata-only"
+}

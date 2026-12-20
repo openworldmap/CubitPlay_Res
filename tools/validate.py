@@ -316,7 +316,7 @@ def validate_asset(asset_dir, schema, rep):
     att = manifest.get("attribution", {}) or {}
     src = manifest.get("source", {}) or {}
 
-    def check_ref(rel, label, group="C"):
+    def check_ref(rel, label, group="C", must_exist=True):
         if not rel:
             rep.error(G + "/" + group, "%s 引用为空" % label)
             return None
@@ -328,7 +328,12 @@ def validate_asset(asset_dir, schema, rep):
             rep.error(G + "/" + group, "%s 路径越界资产目录: %s" % (label, rel))
             return None
         if not target.is_file():
-            rep.error(G + "/" + group, "%s 指向的文件不存在: %s" % (label, rel))
+            if must_exist:
+                rep.error(G + "/" + group, "%s 指向的文件不存在: %s" % (label, rel))
+                return None
+            # distributed=false：文件本体不随仓分发，仅做路径格式与越界检查
+            rep.ok(G + "/" + group, "%s 指向未落地文件（distributed=false，元数据收录）: %s"
+                   % (label, rel))
             return None
         return target
 
@@ -345,7 +350,9 @@ def validate_asset(asset_dir, schema, rep):
         if fid in file_ids:
             rep.error(G + "/C", "files[].id 重复: %r" % fid)
         file_ids.add(fid)
-        target = check_ref(f.get("path"), "files[%s].path" % fid)
+        # distributed=false -> 文件不随仓分发（metadata-only 资产），不要求落地
+        distributed = f.get("distributed", True)
+        target = check_ref(f.get("path"), "files[%s].path" % fid, must_exist=distributed)
         if target:
             resolved_files[fid] = (f, target)
 
@@ -450,21 +457,82 @@ def validate_asset(asset_dir, schema, rep):
     return manifest
 
 
-def validate_repo(rep, only=None):
-    if not ASSETS_DIR.is_dir():
+
+def validate_asset_consistency(asset_dir, manifest, rep):
+    """资产级一致性：登记的 files[] 与磁盘实际落地必须严格对应。
+
+    这是入库器最容易出回归的地方 —— 历史上出现过两类问题：
+      1. 同一字节被登记两次（primary 与 extraFiles 指向同一文件）；
+      2. metadata-only 只给主文件标了 distributed=false，其余文件
+         看起来像「在仓内但没落地」。
+
+    规则：
+      · 同一资产内 SHA-256 必须唯一；
+      · full 资产：files[] 登记数 == files/ 目录实际文件数，且全部 distributed=true；
+      · metadata-only 资产：files/ 目录必须为空，且每个文件都有
+        distributed=false 与 notVendoredReason。
+    """
+    G = asset_dir.name + "/X"
+    files = manifest.get("files") or []
+    if not files:
+        return
+
+    # 1) 哈希唯一性
+    hashes = [(f.get("checksum") or {}).get("value") for f in files]
+    dupes = {h for h in hashes if h and hashes.count(h) > 1}
+    if dupes:
+        rep.error(G, "同一资产内存在重复文件哈希: %s" % ", ".join(sorted(dupes)[:3]))
+        return
+    rep.ok(G, "文件哈希唯一 (%d 个文件)" % len(files))
+
+    # 2) 登记 vs 落地
+    fdir = asset_dir / "files"
+    on_disk = {p.name for p in fdir.iterdir() if p.is_file()} if fdir.is_dir() else set()
+    registered = {os.path.basename(f.get("path") or "") for f in files}
+    level = manifest.get("assetLevel")
+
+    if level == "full":
+        missing = registered - on_disk
+        extra = on_disk - registered
+        if missing:
+            rep.error(G, "full 资产声称含文件但未落地: %s" % ", ".join(sorted(missing)[:3]))
+        if extra:
+            rep.error(G, "files/ 目录存在未登记的文件: %s" % ", ".join(sorted(extra)[:3]))
+        not_dist = [f.get("id") for f in files if f.get("distributed") is not True]
+        if not_dist:
+            rep.error(G, "full 资产中标记为不随仓分发的文件: %s" % ", ".join(map(str, not_dist[:3])))
+        if not missing and not extra and not not_dist:
+            rep.ok(G, "full 资产登记与落地一致 (%d 个文件)" % len(files))
+    elif level == "metadata-only":
+        if on_disk:
+            rep.error(G, "metadata-only 资产不应落地文件，实有: %s" % ", ".join(sorted(on_disk)[:3]))
+        bad = [f.get("id") for f in files
+               if f.get("distributed") is not False or not f.get("notVendoredReason")]
+        if bad:
+            rep.error(G, "metadata-only 资产中未标记未入库原因的文件: %s" % ", ".join(map(str, bad[:3])))
+        if not on_disk and not bad:
+            rep.ok(G, "metadata-only 资产未落地文件且每个文件均标注原因 (%d 个文件)" % len(files))
+    else:
+        rep.warn(G, "未知 assetLevel: %r" % level)
+
+
+def validate_repo(rep, only=None, assets_dir=None, schema_path=None):
+    assets_dir = Path(assets_dir) if assets_dir else ASSETS_DIR
+    schema_path = Path(schema_path) if schema_path else SCHEMA_PATH
+    if not assets_dir.is_dir():
         rep.error("A", "assets/ 目录不存在")
         return []
-    if not SCHEMA_PATH.is_file():
-        rep.error("B", "缺少 %s" % SCHEMA_PATH.relative_to(REPO_ROOT))
+    if not schema_path.is_file():
+        rep.error("B", "缺少 %s" % schema_path.name)
         return []
     try:
-        with open(SCHEMA_PATH, encoding="utf-8") as fh:
+        with open(schema_path, encoding="utf-8") as fh:
             schema = json.load(fh)
     except json.JSONDecodeError as e:
         rep.error("B", "asset-manifest.schema.json 不是合法 JSON: %s" % e)
         return []
 
-    asset_dirs = sorted(d for d in ASSETS_DIR.iterdir() if d.is_dir() and not d.name.startswith("."))
+    asset_dirs = sorted(d for d in assets_dir.iterdir() if d.is_dir() and not d.name.startswith("."))
     if only:
         asset_dirs = [d for d in asset_dirs if d.name == only]
         if not asset_dirs:
@@ -479,6 +547,7 @@ def validate_repo(rep, only=None):
     for ad in asset_dirs:
         m = validate_asset(ad, schema, rep)
         if m is not None:
+            validate_asset_consistency(ad, m, rep)
             manifests.append(m)
     return manifests
 
@@ -487,10 +556,16 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="CubitPlay_Res 仓库校验器")
     ap.add_argument("--strict", action="store_true", help="警告也视为失败")
     ap.add_argument("--asset", help="只校验指定 slug")
+    ap.add_argument("--repo",
+                    help="目标仓库根目录（默认：本工具所在仓）。用于在副本/沙箱中演练。")
     args = ap.parse_args(argv)
 
+    repo_root = Path(args.repo).resolve() if args.repo else REPO_ROOT
+    assets_dir = repo_root / "assets"
+    schema_path = repo_root / "catalog" / "schemas" / "asset-manifest.schema.json"
+
     rep = Report(strict=args.strict)
-    validate_repo(rep, only=args.asset)
+    validate_repo(rep, only=args.asset, assets_dir=assets_dir, schema_path=schema_path)
     print(rep.render())
 
     if rep.errors:

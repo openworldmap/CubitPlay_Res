@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "iris-vrm-chatgpt-test",
+  "name": "Iris (ChatGPT VRM Test Asset)",
+  "displayName": {
+    "zh-CN": "Iris（ChatGPT 测试用 VRM）",
+    "en": "Iris (ChatGPT VRM Test Asset)",
+    "ja": "Iris（ChatGPT テスト用 VRM）"
+  },
+  "summary": "GlockTian/test-vrm-with-chatgpt-prompt 项目自带的 VRM 测试模型。VRM 0.0，86,100 顶点 / 37,448 三角面，26 张贴图、14 材质，36 组 springBone / 28 个碰撞器，14 个表情。UniGLTF 1.28 导出。",
+  "category": "character-3d",
+  "tags": [
+    "chatgpt",
+    "openai",
+    "physics",
+    "rigged",
+    "test-asset",
+    "vrm",
+    "vrm0-0"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-19",
+  "license": {
+    "spdxId": "LicenseRef-Iris-Unknown-Attribution",
+    "commercialUse": false,
+    "attributionRequired": true,
+    "shareAlike": false,
+    "url": "https://github.com/GlockTian/test-vrm-with-chatgpt-prompt",
+    "licenseFile": "LICENSE"
+  },
+  "attribution": {
+    "required": true,
+    "noticeFile": "NOTICE.md",
+    "credits": [
+      {
+        "role": "VRM model",
+        "name": "unknown (upstream author not stated)",
+        "url": "https://github.com/GlockTian/test-vrm-with-chatgpt-prompt"
+      }
+    ],
+    "attributionText": "VRM model from GlockTian/test-vrm-with-chatgpt-prompt; upstream model author not stated"
+  },
+  "files": [
+    {
+      "id": "vrm1",
+      "role": "primary",
+      "format": "vrm",
+      "formatVersion": "0.0",
+      "path": "files/iris.vrm",
+      "size": 15191096,
+      "checksum": {
+        "algo": "sha256",
+        "value": "322f71a6da79d589cbd6d87c667597b0d80f486bd3d0a750a3f54195bcfe479f"
+      },
+      "lfs": true,
+      "technical": {
+        "triangles": 37448,
+        "meshes": 3,
+        "humanoidBones": 20,
+        "expressions": 14,
+        "springBoneGroups": 36,
+        "springJoints": 36,
+        "textures": 26,
+        "animations": 0,
+        "vertices": 86100,
+        "qualityLevel": "standard",
+        "qualityNotes": [
+          "文件内无动画",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": false,
+      "notVendoredReason": "license-unasserted — 上游无 LICENSE，VRM 内嵌许可字段全空"
+    }
+  ],
+  "previews": [],
+  "source": {
+    "type": "metadata-only",
+    "repository": "https://github.com/GlockTian/test-vrm-with-chatgpt-prompt",
+    "path": "public/Iris.vrm",
+    "retrieved": "2026-12-19",
+    "upstreamLicense": "LicenseRef-Iris-Unknown-Attribution"
+  },
+  "integrity": {
+    "verified": true,
+    "verifiedAt": "2026-12-19",
+    "method": "gh-proxy mirror codeload tarball extraction (15191096 bytes); GLB container length header verified against actual file size; VRM 0.0 structure parsed via tools/validate_vrm.py",
+    "notes": "⚠️ 授权不明：VRM 内嵌 meta 的 license 字段全部为空，作者信息缺失，仅收录元数据。文件名与仓库名均无角色授权线索。 | Upstream VRM metadata restricts redistribution (license-unasserted — 上游无 LICENSE，VRM 内嵌许可字段全空); the file is NOT vendored into this repository. Manifest records metadata only; consumers must fetch the asset from the upstream repository themselves.",
+    "notVendored": true,
+    "verificationLevel": "local-byte-verified"
+  },
+  "assetLevel": "metadata-only"
+}

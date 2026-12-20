@@ -1,0 +1,1114 @@
+[
+ {
+  "slug": "claude-toon-claudesona",
+  "name": "Claude_Toon (Claudesona)",
+  "fileName": "claude-toon-vrm1.vrm",
+  "format": "vrm",
+  "displayName": {
+   "zh-CN": "Claude 卡通形象（Claudesona）",
+   "en": "Claude_Toon (Claudesona)",
+   "ja": "Claude_Toon（クロード・トゥーン）"
+  },
+  "summary": "以互联网广为流传的 Claude 卡通形象（Claudesona，12 瓣锈橙色星芒鬃毛 + 圆形脸 + 紫色背心 + 蓝裤 + 橙尾）为原型的 VRM 1.0 模型。原画作者 vgel，3D 建模与绑定由 SkyeShark 完成。使用 MToon 卡通渲染（身体 0.02m 反向外壳描边，面部 0.01m），身高 2.21m，原点在双脚之间。**非 Anthropic 官方角色**，为社区同人二创作品。",
+  "category": "character-3d",
+  "tags": [
+   "vrm",
+   "anime",
+   "mascot",
+   "claude",
+   "anthropic",
+   "ai-assistant",
+   "toon",
+   "desktop-pet",
+   "rigged"
+  ],
+  "version": "1.0.0",
+  "repository": "https://github.com/SkyeShark/claudes-body",
+  "sourcePath": "models/Claude_Toon.vrm",
+  "license": {
+   "spdxId": "MIT",
+   "commercialUse": false,
+   "attributionRequired": true,
+   "shareAlike": false,
+   "url": "https://github.com/SkyeShark/claudes-body/blob/main/LICENSE"
+  },
+  "credits": [
+   {
+    "role": "Original character design (Claudesona)",
+    "name": "vgel",
+    "url": "https://github.com/vgel"
+   },
+   {
+    "role": "3D model, rigging, build pipeline",
+    "name": "SkyeShark",
+    "url": "https://github.com/SkyeShark/claudes-body"
+   }
+  ],
+  "attributionText": "Original character 'Claudesona' by vgel / 3D model by SkyeShark / Source: SkyeShark/claudes-body",
+  "officialNote": "本模型是**社区同人二创作品**，与 Anthropic 无任何隶属或授权关系。Anthropic、Claude 为其各自权利人的商标/名称，此处仅作角色指代，请勿暗示官方背书。",
+  "verifyMethod": "codeload tarball extraction; GLB container length header verified against actual file size (848636 == 848636); VRM 1.0 structure parsed and validated via tools/validate_vrm.py (specVersion, humanoid bones, expressions, springBone, meta license fields)",
+  "verifyNotes": "VRM 内嵌 meta 声明 avatarPermission=onlyAuthor / modification=prohibited / allowRedistribution=false，与仓级 MIT LICENSE 存在冲突。入库器按保守原则处理：默认仅收录元数据，不写入文件本体。另：上游 VRM 的 meta.name / meta.version / meta.authors 被导出器写成字面量字符串 \"undefined\"（Blender 未填字段的常见退化），解析器已识别并置空，署名信息以仓库 README 与 NOTICE.md 为准。",
+  "remoteUrl": "https://raw.githubusercontent.com/SkyeShark/claudes-body/HEAD/models/Claude_Toon.vrm",
+  "redistributable": false,
+  "redistributionBlockReason": "VRM 内嵌 meta: avatarPermission=onlyAuthor / modification=prohibited / allowRedistribution=false",
+  "qualityAssessment": {
+   "level": "simplified",
+   "verdict": "水货（低质量）—— 已量化确认",
+   "findings": [
+    "0 张贴图：全部纯色 MToon 材质，无任何纹理细节",
+    "0 个 springBone 碰撞器：头发/裙摆物理完全失效",
+    "仅 1 组 springBone（尾巴），全头发与衣饰无物理",
+    "缺 leftEye/rightEye 骨骼：无眼球控制，眨眼只能靠表情切换",
+    "17,598 面 / 9,889 顶点 —— 仅 DeepSeek 大肥鱼（92,344 面）的 19%",
+    "上游 meta 的 name/version/authors 被导出器写成字面量 \"undefined\""
+   ],
+   "comparedAgainst": "assets/deepseek-chan"
+  }
+ },
+ {
+  "slug": "grok-gothic-princess-classic",
+  "name": "Grok 月冠少女 · 标准版",
+  "format": "glb",
+  "remoteUrl": "https://github.com/dora2114/ai-girls-3d/releases/download/v1.0.0/grok-classic.glb",
+  "fileName": "grok-classic.glb",
+  "displayName": {
+   "zh-CN": "Grok 月冠少女（标准版）",
+   "en": "Grok Gothic Princess (Classic)",
+   "ja": "Grok 月冠少女（スタンダード）"
+  },
+  "summary": "以 ZipZipPipe 设计的 AI 拟人形象《AI娘化》中的 Grok 角色为原型的静态 3D 模型。金色双马尾、黑裙配酒红色内衬、头顶月牙王冠、蝙蝠翅膀发饰。3D 改编由 Tripo 生成静态网格与贴图，**无骨骼绑定、无动画片段**，非官方同人作品。",
+  "category": "character-3d",
+  "tags": [
+   "glb",
+   "anime",
+   "mascot",
+   "grok",
+   "xai",
+   "ai-assistant",
+   "static-mesh",
+   "gothic"
+  ],
+  "version": "1.0.0",
+  "repository": "https://github.com/dora2114/ai-girls-3d",
+  "sourcePath": "models/grok-classic/",
+  "license": {
+   "spdxId": "LicenseRef-AIGirls3D-Attribution-NonCommercial",
+   "commercialUse": false,
+   "attributionRequired": true,
+   "shareAlike": false,
+   "url": "https://github.com/dora2114/ai-girls-3d/blob/main/NOTICE.md",
+   "body": "署名 · 非商业\n\n请署名 ZipZipPipe，限非商业用途。未核实具体文件的再分发许可，其他使用请先询问原作者。\n\n本项目没有为该角色授予统一的 CC 或开源许可。涉及再上传、打包分发、付费使用或其他未明示的用途，请先向相应权利人核实。"
+  },
+  "redistributable": false,
+  "redistributionBlockReason": "上游 NOTICE.md 明确「未核实具体文件的再分发许可」，且未授予统一 CC 或开源许可",
+  "credits": [
+   {
+    "role": "AI 拟人形象设计（原作）",
+    "name": "ZipZipPipe",
+    "url": "https://www.pixiv.net/users/18604994"
+   },
+   {
+    "role": "3D 改编与整理（Tripo 生成网格与贴图）",
+    "name": "AI Girls 3D",
+    "url": "https://github.com/dora2114/ai-girls-3d"
+   }
+  ],
+  "attributionText": "AI 拟人形象设计 by ZipZipPipe (https://www.pixiv.net/users/18604994)；原作《AI娘化》https://www.pixiv.net/artworks/148186519；3D 改编：AI Girls 3D (https://github.com/dora2114/ai-girls-3d)",
+  "officialNote": "本模型是**社区同人二创作品**，与 xAI 无任何隶属或授权关系。Grok、xAI 为其各自权利人的商标/名称，此处仅作角色指代。模型由 Tripo AI 生成，请保留原有 AIGC 标记。",
+  "upstreamMetadata": {
+   "size": 144074864,
+   "sha256": "08c3bfd68393add91e605df1e7955d17579edd39ad75e801d1880b43898ada08",
+   "triangles": 4875602,
+   "vertices": 2563954,
+   "textures": 1,
+   "rigged": false,
+   "animations": 0
+  },
+  "verifyMethod": "upstream machine-readable catalog.json + SHA256SUMS manifest fetched and cross-checked; mesh statistics and SHA-256 taken verbatim from upstream release v1.0.0",
+  "verifyNotes": "文件 144 MB，超出本地下载预算，未做字节级验证。上游 catalog.json 与 SHA256SUMS 一致（grok-classic.glb -> 08c3bfd6...）。模型为静态网格：rigged=false、animation_clips=0，若需驱动为桌宠角色须自行绑定并转换为 VRM。",
+  "qualityAssessment": {
+   "level": "experimental",
+   "verdict": "静态网格，不可驱动",
+   "findings": [
+    "skin=0 / humanoid 骨骼=0 / 动画=0 —— 无法驱动",
+    "4.8M–5.0M 三角面但只有 1 张贴图：高模低贴，细节靠几何",
+    "Tripo 程序化生成，非人工绑定"
+   ]
+  }
+ },
+ {
+  "slug": "claude-orange-reader-classic",
+  "name": "Claude 橙发大小姐 · 标准版",
+  "format": "glb",
+  "remoteUrl": "https://github.com/dora2114/ai-girls-3d/releases/download/v1.0.0/claude-classic.glb",
+  "fileName": "claude-classic.glb",
+  "displayName": {
+   "zh-CN": "Claude 橙发大小姐（标准版）",
+   "en": "Claude Orange-haired Reader (Classic)",
+   "ja": "Claude オレンジ髪の令嬢（スタンダード）"
+  },
+  "summary": "以 ZipZipPipe 设计的 AI 拟人形象《AI娘化》中的 Claude 角色为原型的静态 3D 模型。橙色长发垂至腰间、手中合着一本书，胸前小花在裙摆与发间重复出现。3D 改编由 Tripo 生成静态网格与贴图，**无骨骼绑定、无动画片段**，非官方同人作品。",
+  "category": "character-3d",
+  "tags": [
+   "glb",
+   "anime",
+   "mascot",
+   "claude",
+   "anthropic",
+   "ai-assistant",
+   "static-mesh"
+  ],
+  "version": "1.0.0",
+  "repository": "https://github.com/dora2114/ai-girls-3d",
+  "sourcePath": "models/claude-classic/",
+  "license": {
+   "spdxId": "LicenseRef-AIGirls3D-Attribution-NonCommercial",
+   "commercialUse": false,
+   "attributionRequired": true,
+   "shareAlike": false,
+   "url": "https://github.com/dora2114/ai-girls-3d/blob/main/NOTICE.md",
+   "body": "署名 · 非商业\n\n请署名 ZipZipPipe，限非商业用途。未核实具体文件的再分发许可，其他使用请先询问原作者。\n\n本项目没有为该角色授予统一的 CC 或开源许可。涉及再上传、打包分发、付费使用或其他未明示的用途，请先向相应权利人核实。"
+  },
+  "redistributable": false,
+  "redistributionBlockReason": "上游 NOTICE.md 明确「未核实具体文件的再分发许可」，且未授予统一 CC 或开源许可",
+  "credits": [
+   {
+    "role": "AI 拟人形象设计（原作）",
+    "name": "ZipZipPipe",
+    "url": "https://www.pixiv.net/users/18604994"
+   },
+   {
+    "role": "3D 改编与整理（Tripo 生成网格与贴图）",
+    "name": "AI Girls 3D",
+    "url": "https://github.com/dora2114/ai-girls-3d"
+   }
+  ],
+  "attributionText": "AI 拟人形象设计 by ZipZipPipe (https://www.pixiv.net/users/18604994)；原作《AI娘化》https://www.pixiv.net/artworks/148186519；3D 改编：AI Girls 3D (https://github.com/dora2114/ai-girls-3d)",
+  "officialNote": "本模型是**社区同人二创作品**，与 Anthropic 无任何隶属或授权关系。Anthropic、Claude 为其各自权利人的商标/名称，此处仅作角色指代。模型由 Tripo AI 生成，请保留原有 AIGC 标记。",
+  "upstreamMetadata": {
+   "size": 148334924,
+   "sha256": "fad3bf1ed0af72a041910a87fdf2246caa16c90587f9daec2ad7702f7d1a1be0",
+   "triangles": 4989854,
+   "vertices": 2632558,
+   "textures": 1,
+   "rigged": false,
+   "animations": 0
+  },
+  "verifyMethod": "upstream machine-readable catalog.json + SHA256SUMS manifest fetched and cross-checked; mesh statistics and SHA-256 taken verbatim from upstream release v1.0.0",
+  "verifyNotes": "文件 148 MB，超出本地下载预算，未做字节级验证。上游 catalog.json 与 SHA256SUMS 一致（claude-classic.glb -> fad3bf1e...）。模型为静态网格：rigged=false、animation_clips=0，若需驱动为桌宠角色须自行绑定并转换为 VRM。",
+  "qualityAssessment": {
+   "level": "experimental",
+   "verdict": "静态网格，不可驱动",
+   "findings": [
+    "skin=0 / humanoid 骨骼=0 / 动画=0 —— 无法驱动",
+    "4.8M–5.0M 三角面但只有 1 张贴图：高模低贴，细节靠几何",
+    "Tripo 程序化生成，非人工绑定"
+   ]
+  }
+ },
+ {
+  "slug": "pixiv-vrm1-constraint-twist-sample",
+  "name": "VRM1_Constraint_Twist_Sample (pixiv 官方示例)",
+  "localPath": "/tmp/cand3d/gpt-live-sample.vrm",
+  "fileName": "vrm1-constraint-twist-sample.vrm",
+  "format": "vrm",
+  "displayName": {
+   "zh-CN": "pixiv VRM 1.0 官方示例 · 扭转与约束演示",
+   "en": "pixiv VRM 1.0 Constraint/Twist Sample",
+   "ja": "VRM 1.0 公式サンプル（Constraint/Twist）"
+  },
+  "summary": "pixiv 官方发布的 VRM 1.0 示例模型（VRM1_Constraint_Twist_Sample），用于演示 twist 骨骼与 constraint（约束）功能。原由 BaltoonInc/gpt-live-3d 收录，本仓独立收录以获得授权最干净的通用人形基底。VRM 1.0，54 根标准 humanoid 骨骼，18 个表情，22 组 springBone / 13 个碰撞器，18 张贴图、13 个材质。**许可最宽松**：允许商业使用、允许修改再分发、署名非必需——是本仓唯一许可完全干净的人形 VRM。",
+  "category": "character-3d",
+  "tags": [
+   "vrm",
+   "vrm1-0",
+   "pixiv",
+   "base-model",
+   "humanoid",
+   "twist",
+   "constraint",
+   "commercial-ok"
+  ],
+  "version": "1.0.0",
+  "repository": "https://github.com/BaltoonInc/gpt-live-3d",
+  "sourcePath": "src/renderer/public/models/sample.vrm",
+  "originRepository": "https://github.com/pixiv/vrm-specification",
+  "license": {
+   "spdxId": "MIT",
+   "commercialUse": true,
+   "attributionRequired": false,
+   "shareAlike": false,
+   "url": "https://vrm.dev/licenses/1.0/"
+  },
+  "credits": [
+   {
+    "role": "Original model",
+    "name": "pixiv Inc.",
+    "url": "https://vrm.dev/"
+   }
+  ],
+  "attributionText": "Original model: pixiv Inc. (VRM 1.0 sample) / redistributed via CubitPlay_Res",
+  "officialNote": "pixiv 官方示例模型，非角色 IP。作为通用人形基底使用。",
+  "verifyMethod": "gh-proxy mirror codeload tarball extraction; GLB container length header verified against actual file size (10776032 == 10776032); VRM 1.0 structure parsed via tools/validate_vrm.py (specVersion, 54 humanoid bones, 18 expressions, springBone groups/joints/colliders, meta license fields)",
+  "verifyNotes": "VRM 内嵌 meta 声明 avatarPermission=everyone / commercialUsage=corporation / modification=allowModificationRedistribution / allowRedistribution=true / creditNotation=unnecessary —— 是本仓候选中唯一许可完全干净（可商用 + 可改 + 可再分发）的模型。"
+ },
+ {
+  "slug": "codex-pet-3d-cyber-cat",
+  "name": "Cyber Cat (Codex Pet 3D)",
+  "localPath": "/tmp/cand3d/cyber-cat.glb",
+  "fileName": "cyber-cat.glb",
+  "format": "glb",
+  "displayName": {
+   "zh-CN": "赛博猫 · Codex 3D 桌宠",
+   "en": "Cyber Cat (Codex Pet 3D)",
+   "ja": "サイバキャット（Codex Pet 3D）"
+  },
+  "summary": "Igloo302/codex-pet-3d 项目自带的 Codex 3D 桌宠模型，作者 jyshen。GLB 格式，已绑定骨骼（Root / Head / LeftArm / RightArm / Tail），并含 **9 个动画 clip**：Idle、Wave、Jump、Run_Right、Run_Left、Work、Waiting、Review、Failed——分别对应 Codex 的空闲、挥手、跳跃、左右跑动、工作、等待、审阅与任务失败状态。是目前社区唯一有完整状态动画映射的 Codex 3D 角色模型。配套仓内提供 Three.js 查看器、Electron 桌宠（30Hz 光标轮询 + LookAt 头骨跟随）与 2D 烘焙管线。",
+  "category": "character-3d",
+  "tags": [
+   "glb",
+   "codex",
+   "openai",
+   "desktop-pet",
+   "rigged",
+   "animated",
+   "mascot",
+   "cat"
+  ],
+  "version": "1.0.0",
+  "repository": "https://github.com/Igloo302/codex-pet-3d",
+  "sourcePath": "assets/cyber-cat/model.glb",
+  "license": {
+   "spdxId": "MIT",
+   "commercialUse": true,
+   "attributionRequired": true,
+   "shareAlike": false,
+   "url": "https://github.com/Igloo302/codex-pet-3d/blob/main/LICENSE"
+  },
+  "credits": [
+   {
+    "role": "3D model & animation",
+    "name": "jyshen",
+    "url": "https://github.com/Igloo302/codex-pet-3d"
+   },
+   {
+    "role": "Runtime & spec",
+    "name": "Codex Pet 3D Contributors",
+    "url": "https://github.com/Igloo302/codex-pet-3d"
+   }
+  ],
+  "attributionText": "Cyber Cat model by jyshen, from Igloo302/codex-pet-3d (MIT)",
+  "officialNote": "社区项目，与 OpenAI 无任何隶属或授权关系。OpenAI、Codex 为其各自权利人的商标。",
+  "verifyMethod": "gh-proxy mirror codeload tarball extraction; GLB container length header verified against actual file size (694524 == 694524); glTF skin/animation/material parsed; assets/cyber-cat/pet-3d.json cross-checked",
+  "verifyNotes": "骨骼仅 5 根（Root/Head/LeftArm/RightArm/Tail）——猫型角色刻意简化，不适用 VRM humanoid 标准。5,547 顶点 / 9,146 三角面，5 材质、2 贴图。角色身份依据 pet-3d.json 的 id=cyber-cat--jyshen 与 display_name=Cyber Cat，非仅凭文件名。"
+ },
+ {
+  "slug": "kurocat-naiwa-3d",
+  "name": "Naiwa (KuroCat 3D)",
+  "localPath": "/tmp/cand3d/naiwa.glb",
+  "fileName": "naiwa.glb",
+  "format": "glb",
+  "displayName": {
+   "zh-CN": "奶花猫 · KuroCat 3D",
+   "en": "Naiwa (KuroCat 3D)",
+   "ja": "奶花猫（KuroCat 3D）"
+  },
+  "summary": "qianyiai/KuroCat（★3.5k，MIT）项目自带的 3D 猫角色模型。GLB 格式，**31 根完整 VRM 标准人形骨骼**（hips / spine / chest / neck / head / leftShoulder / upperArm / lowerArm / hand / upperLeg / lowerLeg / foot / digit 等），是本轮搜索中唯一骨骼命名完全符合 VRM humanoid 标准的非头雕 3D 模型。14,387 顶点 / 18,482 三角面，3 张贴图、2 材质。运行时由程序化动画驱动，模型内无动画 clip。",
+  "category": "character-3d",
+  "tags": [
+   "glb",
+   "desktop-pet",
+   "rigged",
+   "humanoid",
+   "cat",
+   "kurocat",
+   "vrm-compatible-rig"
+  ],
+  "version": "1.0.0",
+  "repository": "https://github.com/qianyiai/KuroCat",
+  "sourcePath": "src/assets/naiwa/naiwa.glb",
+  "license": {
+   "spdxId": "MIT",
+   "commercialUse": true,
+   "attributionRequired": true,
+   "shareAlike": false,
+   "url": "https://github.com/qianyiai/KuroCat"
+  },
+  "credits": [
+   {
+    "role": "3D model & application",
+    "name": "qianyiai",
+    "url": "https://github.com/qianyiai/KuroCat"
+   }
+  ],
+  "attributionText": "Naiwa model from qianyiai/KuroCat (MIT)",
+  "verifyMethod": "gh-proxy mirror raw.githubusercontent.com single-file download; GLB container length header verified against actual file size (509852 == 509852); skin joint names enumerated and confirmed to match VRM humanoid standard",
+  "verifyNotes": "31 根骨骼命名与 VRM humanoid 标准一致（含 digit 手指骨），但模型为 GLB 非 VRM，无 VRMC_vrm 扩展，因此不提供表情与 springBone。无内嵌动画 clip。"
+ },
+ {
+  "slug": "webwaifu-vtuber-vrm",
+  "name": "WEBWAIFU Default Avatar",
+  "remoteUrl": "https://raw.githubusercontent.com/LEOSOLAR8/webwaifu-ai-assistant/HEAD/1768080537824958249.vrm",
+  "fileName": "webwaifu-default.vrm",
+  "format": "vrm",
+  "displayName": {
+   "zh-CN": "WEBWAIFU 默认形象（AI VTuber）",
+   "en": "WEBWAIFU Default Avatar (AI VTuber)",
+   "ja": "WEBWAIFU デフォルトモデル"
+  },
+  "summary": "LEOSOLAR8/webwaifu-ai-assistant（浏览器端 AI VTuber 平台，支持 Whisper 语音识别 + OpenAI/Gemini/Ollama 多 provider + Azure TTS + Twitch 聊天）自带的默认 VRM 形象。**物理表现是本轮所有候选中最强的**：VRM 0.0，217,959 顶点 / 64,921 三角面，33 张贴图、19 材质，**53 组 springBone / 28 个碰撞器**，14 个表情。UniGLTF 2.44.0 导出。",
+  "category": "character-3d",
+  "tags": [
+   "vrm",
+   "vrm0-0",
+   "ai-vtuber",
+   "voice",
+   "openai",
+   "gemini",
+   "rigged",
+   "physics"
+  ],
+  "version": "1.0.0",
+  "repository": "https://github.com/LEOSOLAR8/webwaifu-ai-assistant",
+  "sourcePath": "1768080537824958249.vrm",
+  "license": {
+   "spdxId": "LicenseRef-Webwaifu-Unknown-Attribution",
+   "commercialUse": false,
+   "attributionRequired": true,
+   "shareAlike": false,
+   "url": "https://github.com/LEOSOLAR8/webwaifu-ai-assistant"
+  },
+  "credits": [
+   {
+    "role": "VRM model",
+    "name": "unknown (upstream author not stated)",
+    "url": "https://github.com/LEOSOLAR8/webwaifu-ai-assistant"
+   }
+  ],
+  "attributionText": "VRM model from LEOSOLAR8/webwaifu-ai-assistant; upstream model author not stated",
+  "officialNote": "社区项目，与 OpenAI / Google 无任何隶属或授权关系。",
+  "verifyMethod": "gh-proxy mirror codeload tarball extraction (17543716 bytes); GLB container length header verified against actual file size; VRM 0.0 structure parsed via tools/validate_vrm.py (humanoid bones, expressions, springBone groups/joints/colliders)",
+  "verifyNotes": "⚠️ 授权不明：上游仓库无 LICENSE 文件，VRM 内嵌 meta 的 license 字段全部为空，authors 亦缺失，因此按最保守原则仅收录元数据，不分发文件本体。使用前需自行向作者确认授权。",
+  "localPath": "/tmp/cand3d/webwaifu.vrm",
+  "redistributable": false,
+  "redistributionBlockReason": "license-unasserted — 上游无 LICENSE，VRM 内嵌许可字段全空"
+ },
+ {
+  "slug": "iris-vrm-chatgpt-test",
+  "name": "Iris (ChatGPT VRM Test Asset)",
+  "remoteUrl": "https://raw.githubusercontent.com/GlockTian/test-vrm-with-chatgpt-prompt/HEAD/public/Iris.vrm",
+  "fileName": "iris.vrm",
+  "format": "vrm",
+  "displayName": {
+   "zh-CN": "Iris（ChatGPT 测试用 VRM）",
+   "en": "Iris (ChatGPT VRM Test Asset)",
+   "ja": "Iris（ChatGPT テスト用 VRM）"
+  },
+  "summary": "GlockTian/test-vrm-with-chatgpt-prompt 项目自带的 VRM 测试模型。VRM 0.0，86,100 顶点 / 37,448 三角面，26 张贴图、14 材质，36 组 springBone / 28 个碰撞器，14 个表情。UniGLTF 1.28 导出。",
+  "category": "character-3d",
+  "tags": [
+   "vrm",
+   "vrm0-0",
+   "chatgpt",
+   "openai",
+   "rigged",
+   "physics",
+   "test-asset"
+  ],
+  "version": "1.0.0",
+  "repository": "https://github.com/GlockTian/test-vrm-with-chatgpt-prompt",
+  "sourcePath": "public/Iris.vrm",
+  "license": {
+   "spdxId": "LicenseRef-Iris-Unknown-Attribution",
+   "commercialUse": false,
+   "attributionRequired": true,
+   "shareAlike": false,
+   "url": "https://github.com/GlockTian/test-vrm-with-chatgpt-prompt"
+  },
+  "credits": [
+   {
+    "role": "VRM model",
+    "name": "unknown (upstream author not stated)",
+    "url": "https://github.com/GlockTian/test-vrm-with-chatgpt-prompt"
+   }
+  ],
+  "attributionText": "VRM model from GlockTian/test-vrm-with-chatgpt-prompt; upstream model author not stated",
+  "officialNote": "社区项目，与 OpenAI 无任何隶属或授权关系。",
+  "verifyMethod": "gh-proxy mirror codeload tarball extraction (15191096 bytes); GLB container length header verified against actual file size; VRM 0.0 structure parsed via tools/validate_vrm.py",
+  "verifyNotes": "⚠️ 授权不明：VRM 内嵌 meta 的 license 字段全部为空，作者信息缺失，仅收录元数据。文件名与仓库名均无角色授权线索。",
+  "localPath": "/tmp/cand3d/Iris.vrm",
+  "redistributable": false,
+  "redistributionBlockReason": "license-unasserted — 上游无 LICENSE，VRM 内嵌许可字段全空"
+ },
+ {
+  "slug": "yui-vrma-mixamo-locomotion-pack",
+  "name": "YUI VRMA Locomotion Pack (Mixamo)",
+  "fileName": "climb_down.vrma",
+  "format": "vrma",
+  "formatVersion": "1.0",
+  "displayName": {
+   "zh-CN": "YUI 移动动作包 · Mixamo（8 个 VRMA）",
+   "en": "YUI VRMA Locomotion Pack (Mixamo)",
+   "ja": "YUI ロケーション・モーションパック（Mixamo）"
+  },
+  "summary": "yw0nam/YUI 项目 `public/motions/` 中来源于 **Mixamo** 的 8 个 VRM 1.0 动画片段：walk / jump / falling / landing / climb_up / climb_up_done / climb_down / climb_down_landing。每个片段均为合法 GLB 容器，带 `VRMC_vrm_animation` 扩展，驱动 51 根 humanoid 目标骨骼、52 条动画通道，时长 1.3–7.1 秒。Mixamo 条款为 royalty-free，**允许商业使用与再分发**——这是本仓唯一无附加限制的动作资产。",
+  "category": "animation",
+  "tags": [
+   "vrma",
+   "animation",
+   "vrm1-0",
+   "yui",
+   "ai-agent",
+   "desktop-pet",
+   "motion"
+  ],
+  "version": "1.0.0",
+  "repository": "https://github.com/yw0nam/YUI",
+  "sourcePath": "public/motions/",
+  "license": {
+   "spdxId": "CC-BY-4.0-Mixamo-Terms",
+   "commercialUse": true,
+   "attributionRequired": false,
+   "shareAlike": false,
+   "url": "https://www.mixamo.com/"
+  },
+  "credits": [
+   {
+    "role": "Motion assets",
+    "name": "Adobe Mixamo (royalty-free)",
+    "url": "https://www.mixamo.com/"
+   }
+  ],
+  "attributionText": "Motion clips from Adobe Mixamo (royalty-free terms), packaged by YUI (yw0nam/YUI)",
+  "officialNote": "AI 助手桌宠动画库。角色与桌宠框架为 YUI 项目（PolyForm Noncommercial）；本包仅收录 Mixamo 动作片段。",
+  "verifyMethod": "gh-proxy mirror raw.githubusercontent.com single-file download; GLB container length header verified against actual file size; VRMC_vrm_animation extension parsed (channels, target humanoid bones, keyframe timestamps decoded from BIN chunk)",
+  "verifyNotes": "76 个 .vrma 全量下载并逐个做字节级解析，76/76 通过；本包收录其中许可无限制的 8 个 Mixamo 片段。",
+  "fileCount": 8,
+  "totalSize": 713788,
+  "fileManifest": [
+   {
+    "name": "climb_down.vrma",
+    "size": 69832,
+    "sha256": "5019eff86aa1505c45ea68039ec4d8b1ab3db337642708379336d6982388990a"
+   },
+   {
+    "name": "climb_down_landing.vrma",
+    "size": 54036,
+    "sha256": "5bb8e85936760b9fb51f5c856bbe4939baf228212514d1ea639e0ebcbe1a96f6"
+   },
+   {
+    "name": "climb_up.vrma",
+    "size": 69016,
+    "sha256": "a9f5b23783553eabf0661bc306ad9cfc5e77b7f519bb9583c9b1e02d6eae89dd"
+   },
+   {
+    "name": "climb_up_done.vrma",
+    "size": 119864,
+    "sha256": "54ce5e0804dd220fe34e7ed8536b7554a2ce1533d50156f0891f7a448964bfa2"
+   },
+   {
+    "name": "falling.vrma",
+    "size": 89040,
+    "sha256": "7398d935917d1203dce1394cbe130508fea3bb3c549ae3b7aa04a8d86a12ce19"
+   },
+   {
+    "name": "jump.vrma",
+    "size": 60696,
+    "sha256": "7184f8b8085d9cbda7d0f896ec5e115f34b0f7702bb9b0b512e17248395eb145"
+   },
+   {
+    "name": "landing.vrma",
+    "size": 198948,
+    "sha256": "e4b7e7f1f811a32434776348241e37a2e47aff8c2263d0ec41699446f9aabf5e"
+   },
+   {
+    "name": "walk.vrma",
+    "size": 52356,
+    "sha256": "d832964e7b3e544619b19e23dbe41eb6a6a6da936bafcd8f14abbdec855338c0"
+   }
+  ]
+ },
+ {
+  "slug": "yui-vrma-neco-emote-pack",
+  "name": "YUI VRMA Emote Pack (EmoteSet Free v130)",
+  "fileName": "banzai.vrma",
+  "format": "vrma",
+  "formatVersion": "1.0",
+  "displayName": {
+   "zh-CN": "YUI 表情动作包 · EmoteSet 免费版（17 个 VRMA）",
+   "en": "YUI VRMA Emote Pack (EmoteSet Free v130)",
+   "ja": "YUI エモートパック（EmoteSet 無料版）"
+  },
+  "summary": "yw0nam/YUI 项目 `public/motions/` 中来源于 necocoya _circle「アンテナショップねここや」的 **`Emote詰め合わせ(無料版) / EmoteSet_Free_v130`** 的 17 个 VRM 1.0 表情动作片段（hi_01 / hi_02 / bow / excited / banzai / peace_01 / peace_02 / flustered / startled / stretch / gaow / peek_in / orz / shy_01 / shy_02 / sleep / sulker）。每个片段为合法 GLB 容器，带 `VRMC_vrm_animation` 扩展，驱动 51 根 humanoid 目标骨骼、52 条动画通道，时长 3.5–14.0 秒。",
+  "category": "animation",
+  "tags": [
+   "vrma",
+   "animation",
+   "vrm1-0",
+   "yui",
+   "ai-agent",
+   "desktop-pet",
+   "motion"
+  ],
+  "version": "1.0.0",
+  "repository": "https://github.com/yw0nam/YUI",
+  "sourcePath": "public/motions/",
+  "license": {
+   "spdxId": "LicenseRef-Necocoya-EmoteSet-Free-v130",
+   "commercialUse": false,
+   "attributionRequired": true,
+   "shareAlike": false,
+   "url": "https://necocoya.booth.pm/items/1065089"
+  },
+  "credits": [
+   {
+    "role": "Motion assets",
+    "name": "アンテナショップねここや (necocoya)",
+    "url": "https://necocoya.booth.pm/"
+   }
+  ],
+  "attributionText": "Motion clips from EmoteSet_Free_v130 by アンテナショップねここや (https://necocoya.booth.pm/items/1065089), packaged by YUI (yw0nam/YUI)",
+  "officialNote": "AI 助手桌宠动画库。角色与桌宠框架为 YUI 项目（PolyForm Noncommercial）；本包仅收录 EmoteSet 动作片段。",
+  "verifyMethod": "gh-proxy mirror raw.githubusercontent.com single-file download; GLB container length header verified against actual file size; VRMC_vrm_animation extension parsed (channels, target humanoid bones, keyframe timestamps decoded from BIN chunk)",
+  "verifyNotes": "上游条款：允许修改、转换与捆绑（须署名产品名、社团名与 Booth 链接）；禁止单独转售原始文件。",
+  "fileCount": 17,
+  "totalSize": 3289484,
+  "fileManifest": [
+   {
+    "name": "banzai.vrma",
+    "size": 194772,
+    "sha256": "8ef10fdea4149d1ac50053eefcce1dd52259064616b99e7640555b0ad96bcd8f"
+   },
+   {
+    "name": "bow.vrma",
+    "size": 207252,
+    "sha256": "bfc8b38ef8716e46a3aa545a58e40e34dfc5afd35148f3e86b16ef31d724bbe4"
+   },
+   {
+    "name": "excited.vrma",
+    "size": 169804,
+    "sha256": "5a315a913d34ca802c8294099b40f1f9a108049bb76d26721206c13c37761e48"
+   },
+   {
+    "name": "flustered.vrma",
+    "size": 227224,
+    "sha256": "d2a33b137e4199617490859cf1496a1fa81bc0c7ae13ccd7ccde6f955df6f7a1"
+   },
+   {
+    "name": "gaow.vrma",
+    "size": 144836,
+    "sha256": "41477738a50f2dc073f0fd5c00f661195c8846602bd802db7b50e631d5db33a9"
+   },
+   {
+    "name": "hi_01.vrma",
+    "size": 157320,
+    "sha256": "23857d4ddaf76c3735dd0eacbc5f2239d36009b54262ff7686beff2c4e25a3e3"
+   },
+   {
+    "name": "hi_02.vrma",
+    "size": 165660,
+    "sha256": "2821a095e3cb31bb63a33def8bd89297f70b2567a72d4f60bd77d11596682d7d"
+   },
+   {
+    "name": "orz.vrma",
+    "size": 153176,
+    "sha256": "daeb5fece8c0b042a107ba1a2fc6850acdc65fbc46a3b18095b619e98c70fda3"
+   },
+   {
+    "name": "peace_01.vrma",
+    "size": 190624,
+    "sha256": "1a5d54af8a9bd8c8d8d77c336a9ade79980685d1f847657d836bea3163173107"
+   },
+   {
+    "name": "peace_02.vrma",
+    "size": 182288,
+    "sha256": "f14eaf9afac8868bfe27ce1a6f523927b24f190e43ee8ce03aabad98cc41f598"
+   },
+   {
+    "name": "peek_in.vrma",
+    "size": 369508,
+    "sha256": "9ec2e0d6f5044d44a96111f3a48899ebdc770915fafa3617979a92a168f7d436"
+   },
+   {
+    "name": "shy_01.vrma",
+    "size": 182288,
+    "sha256": "1ea82660ae2d9577cab2b1e94796922059fdad61a0d131d708c096fc4a746577"
+   },
+   {
+    "name": "shy_02.vrma",
+    "size": 182288,
+    "sha256": "b97ba1f67ad4f55352d58f5919bab41903d78c3859b71a6b138c219e18ab8276"
+   },
+   {
+    "name": "sleep.vrma",
+    "size": 269660,
+    "sha256": "0796de861aa48cfeb373ceed4787a569c291b635c1e223674f3c3fa748e45af8"
+   },
+   {
+    "name": "startled.vrma",
+    "size": 107384,
+    "sha256": "c70e0b32a66d20d60e63472f53c3171eb2c1b391656f99fc2109717cb7fea063"
+   },
+   {
+    "name": "stretch.vrma",
+    "size": 261356,
+    "sha256": "6f8422d1e9d0c86f0821b983daa06b39e9571fedb974589813c1643456dbf884"
+   },
+   {
+    "name": "suneru.vrma",
+    "size": 124044,
+    "sha256": "fd36a4ce3ba1d47d969300df0a8832ca70e591ab8d437e7529679c11a6e24933"
+   }
+  ]
+ },
+ {
+  "slug": "pixiv-avatarsample-a",
+  "name": "AvatarSample_A (pixiv VRoid Studio 官方示例)",
+  "fileName": "avatarsample-a.vrm",
+  "format": "vrm",
+  "formatVersion": "0.0",
+  "displayName": {
+   "zh-CN": "AvatarSample_A · pixiv 官方示例角色",
+   "en": "AvatarSample_A (pixiv VRoid Studio official sample)",
+   "ja": "AvatarSample_A · pixiv 公式サンプル"
+  },
+  "summary": "pixiv 官方 VRoid Studio 示例角色 AvatarSample_A，VRM 0.0 格式。40,406 顶点 / 29,221 三角面，13 张贴图 / 7 材质，20 根 humanoid 骨骼、14 个表情、12 组 springBone（12 关节 / 22 碰撞器），UniGLTF 2.44.0 导出。**许可条件最宽松的一类**：允许免费使用（含商业用途）、无需署名、允许修改与再分发；仅禁止设为 CC0、无故收费再分发、搭建角色生成服务、以及暗示 pixiv 背书。上游 YUI 项目附有逐条 provenance 说明文档（AvatarSample_A.PROVENANCE.md），并原样内嵌了 VRoid Hub 许可链接。",
+  "category": "character-3d",
+  "tags": [
+   "vrm",
+   "vrm0-0",
+   "pixiv",
+   "vroid",
+   "base-model",
+   "humanoid",
+   "commercial-ok",
+   "no-attribution"
+  ],
+  "version": "1.0.0",
+  "repository": "https://github.com/yw0nam/YUI",
+  "sourcePath": "resources/vrms/AvatarSample_A.vrm",
+  "originRepository": "https://hub.vroid.com/en/characters/2843975675147313744/models/5644550979324015604",
+  "license": {
+   "spdxId": "LicenseRef-Pixiv-AvatarSample-Conditions",
+   "commercialUse": true,
+   "attributionRequired": false,
+   "shareAlike": false,
+   "url": "https://vroid.pixiv.help/hc/ja/articles/4402394424089"
+  },
+  "credits": [
+   {
+    "role": "Original model",
+    "name": "pixiv Inc. (VRoid Project)",
+    "url": "https://hub.vroid.com/en/characters/2843975675147313744/models/5644550979324015604"
+   }
+  ],
+  "attributionText": "Original model: AvatarSample_A by pixiv Inc. (VRoid Project) / redistributed via CubitPlay_Res under pixiv's AvatarSample conditions of use",
+  "officialNote": "pixiv 官方示例模型，非角色 IP。作为通用人形基底使用。",
+  "verifyMethod": "gh-proxy mirror raw.githubusercontent.com single-file download (26781812 B); GLB container length header verified against actual file size; VRM 0.0 structure parsed via tools/validate_vrm.py",
+  "verifyNotes": "许可来自上游 YUI 仓内的 resources/vrms/AvatarSample_A.PROVENANCE.md（逐条摘录 pixiv 条件与 VRoid Hub 许可链接）。⚠️ VRM 内嵌 meta 的许可字段为空 —— 授权依据是 pixiv 的示例模型条款而非文件自述，因此按 upstream-declared 等级登记。"
+ },
+ {
+  "slug": "quaternius-robot-expressive",
+  "name": "RobotExpressive (Quaternius / three.js)",
+  "fileName": "robot-expressive.glb",
+  "format": "glb",
+  "displayName": {
+   "zh-CN": "RobotExpressive · Quaternius 机器人（CC0）",
+   "en": "RobotExpressive (Quaternius / three.js)",
+   "ja": "RobotExpressive · Quaternius ロボット（CC0）"
+  },
+  "summary": "Quaternius（Tomás Laulhé）的经典低模机器人，three.js 示例资产。**CC0 1.0 公有领域**——可再分发、可修改、可商用、无需署名。463,988 B，7,214 顶点 / 3,237 三角面，3 材质，**43 关节的 skin**，**14 个动画 clip**（Dance / Death / Idle / Jump / No / Punch / Running / Sitting / Standing / ThumbsUp / Walking / WalkJump / Wave / Yes），头部 3 个表情 morph target（Angry / Surprised / Sad）。FBX2glTF 转换，作者 Don McCurdy 添加了表情 morph target。**几何刻意低模且无贴图（0 textures）**，适合作为程序化动画/表情演示载体，而非精细角色。",
+  "category": "character-3d",
+  "tags": [
+   "glb",
+   "cc0",
+   "quaternius",
+   "robot",
+   "animated",
+   "morph-targets",
+   "lowpoly",
+   "threejs"
+  ],
+  "version": "1.0.0",
+  "repository": "https://github.com/LuisCarlosOrobio/andropia",
+  "sourcePath": "avatars/robot/RobotExpressive.glb",
+  "originRepository": "https://github.com/mrdoob/three.js",
+  "license": {
+   "spdxId": "CC0-1.0",
+   "commercialUse": true,
+   "attributionRequired": false,
+   "shareAlike": false,
+   "url": "https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive"
+  },
+  "credits": [
+   {
+    "role": "Original model",
+    "name": "Tomás Laulhé (Quaternius)",
+    "url": "https://quaternius.com/"
+   },
+   {
+    "role": "Modifications (morph targets, FBX2GLTF)",
+    "name": "Don McCurdy",
+    "url": "https://donmccurdy.com/"
+   }
+  ],
+  "attributionText": "RobotExpressive by Tomás Laulhé (Quaternius) — CC0 1.0. Modifications by Don McCurdy.",
+  "officialNote": "低模示例资产，CC0 公有领域。",
+  "verifyMethod": "gh-proxy mirror raw.githubusercontent.com single-file download (463988 B); GLB container length header verified against actual file size; glTF parsed (skins/joints, animation clips, materials, morph targets)",
+  "verifyNotes": "上游 andropia 项目的 ASSET-LICENSES.md 记录了完整许可与内嵌元数据 dump；本次独立解析确认与文档一致（463,988 B / FBX2glTF / 3 材质 / 43 关节 / 14 clips）。"
+ },
+ {
+  "slug": "yui-vrma-mate-engine-emote-pack",
+  "name": "YUI VRMA Emote Pack (Mate Engine)",
+  "fileName": "calm.vrma",
+  "format": "vrma",
+  "formatVersion": "1.0",
+  "displayName": {
+   "zh-CN": "YUI 表情动作包 · Mate Engine（51 个 VRMA · 仅元数据）",
+   "en": "YUI VRMA Emote Pack (Mate Engine) — metadata only",
+   "ja": "YUI エモートパック（Mate Engine）— メタデータのみ"
+  },
+  "summary": "yw0nam/YUI 项目 `public/motions/` 中来源于 **Mate Engine**（shinyflvre）的 51 个 VRM 1.0 表情/坐姿/工具动作片段（idle_01–14 / dance_01–13 / sit_01–05 / tool_* / laugh / peek / suwari1 / suwari3 等），合计 10,272,356 B。每个片段为合法 GLB 容器，带 `VRMC_vrm_animation` 扩展，驱动 51 根 humanoid 目标骨骼、52 条动画通道，时长 1.2–27.3 秒。**本包仅登记元数据，文件未入库**：Mate Engine 的 README 只声明了应用许可（AGPL v3 + MateProv2）与默认角色授权（All Rights Reserved by Yorshka Shop），未公开其动作文件的独立条款；上游 YUI 声明这些片段适用「非商业免费使用、需署名 Shiny、商用需单独授权」，但再分发范围未明确，因此按 metadata-only 处理。全部 51 个文件已完成字节级校验，并与上游 Git blob SHA-1 逐一比对一致。",
+  "category": "animation",
+  "tags": [
+   "vrma",
+   "animation",
+   "vrm1-0",
+   "yui",
+   "ai-agent",
+   "desktop-pet",
+   "motion",
+   "mate-engine",
+   "metadata-only"
+  ],
+  "version": "1.0.0",
+  "repository": "https://github.com/yw0nam/YUI",
+  "sourcePath": "public/motions/",
+  "license": {
+   "spdxId": "LicenseRef-Mate-Engine-NonCommercial-Attribution",
+   "commercialUse": false,
+   "attributionRequired": true,
+   "shareAlike": false,
+   "url": "https://github.com/shinyflvre/Mate-Engine"
+  },
+  "credits": [
+   {
+    "role": "Motion assets",
+    "name": "Mate Engine by Shiny",
+    "url": "https://github.com/shinyflvre/Mate-Engine"
+   }
+  ],
+  "attributionText": "Motion clips from Mate Engine (shinyflvre), non-commercial use with attribution to Shiny; commercial use requires separate permission from the author.",
+  "officialNote": "AI 助手桌宠动画库。本包仅收录 Mate Engine 动作片段的元数据（文件未入库）。",
+  "redistributable": false,
+  "redistributionBlockReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确",
+  "verifyMethod": "gh-proxy mirror raw.githubusercontent.com single-file download; GLB container length header verified against actual file size; VRMC_vrm_animation extension parsed (channels, target humanoid bones, keyframe timestamps decoded from BIN chunk); every file's git blob SHA-1 cross-checked against the upstream tree API",
+  "verifyNotes": "51/51 文件字节级校验通过，且 51/51 的 git blob SHA-1 与上游 tree API 完全一致。文件未 vendored（上游条款未覆盖再分发）。",
+  "fileCount": 51,
+  "totalSize": 10272356,
+  "fileManifest": [
+   {
+    "name": "calm.vrma",
+    "size": 144836,
+    "sha256": "5c4105e4a096a621ad85346590c9a2c8f5b5c7564d5c0d4d012978d7becd253c"
+   },
+   {
+    "name": "dance_01.vrma",
+    "size": 374500,
+    "sha256": "befe39a0cb805fa5b87da36036964a64437f1f5a1d7d24a796be268737dd4c46"
+   },
+   {
+    "name": "dance_02.vrma",
+    "size": 53204,
+    "sha256": "9cfab8b150d6cb3e0fc666a7260572c139f8c21d628aa67b56324caf9188501b"
+   },
+   {
+    "name": "dance_03.vrma",
+    "size": 115720,
+    "sha256": "6f0166888d716e42898c8b81771c0701336d3bcd42552da2c2bbddf0d69634a3"
+   },
+   {
+    "name": "dance_04.vrma",
+    "size": 76560,
+    "sha256": "bfe1e2d1f29c49441b57d6ce10caa132be3cecd1c748e6d99839b55a9cc89a0f"
+   },
+   {
+    "name": "dance_05.vrma",
+    "size": 62344,
+    "sha256": "5817b4ea4d916b891ffe14d32501a383b81ff5f4b21a2fe9758a7015be312c23"
+   },
+   {
+    "name": "dance_06.vrma",
+    "size": 79872,
+    "sha256": "a4774d7fc23ed35b6ea76340b974b8ff8ac709ef4e5f11273aae9f9fdd5c58ee"
+   },
+   {
+    "name": "dance_07.vrma",
+    "size": 144836,
+    "sha256": "8570c7c15f9a96457f4c8d58ddba2a0051a0d08acd44cfc358c8fa3f83d887af"
+   },
+   {
+    "name": "dance_08.vrma",
+    "size": 78224,
+    "sha256": "57cdaabfcf41a98e86bcf95a9a5c0da3b0ff8c78bddbb0a5c23ee159c4bc0676"
+   },
+   {
+    "name": "dance_09.vrma",
+    "size": 131536,
+    "sha256": "2cf1112835a41d72ff2e0dc399a634ec2a886671ee271e81a758e526f6c21c85"
+   },
+   {
+    "name": "dance_10.vrma",
+    "size": 563436,
+    "sha256": "5b40d98b2759b26fb1826cf1aa2e13499db4bfd8980a77499a959032355b6145"
+   },
+   {
+    "name": "dance_11.vrma",
+    "size": 702384,
+    "sha256": "3f21ce33f7a714722517e376124acfc837142a29fa48dfd8a1e79329eb774daa"
+   },
+   {
+    "name": "dance_12.vrma",
+    "size": 178144,
+    "sha256": "8be32f44dc1e9efafdd12698caac371c80706296e8c1bd3125cfa79cba1ab570"
+   },
+   {
+    "name": "dance_13.vrma",
+    "size": 510136,
+    "sha256": "9a2c2b548853fcfee3be32802073509fdf80823d051c53346da9da4ca0812cef"
+   },
+   {
+    "name": "drag.vrma",
+    "size": 338740,
+    "sha256": "106b6ff3f37b2dea2d98069ce3523f6bf4aa2f0be52938769e09181e2b799fa2"
+   },
+   {
+    "name": "embarrassed.vrma",
+    "size": 294624,
+    "sha256": "490277938e6435079e5676761875d9eeedb6dc0852d254260a19e52fe372b013"
+   },
+   {
+    "name": "entrance_peek.vrma",
+    "size": 242844,
+    "sha256": "56bbdbdf37cbafe68e0ce71706d064729af49f4a85bda06488ab0ca4cbce3f5e"
+   },
+   {
+    "name": "entrance_pop.vrma",
+    "size": 151032,
+    "sha256": "6fa64d2e688c5b1ef29b7341c0f046ed46c17a42d601a64b6f9eafa17f7ebd78"
+   },
+   {
+    "name": "guide_normal.vrma",
+    "size": 33444,
+    "sha256": "4a3098a760e9df65c0306baa47010d1db3a14bb8a8145aa9a1ddd4d05508e850"
+   },
+   {
+    "name": "happy.vrma",
+    "size": 183136,
+    "sha256": "986441f4426ce33691d7d2e9e41159868f856a741abb7e0ef6491c70211be01e"
+   },
+   {
+    "name": "idle_01.vrma",
+    "size": 80720,
+    "sha256": "6749ff15b573c2522a3ba9406c6c2ec2eecb0a7374019f040869a4d760435c91"
+   },
+   {
+    "name": "idle_02.vrma",
+    "size": 431912,
+    "sha256": "3086a4e551383159c05be21a6caa66f583a48e5188fe0f839a2258cd969793bf"
+   },
+   {
+    "name": "idle_03.vrma",
+    "size": 350388,
+    "sha256": "82405eaa353790cd71af16e7cfe4993a05d99896c92f19885f7af99c7d742509"
+   },
+   {
+    "name": "idle_04.vrma",
+    "size": 304608,
+    "sha256": "eee615c0b73a7ea6dccfb002b819298707a54bf2270792acad8373810e7c9759"
+   },
+   {
+    "name": "idle_05.vrma",
+    "size": 318768,
+    "sha256": "2ec1f962955923ed643e427bba2b13ebd5e050d5245f39593ea69ada8f943bdd"
+   },
+   {
+    "name": "idle_06.vrma",
+    "size": 161500,
+    "sha256": "4796cab1550a9c64bbfb51c90ff9094046ef74ad5bf541d0f170ba1f9bc51f8f"
+   },
+   {
+    "name": "idle_07.vrma",
+    "size": 253036,
+    "sha256": "cb5c3fff13c797eb1ccc3d4131e1afeb92a89df2e4ff8c9b75b1cf9e6cbd1d00"
+   },
+   {
+    "name": "idle_08.vrma",
+    "size": 169804,
+    "sha256": "3fad622ff2f8dad839c3e4800a8ea2fa09064d27f05f639d35d596af00d9b345"
+   },
+   {
+    "name": "idle_09.vrma",
+    "size": 269660,
+    "sha256": "33d6714e2f941ac846169edb2cebdd0d1f924f3cb9aed3264b690935eb0094f5"
+   },
+   {
+    "name": "idle_10.vrma",
+    "size": 294624,
+    "sha256": "acda73c816afb375cd98ecabc72c44b9e0ca50ab49a09f28f81872b610f85eba"
+   },
+   {
+    "name": "idle_11.vrma",
+    "size": 121544,
+    "sha256": "5e441239ac8133c38bdbc17e8c7e89d00fe7597bfc301e5f5ba7b120b46d8f38"
+   },
+   {
+    "name": "idle_12.vrma",
+    "size": 106568,
+    "sha256": "0dee4c29ef2e5a2510912e602fa7930041776c2dfaf9b7c1b947f99f0ba13550"
+   },
+   {
+    "name": "idle_13.vrma",
+    "size": 123212,
+    "sha256": "d33ee3ccc6a08c6afd7267478f020a4bb0d75f801192780ef5ab1c18360899cb"
+   },
+   {
+    "name": "idle_14.vrma",
+    "size": 102340,
+    "sha256": "665d68b96f1833208384df71a3ccf4d23bfdc189709d80061db5c11ce52ceb76"
+   },
+   {
+    "name": "laugh.vrma",
+    "size": 228072,
+    "sha256": "33125f12de2136f8b4978335df685074efa12ad69c14f84c9429ce5acba400c5"
+   },
+   {
+    "name": "peek.vrma",
+    "size": 368692,
+    "sha256": "7991e9e2bd7612905b9576deed595f9fa96b24a7c6e41d00c6158d849ce3c79a"
+   },
+   {
+    "name": "quit_return.vrma",
+    "size": 130156,
+    "sha256": "d2612e855e8999ec13bfb2a04a0bde390960ccfff9149c27dfb0c7adfcbb923c"
+   },
+   {
+    "name": "quit_take.vrma",
+    "size": 136424,
+    "sha256": "fb3e9d768b1d5670683398e5d02405a9ba7a30b870c8e35795654d24942d2eb6"
+   },
+   {
+    "name": "sheepish.vrma",
+    "size": 189776,
+    "sha256": "63af7782ad7977bd757f3856b4836f22d1c8a6d8718a9aca8472857023f1a202"
+   },
+   {
+    "name": "sit_01.vrma",
+    "size": 99028,
+    "sha256": "1bb3f05e192b3235c1644984ae5d6cc721552856326760b17b2db9f24325dcea"
+   },
+   {
+    "name": "sit_02.vrma",
+    "size": 181472,
+    "sha256": "889465cacc0fd05a6c8f1b4d917b6ba0bfeaa641f8aa1fc67fd0280c643046cd"
+   },
+   {
+    "name": "sit_03.vrma",
+    "size": 181472,
+    "sha256": "707850c24f35887b57c225f2c74be93d2d19bf82c2282bf2902f09c6d837c83a"
+   },
+   {
+    "name": "sit_04.vrma",
+    "size": 69832,
+    "sha256": "88e287e0159fef0bbf566a75d9e7298fa0ecf46dc61ea5ea8789b0b0d4bda34e"
+   },
+   {
+    "name": "sit_05.vrma",
+    "size": 119864,
+    "sha256": "196e53f8c9ce79706f66df40afcac3f21f7a67c42d2a707ab3f566f79c7c7a3b"
+   },
+   {
+    "name": "suwari1.vrma",
+    "size": 99028,
+    "sha256": "64266d1fe91c91bffe52a3b1a311be63871e464968d52d2ec76b45cbe403a34c"
+   },
+   {
+    "name": "suwari3.vrma",
+    "size": 90704,
+    "sha256": "1d26c05dbc9e715f167967da036bf466ef4a4d7629bd7db046b0a389c715fc71"
+   },
+   {
+    "name": "tool_pull.vrma",
+    "size": 79416,
+    "sha256": "7f57ea9cf1b014c5a9db5fcfc3fdeaf08aaa51cc4d4f48ffc98b163160a8cf02"
+   },
+   {
+    "name": "tool_push.vrma",
+    "size": 86008,
+    "sha256": "536e257a2df894917b9ba8b17edcacb0e3dd109ad94363c33645512facfc1853"
+   },
+   {
+    "name": "tool_puzzled.vrma",
+    "size": 269976,
+    "sha256": "cd9edb264a557ed45cf3d3210bab2bc8140284de67f55c14f04c1af79b3e165b"
+   },
+   {
+    "name": "tool_solved.vrma",
+    "size": 238296,
+    "sha256": "bef1f634a687214e336ce11cba020613d6489e39d6d054b1121bfa467b248219"
+   },
+   {
+    "name": "tool_tap.vrma",
+    "size": 155904,
+    "sha256": "c60400af37f0fe1219404ff29abc40d98cf22e061f3e64656dad842146fffea8"
+   }
+  ]
+ },
+ {
+  "slug": "pixiv-avatarsample-a-landing",
+  "name": "AvatarSample_A (YUI 落地页压缩版)",
+  "fileName": "avatarsample-a-landing.vrm",
+  "format": "vrm",
+  "formatVersion": "0.0",
+  "displayName": {
+   "zh-CN": "AvatarSample_A · 落地页压缩版（9.7 MB）",
+   "en": "AvatarSample_A — landing-page compressed build",
+   "ja": "AvatarSample_A · ランディングページ用軽量版"
+  },
+  "summary": "pixiv 官方 VRoid Studio 示例角色 AvatarSample_A 的**压缩版**，由 YUI 项目为其落地页重新导出。9,684,112 B（原版 26,781,812 B，节省约 64%），模型结构与原版完全一致：29,221 三角面 / 40,406 顶点 / 13 贴图 / 20 根 humanoid 骨骼 / 14 个表情 / 12 组 springBone（12 关节 / 22 碰撞器），UniGLTF 2.44.0 导出。适用于网页端首屏加载等对体积敏感的场景。**许可与原版一致**（pixiv 示例条款）：允许免费使用（含商业用途）、无需署名、允许修改与再分发；禁止设为 CC0、无故收费再分发、搭建角色生成服务、以及暗示 pixiv 背书。",
+  "category": "character-3d",
+  "tags": [
+   "vrm",
+   "vrm0-0",
+   "pixiv",
+   "vroid",
+   "base-model",
+   "humanoid",
+   "commercial-ok",
+   "no-attribution",
+   "web-optimized"
+  ],
+  "version": "1.0.0",
+  "repository": "https://github.com/yw0nam/YUI",
+  "sourcePath": "docs/landing/assets/yui-landing.vrm",
+  "originRepository": "https://hub.vroid.com/en/characters/2843975675147313744/models/5644550979324015604",
+  "license": {
+   "spdxId": "LicenseRef-Pixiv-AvatarSample-Conditions",
+   "commercialUse": true,
+   "attributionRequired": false,
+   "shareAlike": false,
+   "url": "https://vroid.pixiv.help/hc/ja/articles/4402394424089"
+  },
+  "credits": [
+   {
+    "role": "Original model",
+    "name": "pixiv Inc. (VRoid Project)",
+    "url": "https://hub.vroid.com/en/characters/2843975675147313744/models/5644550979324015604"
+   }
+  ],
+  "attributionText": "Original model: AvatarSample_A by pixiv Inc. (VRoid Project) / redistributed via CubitPlay_Res under pixiv's AvatarSample conditions of use",
+  "officialNote": "pixiv 官方示例模型，非角色 IP。作为通用人形基底使用；此为网页端压缩版。",
+  "verifyMethod": "gh-proxy mirror raw.githubusercontent.com single-file download (9684112 bytes); GLB container length header verified against actual file size; git blob SHA-1 cross-checked against the upstream tree API; VRM 0.0 structure parsed via tools/validate_vrm.py",
+  "verifyNotes": "git blob SHA-1 与上游 tree API 完全一致（31c9d9e54e6a59093261ac9bb1363fa992cd744f）。⚠️ 同一路径的并发下载曾得到 5,160,942 B 的截断版本 —— 本文件为完整版。"
+ }
+]

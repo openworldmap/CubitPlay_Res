@@ -42,13 +42,93 @@ python3 tools/build_catalog.py
 
 ---
 
+## 提示词库（Prompt Library）
+
+除 3D 资产外，本仓还维护一个**提示词库** —— 面向高品质手绘 / 游戏画面的公开提示词集。
+
+每条条目保留三层且严格分离：**来源原文**（逐字）/ **来源元数据**（作者·URL·可见性·取得方式）/
+**本地参数化增强**（带 rationale）。校验器会拒绝「增强版等于原文」和「改写丢主干句」。
+
+```bash
+# 列出全部条目
+python3 tools/prompt_lib.py list
+
+# 检索：等距幻想 / 复古 RPG / 手绘插画
+python3 tools/prompt_lib.py search --tag astra --granularity full-scene
+python3 tools/prompt_lib.py search --query 手绘
+
+# 渲染参数化版本（换画风 / 换渲染器 / 换引擎）
+python3 tools/prompt_lib.py render astra-isometric-fantasy-game-scene \
+    --set artStyle=hand-painted --set renderer="WebGPU + Three.js"
+
+# 只取来源原文（逐字保留）
+python3 tools/prompt_lib.py render fable-52-handpainted-art-history-speedrun --original
+
+# 校验
+python3 tools/prompt_lib.py verify
+```
+
+详见 [docs/PROMPT-LIBRARY.md](docs/PROMPT-LIBRARY.md)。
+
+---
+
 ## 当前资产
 
-| slug | 类型 | 许可 | 商用 | 体积 |
-|---|---|---|:---:|---:|
-| [`deepseek-chan`](assets/deepseek-chan/) | VRM 1.0 角色模型 | CC BY-NC-SA 4.0 | ❌ | 33.6 MB |
+| slug | 类型 | 许可 | 商用 | 体积 | 入库级别 |
+|---|---|---|:---:|---:|---|
+| [`deepseek-chan`](assets/deepseek-chan/) | VRM 1.0 角色模型 | CC BY-NC-SA 4.0 | ❌ | 33.6 MB | `full`（文件入库） |
+| [`pixiv-vrm1-constraint-twist-sample`](assets/pixiv-vrm1-constraint-twist-sample/) | VRM 1.0 通用人形基底 | VRM 1.0 · **允许商用 + 可改 + 可再分发** | ✅ | 10.8 MB | `full`（文件入库） |
+| [`codex-pet-3d-cyber-cat`](assets/codex-pet-3d-cyber-cat/) | GLB · Codex 3D 桌宠（9 动画） | MIT | ✅ | 0.7 MB | `full`（文件入库） |
+| [`kurocat-naiwa-3d`](assets/kurocat-naiwa-3d/) | GLB · KuroCat 3D（31 标准骨骼） | MIT | ✅ | 0.5 MB | `full`（文件入库） |
+| [`claude-toon-claudesona`](assets/claude-toon-claudesona/) | VRM 1.0 角色模型（Claudesona 二创） | 上游内嵌许可：禁止再分发 | ❌ | 0.8 MB | `metadata-only` |
+| [`webwaifu-vtuber-vrm`](assets/webwaifu-vtuber-vrm/) | VRM 0.0 · AI VTuber 默认形象 | ⚠️ 授权不明 | ❌ | 17.5 MB | `metadata-only` |
+| [`iris-vrm-chatgpt-test`](assets/iris-vrm-chatgpt-test/) | VRM 0.0 · ChatGPT 测试资产 | ⚠️ 授权不明 | ❌ | 15.2 MB | `metadata-only` |
+| [`grok-gothic-princess-classic`](assets/grok-gothic-princess-classic/) | GLB 静态网格（Grok 二创） | 署名 · 非商业 | ❌ | 144.1 MB | `metadata-only` |
+| [`claude-orange-reader-classic`](assets/claude-orange-reader-classic/) | GLB 静态网格（Claude 二创） | 署名 · 非商业 | ❌ | 148.3 MB | `metadata-only` |
+| [`pixiv-avatarsample-a`](assets/pixiv-avatarsample-a/) | VRM 0.0 通用人形基底 | pixiv 示例条款 · **可商用 + 免署名 + 可改可再分发** | ✅ | 26.8 MB | `full`（文件入库） |
+| [`quaternius-robot-expressive`](assets/quaternius-robot-expressive/) | GLB · 机器人（43 关节 + 14 动画） | **CC0 1.0** | ✅ | 0.5 MB | `full`（文件入库） |
+| [`yui-vrma-mixamo-locomotion-pack`](assets/yui-vrma-mixamo-locomotion-pack/) | **VRMA 动画 × 8**（移动/跳跃/攀爬） | Mixamo royalty-free | ✅ | 0.7 MB | `full`（文件入库） |
+| [`yui-vrma-neco-emote-pack`](assets/yui-vrma-neco-emote-pack/) | **VRMA 动画 × 17**（表情） | EmoteSet 免费版 · 需署名 | ❌ | 3.2 MB | `full`（文件入库） |
+| [`yui-vrma-mate-engine-emote-pack`](assets/yui-vrma-mate-engine-emote-pack/) | **VRMA 动画 × 51**（表情/坐姿） | Mate Engine · 非商业+需署名 | ❌ | 10.3 MB | `metadata-only`（再分发范围未明确） |
+| [`pixiv-avatarsample-a-landing`](assets/pixiv-avatarsample-a-landing/) | VRM 0.0 人形基底（网页压缩版） | pixiv 示例条款 · 可商用+免署名+可改可再分发 | ✅ | 9.7 MB | `full`（文件入库） |
 
 完整清单见 [`catalog/index.json`](catalog/index.json)（**生成物**，勿手改）。
+
+> 📄 **想了解「AI 助手 3D 资产」生态全貌？** 见
+> [`docs/AI-3D-ASSET-ECOSYSTEM.md`](docs/AI-3D-ASSET-ECOSYSTEM.md)
+> —— 覆盖 Codex 3D 桌宠技术栈、VRM 生态、许可红线与实测下载通道。
+>
+> 📥 **想直接下载模型文件？** 见
+> - [`docs/DOWNLOAD-LINKS.md`](docs/DOWNLOAD-LINKS.md) —— 上游 catalog 自动交叉校验的直链清单
+> - [`docs/VERIFIED-DOWNLOADS.md`](docs/VERIFIED-DOWNLOADS.md) —— **本轮实际下载并做过字节级解析**的资产与 SHA-256
+>
+> `DOWNLOAD-LINKS.md` 由 `tools/gen_download_links.py` 从上游 `catalog.json` + `SHA256SUMS` 自动生成，
+> 上游数据自相矛盾时它会拒绝生成而不是输出占位值。
+>
+> GitHub Release 在部分网络下会被限速到 ~10 KB/s。用 `tools/resume_fetch.py`
+> 拉大文件（自动探测直连/镜像并选实测最快的通道，下载后校验 sha256）：
+>
+> ```bash
+> python3 tools/resume_fetch.py \
+>   "https://github.com/dora2114/ai-girls-3d/releases/download/v1.0.0/grok-classic.glb" \
+>   grok-classic.glb --sha256 08c3bfd6...
+> ```
+
+### 入库级别（`assetLevel`）
+
+本仓收录资产时区分两个级别，消费端务必按 `assetLevel` 判断文件是否存在：
+
+| 级别 | 含义 | 消费端行为 |
+|---|---|---|
+| `full` | 文件本体已入库，许可允许再分发 | 直接从本仓取文件 |
+| `metadata-only` | **文件本体不入库**（上游许可禁止再分发或未核实） | 只能读元数据与上游链接，需自行到上游获取并自行确认许可 |
+
+`metadata-only` 资产的 `files[].distributed` 为 `false`，`integrity.notVendored` 为 `true`，
+`source.downloadUrl` 给出上游下载地址，`integrity.verificationLevel` 标注证据强度
+（`local-byte-verified` = 本机字节级验证；`upstream-declared` = 取自上游权威清单）。
+
+**为什么这么设计**：把上游明确禁止再分发的模型直接打进本仓并对外分发，是合规事故而不是技术问题。
+收录元数据既保留了发现与追溯能力，又不越界。
 
 ---
 
@@ -63,7 +143,14 @@ CubitPlay_Res/
 ├── docs/
 │   ├── ARCHITECTURE.md            # 架构设计：为什么这么设计
 │   ├── ASSET_CONVENTION.md        # 资产目录约定 + manifest 字段语义
-│   └── LICENSING.md               # 许可分级与合规流程
+│   ├── LICENSING.md               # 许可分级与合规流程
+│   ├── AI-3D-ASSET-ECOSYSTEM.md   # AI 助手 3D/VRM 资产生态调研（含实测数据）
+│   ├── PROMPT-LIBRARY.md          # 提示词库：手绘 / 游戏画面提示词集（用法 + 数据模型）
+│   ├── DOWNLOAD-LINKS.md          # 上游直链清单（自动生成）
+│   └── VERIFIED-DOWNLOADS.md      # 本轮实测下载记录与 SHA-256
+├── prompts/
+│   └── <slug>/
+│       └── prompt.json            # 提示词条目（原文 / 增强版 / 参数化模板）
 ├── assets/
 │   └── <slug>/
 │       ├── manifest.json          # 资产契约（必填）
@@ -77,7 +164,30 @@ CubitPlay_Res/
 │   └── schemas/                   # JSON Schema
 ├── tools/
 │   ├── validate.py                # 校验器
-│   └── build_catalog.py           # 索引构建器
+│   ├── build_catalog.py           # 索引构建器
+│   ├── ingest_asset.py            # 入库器（候选清单 -> 合规资产目录）
+│   ├── validate_vrm.py            # VRM/GLB 解析与验证器（含质量分级）
+│   ├── refresh_technical.py       # 用解析器刷新 manifest 的 technical（防漂移）
+│   ├── backfill_metadata_technical.py  # 为 metadata-only 资产补实测技术数据
+│   ├── test_validate_vrm.py       # VRM 解析器自检（6 种真实导出变体）
+│   ├── test_ingest.py             # 入库器变异测试（再分发红线）
+│   ├── test_mutations.py          # 校验器变异测试
+│   ├── resume_fetch.py            # 大文件下载器（镜像测速 + 续传 + 哈希校验）
+│   ├── parallel_fetch.py          # Range 并发分片（受 API 配额限制，备用）
+│   ├── fetch_from_tarball.py      # codeload tarball 单文件提取（raw 慢时的通路）
+│   ├── vrm_census.py              # GitHub VRM 普查
+│   ├── deep_repo_scan.py          # codeload 深扫描
+│   ├── scan_repo_assets.py        # 单仓 3D 资产树扫描
+│   ├── booth_search.py            # Booth 多语种检索
+│   ├── gh_mirror_fetch.py         # raw 镜像探测
+│   ├── prompt_lib.py              # 提示词库：加载 / 检索 / 渲染 / 校验
+│   ├── test_prompts.py            # 提示词库测试（含 14 项变异测试）
+│   ├── web_search.py              # 多通道网页搜索（Bing/掘金/360/头条/B站）
+│   ├── web_fetch.py               # 网页正文 / 链接 / 图片结构化抓取
+│   ├── crawl_astra3d.py           # 批量抓 GPT-6 Astra 提示词库
+│   ├── crawl_juejin.py            # 掘金正文 API 抓取
+│   └── x_fetch.py                 # 读取 X 推文（经 fxtwitter 镜像）
+├── candidates.json                # 候选清单（入库器的输入）
 └── .github/workflows/validate.yml # CI
 ```
 
@@ -209,6 +319,7 @@ NC 标成可商用、混入密钥等）全部能被检出，修复后全部恢�
 |---|---|
 | `validate` | `tools/validate.py --strict`（警告也视为失败）+ `tools/build_catalog.py --check`（索引必须与 `assets/` 同步）+ LFS 还原检查 + 工作区干净检查 |
 | `mutation-test` | `tools/test_mutations.py` —— 防止校验器退化成恒真断言 |
+| `prompt-library` | `tools/prompt_lib.py verify`（Schema / 原文完整性 / 可渲染性）+ `tools/test_prompts.py`（含变异测试）+ 全条目渲染冒烟 |
 | `json-lint` | 所有 `.json` 可解析 |
 
 **`validate` 是本仓防腐化的核心** —— 它保证「manifest 说的」和「仓库里有的」永远一致。

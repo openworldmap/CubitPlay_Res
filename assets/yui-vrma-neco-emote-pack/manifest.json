@@ -1,0 +1,673 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "yui-vrma-neco-emote-pack",
+  "name": "YUI VRMA Emote Pack (EmoteSet Free v130)",
+  "displayName": {
+    "zh-CN": "YUI 表情动作包 · EmoteSet 免费版（17 个 VRMA）",
+    "en": "YUI VRMA Emote Pack (EmoteSet Free v130)",
+    "ja": "YUI エモートパック（EmoteSet 無料版）"
+  },
+  "summary": "yw0nam/YUI 项目 `public/motions/` 中来源于 necocoya _circle「アンテナショップねここや」の **`Emote詰め合わせ(無料版) / EmoteSet_Free_v130`** 的 17 个 VRM 1.0 表情动作片段（hi_01 / hi_02 / bow / excited / banzai / peace_01 / peace_02 / flustered / startled / stretch / gaow / peek_in / orz / shy_01 / shy_02 / sleep / sulker）。每个片段为合法 GLB 容器，带 `VRMC_vrm_animation` 扩展，驱动 51 根 humanoid 目标骨骼、52 条动画通道，时长 3.5–14.0 秒。",
+  "category": "animation",
+  "tags": [
+    "ai-agent",
+    "animation",
+    "desktop-pet",
+    "motion",
+    "vrm1-0",
+    "vrma",
+    "yui"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-19",
+  "license": {
+    "spdxId": "LicenseRef-Necocoya-EmoteSet-Free-v130",
+    "commercialUse": false,
+    "attributionRequired": true,
+    "shareAlike": false,
+    "url": "https://necocoya.booth.pm/items/1065089",
+    "licenseFile": "LICENSE"
+  },
+  "attribution": {
+    "required": true,
+    "noticeFile": "NOTICE.md",
+    "credits": [
+      {
+        "role": "Motion assets",
+        "name": "アンテナショップねここや (necocoya)",
+        "url": "https://necocoya.booth.pm/"
+      }
+    ],
+    "attributionText": "Motion clips from EmoteSet_Free_v130 by アンテナショップねここや (https://necocoya.booth.pm/items/1065089), packaged by YUI (yw0nam/YUI)"
+  },
+  "files": [
+    {
+      "id": "banzai",
+      "role": "primary",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/banzai.vrma",
+      "size": 194772,
+      "checksum": {
+        "algo": "sha256",
+        "value": "8ef10fdea4149d1ac50053eefcce1dd52259064616b99e7640555b0ad96bcd8f"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "triangles": 0,
+        "textures": 0,
+        "qualityLevel": "animation-clip",
+        "vrmaClips": 1,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 6.967,
+        "vrmaTargetBones": 51,
+        "assetKind": "animation",
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "bow",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/bow.vrma",
+      "size": 207252,
+      "checksum": {
+        "algo": "sha256",
+        "value": "bfc8b38ef8716e46a3aa545a58e40e34dfc5afd35148f3e86b16ef31d724bbe4"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 7.467,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "excited",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/excited.vrma",
+      "size": 169804,
+      "checksum": {
+        "algo": "sha256",
+        "value": "5a315a913d34ca802c8294099b40f1f9a108049bb76d26721206c13c37761e48"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 5.967,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "flustered",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/flustered.vrma",
+      "size": 227224,
+      "checksum": {
+        "algo": "sha256",
+        "value": "d2a33b137e4199617490859cf1496a1fa81bc0c7ae13ccd7ccde6f955df6f7a1"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 8.267,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "gaow",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/gaow.vrma",
+      "size": 144836,
+      "checksum": {
+        "algo": "sha256",
+        "value": "41477738a50f2dc073f0fd5c00f661195c8846602bd802db7b50e631d5db33a9"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 4.967,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "hi_01",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/hi_01.vrma",
+      "size": 157320,
+      "checksum": {
+        "algo": "sha256",
+        "value": "23857d4ddaf76c3735dd0eacbc5f2239d36009b54262ff7686beff2c4e25a3e3"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 5.467,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "hi_02",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/hi_02.vrma",
+      "size": 165660,
+      "checksum": {
+        "algo": "sha256",
+        "value": "2821a095e3cb31bb63a33def8bd89297f70b2567a72d4f60bd77d11596682d7d"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 5.8,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "orz",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/orz.vrma",
+      "size": 153176,
+      "checksum": {
+        "algo": "sha256",
+        "value": "daeb5fece8c0b042a107ba1a2fc6850acdc65fbc46a3b18095b619e98c70fda3"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 5.3,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "peace_01",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/peace_01.vrma",
+      "size": 190624,
+      "checksum": {
+        "algo": "sha256",
+        "value": "1a5d54af8a9bd8c8d8d77c336a9ade79980685d1f847657d836bea3163173107"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 6.8,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "peace_02",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/peace_02.vrma",
+      "size": 182288,
+      "checksum": {
+        "algo": "sha256",
+        "value": "f14eaf9afac8868bfe27ce1a6f523927b24f190e43ee8ce03aabad98cc41f598"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 6.467,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "peek_in",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/peek_in.vrma",
+      "size": 369508,
+      "checksum": {
+        "algo": "sha256",
+        "value": "9ec2e0d6f5044d44a96111f3a48899ebdc770915fafa3617979a92a168f7d436"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 13.967,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "shy_01",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/shy_01.vrma",
+      "size": 182288,
+      "checksum": {
+        "algo": "sha256",
+        "value": "1ea82660ae2d9577cab2b1e94796922059fdad61a0d131d708c096fc4a746577"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 6.467,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "shy_02",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/shy_02.vrma",
+      "size": 182288,
+      "checksum": {
+        "algo": "sha256",
+        "value": "b97ba1f67ad4f55352d58f5919bab41903d78c3859b71a6b138c219e18ab8276"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 6.467,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "sleep",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/sleep.vrma",
+      "size": 269660,
+      "checksum": {
+        "algo": "sha256",
+        "value": "0796de861aa48cfeb373ceed4787a569c291b635c1e223674f3c3fa748e45af8"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 9.967,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "startled",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/startled.vrma",
+      "size": 107384,
+      "checksum": {
+        "algo": "sha256",
+        "value": "c70e0b32a66d20d60e63472f53c3171eb2c1b391656f99fc2109717cb7fea063"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 3.467,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "stretch",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/stretch.vrma",
+      "size": 261356,
+      "checksum": {
+        "algo": "sha256",
+        "value": "6f8422d1e9d0c86f0821b983daa06b39e9571fedb974589813c1643456dbf884"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 9.633,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    },
+    {
+      "id": "suneru",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/suneru.vrma",
+      "size": 124044,
+      "checksum": {
+        "algo": "sha256",
+        "value": "fd36a4ce3ba1d47d969300df0a8832ca70e591ab8d437e7529679c11a6e24933"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 4.133,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation",
+        "triangles": 0,
+        "textures": 0,
+        "vrmaClips": 1,
+        "qualityNotes": [
+          "几何极简（0 面），仅够做浮空头雕/挂件，缺少身体",
+          "无任何贴图，全部纯色材质",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    }
+  ],
+  "previews": [],
+  "source": {
+    "type": "upstream",
+    "repository": "https://github.com/yw0nam/YUI",
+    "path": "public/motions/",
+    "retrieved": "2026-12-19",
+    "upstreamLicense": "LicenseRef-Necocoya-EmoteSet-Free-v130"
+  },
+  "integrity": {
+    "verified": true,
+    "verifiedAt": "2026-12-19",
+    "method": "gh-proxy mirror raw.githubusercontent.com single-file download; GLB container length header verified against actual file size; VRMC_vrm_animation extension parsed (channels, target humanoid bones, keyframe timestamps decoded from BIN chunk)",
+    "notes": "上游条款：允许修改、转换与捆绑（须署名产品名、社团名与 Booth 链接）；禁止单独转售原始文件。",
+    "verificationLevel": "local-byte-verified"
+  },
+  "assetLevel": "full"
+}

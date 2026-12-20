@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "webwaifu-vtuber-vrm",
+  "name": "WEBWAIFU Default Avatar",
+  "displayName": {
+    "zh-CN": "WEBWAIFU 默认形象（AI VTuber）",
+    "en": "WEBWAIFU Default Avatar (AI VTuber)",
+    "ja": "WEBWAIFU デフォルトモデル"
+  },
+  "summary": "LEOSOLAR8/webwaifu-ai-assistant（浏览器端 AI VTuber 平台，支持 Whisper 语音识别 + OpenAI/Gemini/Ollama 多 provider + Azure TTS + Twitch 聊天）自带的默认 VRM 形象。**物理表现是本轮所有候选中最强的**：VRM 0.0，217,959 顶点 / 64,921 三角面，33 张贴图、19 材质，**53 组 springBone / 28 个碰撞器**，14 个表情。UniGLTF 2.44.0 导出。",
+  "category": "character-3d",
+  "tags": [
+    "ai-vtuber",
+    "gemini",
+    "openai",
+    "physics",
+    "rigged",
+    "voice",
+    "vrm",
+    "vrm0-0"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-19",
+  "license": {
+    "spdxId": "LicenseRef-Webwaifu-Unknown-Attribution",
+    "commercialUse": false,
+    "attributionRequired": true,
+    "shareAlike": false,
+    "url": "https://github.com/LEOSOLAR8/webwaifu-ai-assistant",
+    "licenseFile": "LICENSE"
+  },
+  "attribution": {
+    "required": true,
+    "noticeFile": "NOTICE.md",
+    "credits": [
+      {
+        "role": "VRM model",
+        "name": "unknown (upstream author not stated)",
+        "url": "https://github.com/LEOSOLAR8/webwaifu-ai-assistant"
+      }
+    ],
+    "attributionText": "VRM model from LEOSOLAR8/webwaifu-ai-assistant; upstream model author not stated"
+  },
+  "files": [
+    {
+      "id": "vrm1",
+      "role": "primary",
+      "format": "vrm",
+      "formatVersion": "0.0",
+      "path": "files/webwaifu-default.vrm",
+      "size": 17543716,
+      "checksum": {
+        "algo": "sha256",
+        "value": "6bc8c212f01ff2cd1be8f8f02271d5ba8e58ca7a7d3a6994cce56db0e0664927"
+      },
+      "lfs": true,
+      "technical": {
+        "triangles": 64921,
+        "meshes": 3,
+        "humanoidBones": 20,
+        "expressions": 14,
+        "springBoneGroups": 53,
+        "springJoints": 53,
+        "textures": 33,
+        "animations": 0,
+        "vertices": 217959,
+        "qualityLevel": "production",
+        "qualityNotes": [
+          "文件内无动画",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": false,
+      "notVendoredReason": "license-unasserted — 上游无 LICENSE，VRM 内嵌许可字段全空"
+    }
+  ],
+  "previews": [],
+  "source": {
+    "type": "metadata-only",
+    "repository": "https://github.com/LEOSOLAR8/webwaifu-ai-assistant",
+    "path": "1768080537824958249.vrm",
+    "retrieved": "2026-12-19",
+    "upstreamLicense": "LicenseRef-Webwaifu-Unknown-Attribution"
+  },
+  "integrity": {
+    "verified": true,
+    "verifiedAt": "2026-12-19",
+    "method": "gh-proxy mirror codeload tarball extraction (17543716 bytes); GLB container length header verified against actual file size; VRM 0.0 structure parsed via tools/validate_vrm.py (humanoid bones, expressions, springBone groups/joints/colliders)",
+    "notes": "⚠️ 授权不明：上游仓库无 LICENSE 文件，VRM 内嵌 meta 的 license 字段全部为空，authors 亦缺失，因此按最保守原则仅收录元数据，不分发文件本体。使用前需自行向作者确认授权。 | Upstream VRM metadata restricts redistribution (license-unasserted — 上游无 LICENSE，VRM 内嵌许可字段全空); the file is NOT vendored into this repository. Manifest records metadata only; consumers must fetch the asset from the upstream repository themselves.",
+    "notVendored": true,
+    "verificationLevel": "local-byte-verified"
+  },
+  "assetLevel": "metadata-only"
+}

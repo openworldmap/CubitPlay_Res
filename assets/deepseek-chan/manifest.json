@@ -68,10 +68,17 @@
         "nodes": 295,
         "humanoidBones": 53,
         "expressions": 41,
-        "springBoneGroups": 4,
+        "springBoneGroups": 40,
         "textures": 8,
-        "animations": 0
-      }
+        "animations": 0,
+        "springJoints": 167,
+        "vertices": 63544,
+        "qualityLevel": "production",
+        "qualityNotes": [
+          "文件内无动画"
+        ]
+      },
+      "distributed": true
     },
     {
       "id": "blend1",
@@ -83,7 +90,15 @@
         "algo": "md5",
         "value": "bf902915fbb169a067507940194ca912"
       },
-      "lfs": true
+      "lfs": true,
+      "technical": {
+        "assetKind": "model",
+        "qualityLevel": "standard",
+        "qualityNotes": [
+          "Blender 工程文件（非 GLB 容器），结构数据不适用于自动解析"
+        ]
+      },
+      "distributed": true
     }
   ],
   "previews": [
@@ -107,6 +122,8 @@
     "verified": true,
     "verifiedAt": "2026-11-28",
     "method": "chunked HTTP Range download via mirror + per-chunk length validation + byte-exact segment comparison against upstream (14 sampled segments, 0 mismatch); glTF structure and VRMC_vrm meta parsed and validated",
-    "notes": "首次尝试使用 raw.githubusercontent 直连，因长连接被掐断且 dd 偏移错位写入错误内容（size 恰好匹配但内容全错），改用镜像 + 4MB 对齐分块后修复。上游 raw CDN 同一次请求可返回截断文件，故校验必须做逐字节比对而非仅比对字节数。"
-  }
+    "notes": "首次尝试使用 raw.githubusercontent 直连，因长连接被掐断且 dd 偏移错位写入错误内容（size 恰好匹配但内容全错），改用镜像 + 4MB 对齐分块后修复。上游 raw CDN 同一次请求可返回截断文件，故校验必须做逐字节比对而非仅比对字节数。",
+    "notVendored": false
+  },
+  "assetLevel": "full"
 }

@@ -1,0 +1,1538 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "yui-vrma-mate-engine-emote-pack",
+  "name": "YUI VRMA Emote Pack (Mate Engine)",
+  "displayName": {
+    "zh-CN": "YUI 表情动作包 · Mate Engine（51 个 VRMA · 仅元数据）",
+    "en": "YUI VRMA Emote Pack (Mate Engine) — metadata only",
+    "ja": "YUI エモートパック（Mate Engine）— メタデータのみ"
+  },
+  "summary": "yw0nam/YUI 项目 `public/motions/` 中来源于 **Mate Engine**（shinyflvre）的 51 个 VRM 1.0 表情/坐姿/工具动作片段（idle_01–14 / dance_01–13 / sit_01–05 / tool_* / laugh / peek / suwari1 / suwari3 等），合计 10,272,356 B。每个片段为合法 GLB 容器，带 `VRMC_vrm_animation` 扩展，驱动 51 根 humanoid 目标骨骼、52 条动画通道，时长 1.2–27.3 秒。**本包仅登记元数据，文件未入库**：Mate Engine 的 README 只声明了应用许可（AGPL v3 + MateProv2）与默认角色授权（All Rights Reserved by Yorshka Shop），未公开其动作文件的独立条款；上游 YUI 声明这些片段适用「非商业免费使用、需署名 Shiny、商用需单独授权」，但再分发范围未明确，因此按 metadata-only 处理。全部 51 个文件已完成字节级校验，并与上游 Git blob SHA-1 逐一比对一致。",
+  "category": "animation",
+  "tags": [
+    "ai-agent",
+    "animation",
+    "desktop-pet",
+    "mate-engine",
+    "metadata-only",
+    "motion",
+    "vrm1-0",
+    "vrma",
+    "yui"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-19",
+  "license": {
+    "spdxId": "LicenseRef-Mate-Engine-NonCommercial-Attribution",
+    "commercialUse": false,
+    "attributionRequired": true,
+    "shareAlike": false,
+    "url": "https://github.com/shinyflvre/Mate-Engine",
+    "licenseFile": "LICENSE"
+  },
+  "attribution": {
+    "required": true,
+    "noticeFile": "NOTICE.md",
+    "credits": [
+      {
+        "role": "Motion assets",
+        "name": "Mate Engine by Shiny",
+        "url": "https://github.com/shinyflvre/Mate-Engine"
+      }
+    ],
+    "attributionText": "Motion clips from Mate Engine (shinyflvre), non-commercial use with attribution to Shiny; commercial use requires separate permission from the author."
+  },
+  "files": [
+    {
+      "id": "calm",
+      "role": "primary",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/calm.vrma",
+      "size": 144836,
+      "checksum": {
+        "algo": "sha256",
+        "value": "5c4105e4a096a621ad85346590c9a2c8f5b5c7564d5c0d4d012978d7becd253c"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "dance_01",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/dance_01.vrma",
+      "size": 374500,
+      "checksum": {
+        "algo": "sha256",
+        "value": "befe39a0cb805fa5b87da36036964a64437f1f5a1d7d24a796be268737dd4c46"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 14.167,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "dance_02",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/dance_02.vrma",
+      "size": 53204,
+      "checksum": {
+        "algo": "sha256",
+        "value": "9cfab8b150d6cb3e0fc666a7260572c139f8c21d628aa67b56324caf9188501b"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 1.3,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "dance_03",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/dance_03.vrma",
+      "size": 115720,
+      "checksum": {
+        "algo": "sha256",
+        "value": "6f0166888d716e42898c8b81771c0701336d3bcd42552da2c2bbddf0d69634a3"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 3.8,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "dance_04",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/dance_04.vrma",
+      "size": 76560,
+      "checksum": {
+        "algo": "sha256",
+        "value": "bfe1e2d1f29c49441b57d6ce10caa132be3cecd1c748e6d99839b55a9cc89a0f"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 2.233,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "dance_05",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/dance_05.vrma",
+      "size": 62344,
+      "checksum": {
+        "algo": "sha256",
+        "value": "5817b4ea4d916b891ffe14d32501a383b81ff5f4b21a2fe9758a7015be312c23"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 1.667,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "dance_06",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/dance_06.vrma",
+      "size": 79872,
+      "checksum": {
+        "algo": "sha256",
+        "value": "a4774d7fc23ed35b6ea76340b974b8ff8ac709ef4e5f11273aae9f9fdd5c58ee"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 2.367,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "dance_07",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/dance_07.vrma",
+      "size": 144836,
+      "checksum": {
+        "algo": "sha256",
+        "value": "8570c7c15f9a96457f4c8d58ddba2a0051a0d08acd44cfc358c8fa3f83d887af"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 4.967,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "dance_08",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/dance_08.vrma",
+      "size": 78224,
+      "checksum": {
+        "algo": "sha256",
+        "value": "57cdaabfcf41a98e86bcf95a9a5c0da3b0ff8c78bddbb0a5c23ee159c4bc0676"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 2.3,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "dance_09",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/dance_09.vrma",
+      "size": 131536,
+      "checksum": {
+        "algo": "sha256",
+        "value": "2cf1112835a41d72ff2e0dc399a634ec2a886671ee271e81a758e526f6c21c85"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 4.433,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "dance_10",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/dance_10.vrma",
+      "size": 563436,
+      "checksum": {
+        "algo": "sha256",
+        "value": "5b40d98b2759b26fb1826cf1aa2e13499db4bfd8980a77499a959032355b6145"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 21.733,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "dance_11",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/dance_11.vrma",
+      "size": 702384,
+      "checksum": {
+        "algo": "sha256",
+        "value": "3f21ce33f7a714722517e376124acfc837142a29fa48dfd8a1e79329eb774daa"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 27.3,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "dance_12",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/dance_12.vrma",
+      "size": 178144,
+      "checksum": {
+        "algo": "sha256",
+        "value": "8be32f44dc1e9efafdd12698caac371c80706296e8c1bd3125cfa79cba1ab570"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 6.3,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "dance_13",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/dance_13.vrma",
+      "size": 510136,
+      "checksum": {
+        "algo": "sha256",
+        "value": "9a2c2b548853fcfee3be32802073509fdf80823d051c53346da9da4ca0812cef"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 19.6,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "drag",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/drag.vrma",
+      "size": 338740,
+      "checksum": {
+        "algo": "sha256",
+        "value": "106b6ff3f37b2dea2d98069ce3523f6bf4aa2f0be52938769e09181e2b799fa2"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 12.733,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "embarrassed",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/embarrassed.vrma",
+      "size": 294624,
+      "checksum": {
+        "algo": "sha256",
+        "value": "490277938e6435079e5676761875d9eeedb6dc0852d254260a19e52fe372b013"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 10.967,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "entrance_peek",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/entrance_peek.vrma",
+      "size": 242844,
+      "checksum": {
+        "algo": "sha256",
+        "value": "56bbdbdf37cbafe68e0ce71706d064729af49f4a85bda06488ab0ca4cbce3f5e"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 61,
+        "vrmaDurationSeconds": 5.533,
+        "vrmaTargetBones": 54,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "entrance_pop",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/entrance_pop.vrma",
+      "size": 151032,
+      "checksum": {
+        "algo": "sha256",
+        "value": "6fa64d2e688c5b1ef29b7341c0f046ed46c17a42d601a64b6f9eafa17f7ebd78"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 57,
+        "vrmaDurationSeconds": 3.2,
+        "vrmaTargetBones": 54,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "guide_normal",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/guide_normal.vrma",
+      "size": 33444,
+      "checksum": {
+        "algo": "sha256",
+        "value": "4a3098a760e9df65c0306baa47010d1db3a14bb8a8145aa9a1ddd4d05508e850"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 23,
+        "vrmaDurationSeconds": 1.4,
+        "vrmaTargetBones": 23,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "happy",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/happy.vrma",
+      "size": 183136,
+      "checksum": {
+        "algo": "sha256",
+        "value": "986441f4426ce33691d7d2e9e41159868f856a741abb7e0ef6491c70211be01e"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 6.5,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "idle_01",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/idle_01.vrma",
+      "size": 80720,
+      "checksum": {
+        "algo": "sha256",
+        "value": "6749ff15b573c2522a3ba9406c6c2ec2eecb0a7374019f040869a4d760435c91"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 2.4,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "idle_02",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/idle_02.vrma",
+      "size": 431912,
+      "checksum": {
+        "algo": "sha256",
+        "value": "3086a4e551383159c05be21a6caa66f583a48e5188fe0f839a2258cd969793bf"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 16.467,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "idle_03",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/idle_03.vrma",
+      "size": 350388,
+      "checksum": {
+        "algo": "sha256",
+        "value": "82405eaa353790cd71af16e7cfe4993a05d99896c92f19885f7af99c7d742509"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 13.2,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "idle_04",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/idle_04.vrma",
+      "size": 304608,
+      "checksum": {
+        "algo": "sha256",
+        "value": "eee615c0b73a7ea6dccfb002b819298707a54bf2270792acad8373810e7c9759"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 11.367,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "idle_05",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/idle_05.vrma",
+      "size": 318768,
+      "checksum": {
+        "algo": "sha256",
+        "value": "2ec1f962955923ed643e427bba2b13ebd5e050d5245f39593ea69ada8f943bdd"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 11.933,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "idle_06",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/idle_06.vrma",
+      "size": 161500,
+      "checksum": {
+        "algo": "sha256",
+        "value": "4796cab1550a9c64bbfb51c90ff9094046ef74ad5bf541d0f170ba1f9bc51f8f"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 5.633,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "idle_07",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/idle_07.vrma",
+      "size": 253036,
+      "checksum": {
+        "algo": "sha256",
+        "value": "cb5c3fff13c797eb1ccc3d4131e1afeb92a89df2e4ff8c9b75b1cf9e6cbd1d00"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 9.3,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "idle_08",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/idle_08.vrma",
+      "size": 169804,
+      "checksum": {
+        "algo": "sha256",
+        "value": "3fad622ff2f8dad839c3e4800a8ea2fa09064d27f05f639d35d596af00d9b345"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 5.967,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "idle_09",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/idle_09.vrma",
+      "size": 269660,
+      "checksum": {
+        "algo": "sha256",
+        "value": "33d6714e2f941ac846169edb2cebdd0d1f924f3cb9aed3264b690935eb0094f5"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 9.967,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "idle_10",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/idle_10.vrma",
+      "size": 294624,
+      "checksum": {
+        "algo": "sha256",
+        "value": "acda73c816afb375cd98ecabc72c44b9e0ca50ab49a09f28f81872b610f85eba"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 10.967,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "idle_11",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/idle_11.vrma",
+      "size": 121544,
+      "checksum": {
+        "algo": "sha256",
+        "value": "5e441239ac8133c38bdbc17e8c7e89d00fe7597bfc301e5f5ba7b120b46d8f38"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 4.033,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "idle_12",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/idle_12.vrma",
+      "size": 106568,
+      "checksum": {
+        "algo": "sha256",
+        "value": "0dee4c29ef2e5a2510912e602fa7930041776c2dfaf9b7c1b947f99f0ba13550"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 3.433,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "idle_13",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/idle_13.vrma",
+      "size": 123212,
+      "checksum": {
+        "algo": "sha256",
+        "value": "d33ee3ccc6a08c6afd7267478f020a4bb0d75f801192780ef5ab1c18360899cb"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 4.1,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "idle_14",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/idle_14.vrma",
+      "size": 102340,
+      "checksum": {
+        "algo": "sha256",
+        "value": "665d68b96f1833208384df71a3ccf4d23bfdc189709d80061db5c11ce52ceb76"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 3.267,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "laugh",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/laugh.vrma",
+      "size": 228072,
+      "checksum": {
+        "algo": "sha256",
+        "value": "33125f12de2136f8b4978335df685074efa12ad69c14f84c9429ce5acba400c5"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 8.3,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "peek",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/peek.vrma",
+      "size": 368692,
+      "checksum": {
+        "algo": "sha256",
+        "value": "7991e9e2bd7612905b9576deed595f9fa96b24a7c6e41d00c6158d849ce3c79a"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 13.933,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "quit_return",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/quit_return.vrma",
+      "size": 130156,
+      "checksum": {
+        "algo": "sha256",
+        "value": "d2612e855e8999ec13bfb2a04a0bde390960ccfff9149c27dfb0c7adfcbb923c"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 53,
+        "vrmaDurationSeconds": 2.767,
+        "vrmaTargetBones": 54,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "quit_take",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/quit_take.vrma",
+      "size": 136424,
+      "checksum": {
+        "algo": "sha256",
+        "value": "fb3e9d768b1d5670683398e5d02405a9ba7a30b870c8e35795654d24942d2eb6"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 53,
+        "vrmaDurationSeconds": 2.967,
+        "vrmaTargetBones": 54,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "sheepish",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/sheepish.vrma",
+      "size": 189776,
+      "checksum": {
+        "algo": "sha256",
+        "value": "63af7782ad7977bd757f3856b4836f22d1c8a6d8718a9aca8472857023f1a202"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 6.767,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "sit_01",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/sit_01.vrma",
+      "size": 99028,
+      "checksum": {
+        "algo": "sha256",
+        "value": "1bb3f05e192b3235c1644984ae5d6cc721552856326760b17b2db9f24325dcea"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 3.133,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "sit_02",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/sit_02.vrma",
+      "size": 181472,
+      "checksum": {
+        "algo": "sha256",
+        "value": "889465cacc0fd05a6c8f1b4d917b6ba0bfeaa641f8aa1fc67fd0280c643046cd"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 6.433,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "sit_03",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/sit_03.vrma",
+      "size": 181472,
+      "checksum": {
+        "algo": "sha256",
+        "value": "707850c24f35887b57c225f2c74be93d2d19bf82c2282bf2902f09c6d837c83a"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 6.433,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "sit_04",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/sit_04.vrma",
+      "size": 69832,
+      "checksum": {
+        "algo": "sha256",
+        "value": "88e287e0159fef0bbf566a75d9e7298fa0ecf46dc61ea5ea8789b0b0d4bda34e"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 1.967,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "sit_05",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/sit_05.vrma",
+      "size": 119864,
+      "checksum": {
+        "algo": "sha256",
+        "value": "196e53f8c9ce79706f66df40afcac3f21f7a67c42d2a707ab3f566f79c7c7a3b"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 3.967,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "suwari1",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/suwari1.vrma",
+      "size": 99028,
+      "checksum": {
+        "algo": "sha256",
+        "value": "64266d1fe91c91bffe52a3b1a311be63871e464968d52d2ec76b45cbe403a34c"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 3.133,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "suwari3",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/suwari3.vrma",
+      "size": 90704,
+      "checksum": {
+        "algo": "sha256",
+        "value": "1d26c05dbc9e715f167967da036bf466ef4a4d7629bd7db046b0a389c715fc71"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 52,
+        "vrmaDurationSeconds": 2.8,
+        "vrmaTargetBones": 51,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "tool_pull",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/tool_pull.vrma",
+      "size": 79416,
+      "checksum": {
+        "algo": "sha256",
+        "value": "7f57ea9cf1b014c5a9db5fcfc3fdeaf08aaa51cc4d4f48ffc98b163160a8cf02"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 53,
+        "vrmaDurationSeconds": 1.167,
+        "vrmaTargetBones": 54,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "tool_push",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/tool_push.vrma",
+      "size": 86008,
+      "checksum": {
+        "algo": "sha256",
+        "value": "536e257a2df894917b9ba8b17edcacb0e3dd109ad94363c33645512facfc1853"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 53,
+        "vrmaDurationSeconds": 1.4,
+        "vrmaTargetBones": 54,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "tool_puzzled",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/tool_puzzled.vrma",
+      "size": 269976,
+      "checksum": {
+        "algo": "sha256",
+        "value": "cd9edb264a557ed45cf3d3210bab2bc8140284de67f55c14f04c1af79b3e165b"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 53,
+        "vrmaDurationSeconds": 7.2,
+        "vrmaTargetBones": 54,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "tool_solved",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/tool_solved.vrma",
+      "size": 238296,
+      "checksum": {
+        "algo": "sha256",
+        "value": "bef1f634a687214e336ce11cba020613d6489e39d6d054b1121bfa467b248219"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 53,
+        "vrmaDurationSeconds": 6.2,
+        "vrmaTargetBones": 54,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    },
+    {
+      "id": "tool_tap",
+      "role": "animation",
+      "format": "vrma",
+      "formatVersion": "1.0",
+      "path": "files/tool_tap.vrma",
+      "size": 155904,
+      "checksum": {
+        "algo": "sha256",
+        "value": "c60400af37f0fe1219404ff29abc40d98cf22e061f3e64656dad842146fffea8"
+      },
+      "lfs": false,
+      "technical": {
+        "meshes": 0,
+        "humanoidBones": 51,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "animations": 1,
+        "vertices": 0,
+        "vrmaChannels": 53,
+        "vrmaDurationSeconds": 3.6,
+        "vrmaTargetBones": 54,
+        "qualityLevel": "animation-clip",
+        "assetKind": "animation"
+      },
+      "distributed": false,
+      "notVendoredReason": "mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确"
+    }
+  ],
+  "previews": [],
+  "source": {
+    "type": "metadata-only",
+    "repository": "https://github.com/yw0nam/YUI",
+    "path": "public/motions/",
+    "retrieved": "2026-12-19",
+    "upstreamLicense": "LicenseRef-Mate-Engine-NonCommercial-Attribution"
+  },
+  "integrity": {
+    "verified": true,
+    "verifiedAt": "2026-12-19",
+    "method": "gh-proxy mirror raw.githubusercontent.com single-file download; GLB container length header verified against actual file size; VRMC_vrm_animation extension parsed (channels, target humanoid bones, keyframe timestamps decoded from BIN chunk); every file's git blob SHA-1 cross-checked against the upstream tree API",
+    "notes": "51/51 文件字节级校验通过，且 51/51 的 git blob SHA-1 与上游 tree API 完全一致。文件未 vendored（上游条款未覆盖再分发）。 | Upstream VRM metadata restricts redistribution (mate-engine-terms — 上游仅声明非商业使用+需署名，再分发范围未明确); the file is NOT vendored into this repository. Manifest records metadata only; consumers must fetch the asset from the upstream repository themselves.",
+    "notVendored": true,
+    "verificationLevel": "local-byte-verified"
+  },
+  "assetLevel": "metadata-only"
+}

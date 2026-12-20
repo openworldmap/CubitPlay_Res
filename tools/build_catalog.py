@@ -27,10 +27,11 @@ INDEX_PATH = CATALOG_DIR / "index.json"
 CATALOG_SCHEMA_VERSION = "1.0"
 
 
-def build():
+def build(assets_dir: Path = None):
     assets = []
-    if ASSETS_DIR.is_dir():
-        for ad in sorted(ASSETS_DIR.iterdir()):
+    assets_dir = Path(assets_dir) if assets_dir else ASSETS_DIR
+    if assets_dir.is_dir():
+        for ad in sorted(assets_dir.iterdir()):
             if not ad.is_dir() or ad.name.startswith("."):
                 continue
             mpath = ad / "manifest.json"
@@ -46,6 +47,7 @@ def build():
             lic = m.get("license", {}) or {}
             att = m.get("attribution", {}) or {}
             src = m.get("source", {}) or {}
+            integ = m.get("integrity", {}) or {}
 
             entry = {
                 "slug": m.get("slug", ad.name),
@@ -56,6 +58,9 @@ def build():
                 "tags": sorted(m.get("tags", []) or []),
                 "version": m.get("version", "0.0.0"),
                 "updated": m.get("updated", ""),
+                # assetLevel: full=文件随仓分发可直接下载；metadata-only=仅元数据收录，
+                # 消费端据此决定是否引导用户去上游获取。缺省按 full 处理（向后兼容）。
+                "assetLevel": m.get("assetLevel", "full"),
                 "license": {
                     "spdxId": lic.get("spdxId", ""),
                     "commercialUse": lic.get("commercialUse", False),
@@ -74,6 +79,8 @@ def build():
                         "path": f.get("path"),
                         "size": f.get("size"),
                         "checksum": f.get("checksum", {}),
+                        # distributed=false 表示文件本体不随仓分发，path 仅指向上游定位
+                        "distributed": f.get("distributed", True),
                         "technical": f.get("technical", {}),
                     }
                     for f in (m.get("files", []) or [])
@@ -87,7 +94,11 @@ def build():
                     "repository": src.get("repository", ""),
                     "path": src.get("path", ""),
                     "retrieved": src.get("retrieved", ""),
+                    "downloadUrl": src.get("downloadUrl", ""),
                 },
+                # 验证强度：local-byte-verified=本机字节级验证；upstream-declared=取自上游权威清单
+                "verificationLevel": integ.get("verificationLevel", "local-byte-verified"),
+                "notVendored": bool(integ.get("notVendored", False)),
             }
             assets.append(entry)
 
@@ -108,17 +119,24 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="CubitPlay_Res 目录索引构建器")
     ap.add_argument("--check", action="store_true",
                     help="仅检查 catalog/index.json 是否与 assets/ 同步（不写入）")
+    ap.add_argument("--repo",
+                    help="目标仓库根目录（默认：本工具所在仓）。用于在副本/沙箱中演练。")
     args = ap.parse_args(argv)
 
-    catalog = build()
+    repo_root = Path(args.repo).resolve() if args.repo else REPO_ROOT
+    assets_dir = repo_root / "assets"
+    catalog_dir = repo_root / "catalog"
+    index_path = catalog_dir / "index.json"
+
+    catalog = build(assets_dir)
     payload = json.dumps(catalog, ensure_ascii=False, indent=2, sort_keys=False) + "\n"
 
     if args.check:
-        if not INDEX_PATH.is_file():
+        if not index_path.is_file():
             print("ERROR: %s 不存在，请运行 python3 tools/build_catalog.py"
-                  % INDEX_PATH.relative_to(REPO_ROOT), file=sys.stderr)
+                  % index_path.relative_to(repo_root), file=sys.stderr)
             return 1
-        current = INDEX_PATH.read_text(encoding="utf-8")
+        current = index_path.read_text(encoding="utf-8")
         if current != payload:
             print("ERROR: catalog/index.json 与 assets/ 不同步。", file=sys.stderr)
             print("       请运行 python3 tools/build_catalog.py 重新生成。", file=sys.stderr)
@@ -126,10 +144,10 @@ def main(argv=None):
         print("catalog/index.json 与 assets/ 同步 ✅  (assets=%d)" % catalog["assetCount"])
         return 0
 
-    CATALOG_DIR.mkdir(parents=True, exist_ok=True)
-    INDEX_PATH.write_text(payload, encoding="utf-8")
+    catalog_dir.mkdir(parents=True, exist_ok=True)
+    index_path.write_text(payload, encoding="utf-8")
     print("已生成 %s (assets=%d, 商用允许=%d)"
-          % (INDEX_PATH.relative_to(REPO_ROOT), catalog["assetCount"],
+          % (index_path.relative_to(repo_root), catalog["assetCount"],
              len(catalog["commercialUseAllowed"])))
     return 0
 

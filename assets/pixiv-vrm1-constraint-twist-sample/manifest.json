@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "pixiv-vrm1-constraint-twist-sample",
+  "name": "VRM1_Constraint_Twist_Sample (pixiv 官方示例)",
+  "displayName": {
+    "zh-CN": "pixiv VRM 1.0 官方示例 · 扭转与约束演示",
+    "en": "pixiv VRM 1.0 Constraint/Twist Sample",
+    "ja": "VRM 1.0 公式サンプル（Constraint/Twist）"
+  },
+  "summary": "pixiv 官方发布的 VRM 1.0 示例模型（VRM1_Constraint_Twist_Sample），用于演示 twist 骨骼与 constraint（约束）功能。原由 BaltoonInc/gpt-live-3d 收录，本仓独立收录以获得授权最干净的通用人形基底。VRM 1.0，54 根标准 humanoid 骨骼，18 个表情，22 组 springBone / 13 个碰撞器，18 张贴图、13 个材质。**许可最宽松**：允许商业使用、允许修改再分发、署名非必需——是本仓唯一许可完全干净的人形 VRM。",
+  "category": "character-3d",
+  "tags": [
+    "base-model",
+    "commercial-ok",
+    "constraint",
+    "humanoid",
+    "pixiv",
+    "twist",
+    "vrm",
+    "vrm1-0"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-19",
+  "license": {
+    "spdxId": "MIT",
+    "commercialUse": true,
+    "attributionRequired": false,
+    "shareAlike": false,
+    "url": "https://vrm.dev/licenses/1.0/",
+    "licenseFile": "LICENSE"
+  },
+  "attribution": {
+    "required": false,
+    "noticeFile": "NOTICE.md",
+    "credits": [
+      {
+        "role": "Original model",
+        "name": "pixiv Inc.",
+        "url": "https://vrm.dev/"
+      }
+    ],
+    "attributionText": "Original model: pixiv Inc. (VRM 1.0 sample) / redistributed via CubitPlay_Res"
+  },
+  "files": [
+    {
+      "id": "vrm1",
+      "role": "primary",
+      "format": "vrm",
+      "formatVersion": "1.0",
+      "path": "files/vrm1-constraint-twist-sample.vrm",
+      "size": 10776032,
+      "checksum": {
+        "algo": "sha256",
+        "value": "12c2b97e95e700783a6a550dc0eee2d7880aeedccef9ae67bc4c5a2f0f2631a2"
+      },
+      "lfs": true,
+      "technical": {
+        "triangles": 36470,
+        "meshes": 3,
+        "humanoidBones": 54,
+        "expressions": 18,
+        "springBoneGroups": 22,
+        "springJoints": 79,
+        "textures": 18,
+        "animations": 0,
+        "vertices": 24951,
+        "qualityLevel": "standard",
+        "qualityNotes": [
+          "文件内无动画"
+        ]
+      },
+      "distributed": true
+    }
+  ],
+  "previews": [],
+  "source": {
+    "type": "upstream",
+    "repository": "https://github.com/BaltoonInc/gpt-live-3d",
+    "path": "src/renderer/public/models/sample.vrm",
+    "retrieved": "2026-12-19",
+    "upstreamLicense": "MIT"
+  },
+  "integrity": {
+    "verified": true,
+    "verifiedAt": "2026-12-19",
+    "method": "gh-proxy mirror codeload tarball extraction; GLB container length header verified against actual file size (10776032 == 10776032); VRM 1.0 structure parsed via tools/validate_vrm.py (specVersion, 54 humanoid bones, 18 expressions, springBone groups/joints/colliders, meta license fields)",
+    "notes": "VRM 内嵌 meta 声明 avatarPermission=everyone / commercialUsage=corporation / modification=allowModificationRedistribution / allowRedistribution=true / creditNotation=unnecessary —— 是本仓候选中唯一许可完全干净（可商用 + 可改 + 可再分发）的模型。",
+    "verificationLevel": "local-byte-verified"
+  },
+  "assetLevel": "full"
+}

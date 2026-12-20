@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "kurocat-naiwa-3d",
+  "name": "Naiwa (KuroCat 3D)",
+  "displayName": {
+    "zh-CN": "奶花猫 · KuroCat 3D",
+    "en": "Naiwa (KuroCat 3D)",
+    "ja": "奶花猫（KuroCat 3D）"
+  },
+  "summary": "qianyiai/KuroCat（★3.5k，MIT）项目自带的 3D 猫角色模型。GLB 格式，**31 根完整 VRM 标准人形骨骼**（hips / spine / chest / neck / head / leftShoulder / upperArm / lowerArm / hand / upperLeg / lowerLeg / foot / digit 等），是本轮搜索中唯一骨骼命名完全符合 VRM humanoid 标准的非头雕 3D 模型。14,387 顶点 / 18,482 三角面，3 张贴图、2 材质。运行时由程序化动画驱动，模型内无动画 clip。",
+  "category": "character-3d",
+  "tags": [
+    "cat",
+    "desktop-pet",
+    "glb",
+    "humanoid",
+    "kurocat",
+    "rigged",
+    "vrm-compatible-rig"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-19",
+  "license": {
+    "spdxId": "MIT",
+    "commercialUse": true,
+    "attributionRequired": true,
+    "shareAlike": false,
+    "url": "https://github.com/qianyiai/KuroCat",
+    "licenseFile": "LICENSE"
+  },
+  "attribution": {
+    "required": true,
+    "noticeFile": "NOTICE.md",
+    "credits": [
+      {
+        "role": "3D model & application",
+        "name": "qianyiai",
+        "url": "https://github.com/qianyiai/KuroCat"
+      }
+    ],
+    "attributionText": "Naiwa model from qianyiai/KuroCat (MIT)"
+  },
+  "files": [
+    {
+      "id": "vrm1",
+      "role": "primary",
+      "format": "glb",
+      "formatVersion": "none",
+      "path": "files/naiwa.glb",
+      "size": 509852,
+      "checksum": {
+        "algo": "sha256",
+        "value": "9e7c9c3b132a3a7ce5da95abf8460b9837d9ead1f2147aa0a0bec5929d6e9d5b"
+      },
+      "lfs": false,
+      "technical": {
+        "triangles": 18482,
+        "meshes": 1,
+        "humanoidBones": 31,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "textures": 3,
+        "animations": 0,
+        "vertices": 14387,
+        "qualityLevel": "simplified",
+        "qualityNotes": [
+          "几何简化（18482 面），风格化低模",
+          "文件内无动画",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    }
+  ],
+  "previews": [],
+  "source": {
+    "type": "upstream",
+    "repository": "https://github.com/qianyiai/KuroCat",
+    "path": "src/assets/naiwa/naiwa.glb",
+    "retrieved": "2026-12-19",
+    "upstreamLicense": "MIT"
+  },
+  "integrity": {
+    "verified": true,
+    "verifiedAt": "2026-12-19",
+    "method": "gh-proxy mirror raw.githubusercontent.com single-file download; GLB container length header verified against actual file size (509852 == 509852); skin joint names enumerated and confirmed to match VRM humanoid standard",
+    "notes": "31 根骨骼命名与 VRM humanoid 标准一致（含 digit 手指骨），但模型为 GLB 非 VRM，无 VRMC_vrm 扩展，因此不提供表情与 springBone。无内嵌动画 clip。",
+    "verificationLevel": "local-byte-verified"
+  },
+  "assetLevel": "full"
+}

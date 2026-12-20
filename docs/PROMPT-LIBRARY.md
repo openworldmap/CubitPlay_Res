@@ -1,0 +1,262 @@
+# 提示词库（Prompt Library）
+
+> 面向**高品质手绘 / 游戏画面**生成的公开提示词集。
+> 每条条目都保留**来源原文**、**来源元数据**与**本地参数化增强**三层，且三者严格分离。
+
+---
+
+## 1. 这个库解决什么问题
+
+做游戏画面时，提示词散落在各种博客、视频简介、第三方提示词站里，缺三样东西：
+
+1. **可核验的出处** —— 哪条来自哪里、谁写的、什么时候、能不能公开看到；
+2. **原文不被篡改** —— 二次编辑后仍能区分「作者原话」和「我的改写」；
+3. **可参数化复用** —— 换模型、换渲染器、换画风、换角色时不用重抄一遍。
+
+本库把这三件事做成数据模型与工具约束。
+
+---
+
+## 2. 目录结构
+
+```
+prompts/
+  astra-isometric-fantasy-game-scene/
+    prompt.json                       # 条目定义（唯一数据源）
+  astra-retro-rpg-voxel-bonfire/
+    prompt.json
+  fable-52-handpainted-art-history-speedrun/
+    prompt.json
+  astra-handdrawn-vector-explainer/
+    prompt.json
+catalog/
+  schemas/
+    prompt.schema.json                # 条目 Schema（校验器读它）
+tools/
+  prompt_lib.py                       # 加载 / 检索 / 渲染 / 校验
+  test_prompts.py                     # 39 项测试（含 14 项变异测试）
+```
+
+设计原则：**新增条目只需放一个目录写 `prompt.json`，不必改任何代码。**
+
+---
+
+## 3. 三段核心提示词
+
+### 3.1 等距幻想游戏画面
+
+- **条目**：`astra-isometric-fantasy-game-scene`
+- **模型**：GPT-6.3 Astra（**已由 OpenAI 官方页独立确认**）
+- **来源**：<https://astra3d.app/prompts/isometric-fantasy-graphics-demo>
+- **粒度**：`full-scene`
+
+一句话把镜头、画风、光照、性能、交互、资产边界、终止条件全部写定：
+
+> Build me a graphics demo: isometric camera, voxel-ish art style with realistic shading
+> and reflective wet floors, a character in an interesting scene. Fantasy setting
+> (think Elden Ring, Diablo). Three.js in browser, >60fps. Don't download assets.
+> Time limit of 1 hour. Controls: click to move the character, camera lazy-follows;
+> drag to rotate camera; scroll to zoom in/out. No gameplay for now. World should feel
+> alive: motion, animations, subtle environmental behaviors. Area around player should
+> look expansive, but only allow movement in a limited space. No need to confirm the
+> art with me or ask questions, just go!
+
+**可替换参数**：`camera` / `artStyle` / `shading` / `floorMaterial` / `settingReference`
+/ `renderer` / `fps` / `timeLimit` / `controls` / `gameplayScope` / `worldExtent`
+
+### 3.2 复古 RPG 游戏画面美术规格
+
+- **条目**：`astra-retro-rpg-voxel-bonfire`
+- **模型**：GPT-6.3 Astra（同上，**已独立确认**）
+- **来源**：<https://astra3d.app/prompts/interactive-voxel-knight-campfire-scene>
+- **粒度**：`full-scene`
+
+六节结构，是**游戏画面统一美术规范**的标准形态：
+
+| 节 | 内容 |
+|---|---|
+| 1 | Visual Theme & Art Direction —— 氛围 / Aesthetic / Shading & Post-Processing |
+| 2 | Scene Geometry & Assets —— 100% 程序化，零外部 `.gltf/.obj` |
+| 3 | Interactive State Machine —— 6 个可切换状态与程序化动画 |
+| 4 | Camera System —— 4 个相机预设与插值切换 |
+| 5 | UI & Audio —— 8-bit HUD 与 Web Audio 程序化音效 |
+| 6 | Technical Specifications —— 单文件、ES Module CDN、模块化、响应式 |
+
+**参数化要点**：`aesthetic` 可整体换成手绘绘本 / 赛璐璐 / 水彩 / 油画 / 黏土定格；
+第 2–6 节用 `section` 参数从原文自动抽节，改 `aesthetic` 时原文分节不受影响。
+
+### 3.3 Fable 5.2 手绘画风连续重绘
+
+- **条目**：`fable-52-handpainted-art-history-speedrun`
+- **模型**：Claude Fable 5.2（Anthropic，**模型名与发布日 2026-11-09 均已由官方页独立确认**）
+- **来源**：<https://www.163.com/dy/article/LBDBC6QO0511CSAO.html>（爱范儿 / ifanr，转载 APPSO 整理的社区提示词）
+- **粒度**：`style-and-look`
+
+15 秒内横跨四万年画风连续重绘，天然覆盖手绘体系：
+
+> Create a 15-second high-speed art history speedrun animation.Show a person sitting at a
+> small table with a drink, and a cat nearby, continuously repainted in rapid succession
+> through major art styles across 40,000 years.Each style transition is very fast.
+> Corner text labels the year/era.Throughout the video, the cat is doing its own little
+> subplot, and in the final 2026 frame the cat knocks over or breaks the cup.Keep it
+> playful, fluid, and cinematic.
+
+画风序列：洞穴壁画 → 古埃及壁画 → 阿提卡黑绘陶 → 哥特手抄本 → 文艺复兴 →
+浮世绘巨浪 → 印象派 → 立体主义 → 早期光线追踪 CGI → 扁平现代矢量插画。
+
+### 3.4 补充：手绘矢量插画科普动画
+
+- **条目**：`astra-handdrawn-vector-explainer`
+- **模型**：GPT-6.3 Astra（**已由 OpenAI 官方页独立确认**；原文同时注明「Fable 5.2 应该也行」）
+- **来源**：<https://www.woshipm.com/ai/6509676.html>（人人都是产品经理，@歸藏的AI工具箱 原创）
+
+中文原文，含分层构图（前景错落探入 / 中景留互动空间 / 远景两三层明暗）、
+三次贝塞尔自然轮廓、沿曲线按弧长排布的重复细节，以及「关字幕自检 → 慢放检查接缝」
+的自验证流程。
+
+---
+
+## 4. 用法
+
+```bash
+# 列出全部条目
+python3 tools/prompt_lib.py list
+
+# 检索
+python3 tools/prompt_lib.py search --tag astra --granularity full-scene
+python3 tools/prompt_lib.py search --model fable
+python3 tools/prompt_lib.py search --query 手绘
+
+# 渲染参数化版本
+python3 tools/prompt_lib.py render astra-isometric-fantasy-game-scene \
+    --set artStyle=hand-painted --set renderer="WebGPU + Three.js"
+
+# 只取来源原文（逐字保留）
+python3 tools/prompt_lib.py render fable-52-handpainted-art-history-speedrun --original
+
+# 校验（CI 用；错误退出码 1）
+python3 tools/prompt_lib.py verify
+```
+
+代码内调用：
+
+```python
+from prompt_lib import render_prompt, search
+
+text = render_prompt(
+    "astra-retro-rpg-voxel-bonfire",
+    overrides={"aesthetic": "hand-painted storybook / gouache"},
+)
+hits = search(tag="astra", granularity="full-scene")
+```
+
+---
+
+## 5. 数据模型要点
+
+条目 Schema 见 `catalog/schemas/prompt.schema.json`。三个硬约束：
+
+### 5.1 原文与增强版严格分离
+
+- `sourceText.text` —— **来源原文，逐字保留**，不做任何改写；
+- `enhancedText` —— 本地参数化产物，必须带 `rationale` 说明增量来自哪里；
+- 校验器**拒绝** `enhancedText.text == sourceText.text`（那不是增强，是复制）；
+- 校验器还要求增强版**必须包含原文主干句**，防止「改写」把原意改没了。
+
+### 5.2 版本核验状态显式建模
+
+`model.versionClaim`（来源自述）与 `model.versionVerified`（是否经官方页独立确认）
+分开存。
+
+**当前 4 条已全部完成官方核验**（`versionVerified: true`）：
+
+| 模型 | 官方核验页 | 核验到的信息 |
+|---|---|---|
+| GPT-6.3 Astra | <https://openai.com/index/introducing-gpt-6-3-astra/> | og:title「Introducing GPT‑6.3 Astra」、og:description「our new flagship model for your hardest work」 |
+| Claude Fable 5.2 | <https://www.anthropic.com/claude-fable-and-mythos-5-2> | 标题「Introducing Claude Fable 5.2 and Claude Mythos 5.2」、发布日 **November 9, 2026** |
+
+注意两处**刻意的留空**，不填比填错好：
+
+- OpenAI 该页**未暴露发布日期**（页面上唯一匹配的 `2026-04-09` 是导航链接的
+  `updatedAt` 时间戳，与发布日无关），因此 `source.publishedAt` 留 `null`；
+- astra3d.app 的提示词正文自述模型为「GPT-6 Astra」，本库**按官方名归一为 6.3**
+  记在 `model.versionClaim`，但 `sourceText` 保持逐字不变。
+
+新增条目若未核实，就填 `versionVerified: false`，校验器会给 warning ——
+**这是提醒，不是错误，不要为了消警告而假装核实过。**
+
+### 5.3 来源可见性必须可公开读到
+
+`source.visibility` 只允许 `public-readable` / `public-preview`；其余值校验器给 warning。
+`source.quoteMethod` 记录取得方式（`html-text` / `html-pre` / `image-ocr` / `api-json` /
+`manual-transcription`），图片 OCR 的条目必须附 `evidence` 说明。
+
+---
+
+## 6. 可扩展设计
+
+| 扩展点 | 做法 | 需改代码？ |
+|---|---|---|
+| 新增提示词条目 | 建目录写 `prompt.json` | ❌ |
+| 新增可替换参数 | 在 `template.params` 里加一项 | ❌ |
+| 引用原文某一段 | 参数写 `{"section": 3}` 自动抽节 | ❌ |
+| 新增检索维度 | 在 `prompt_lib._match()` 加规则 | ✅ 一处 |
+| 新增渲染目标 | 继承 `PromptRenderer` | ✅ |
+| Schema 演进 | 改 `catalog/schemas/prompt.schema.json` | ❌（校验器读它） |
+
+参数类型有两种：
+
+- `default` —— 固定文本，直接替换占位符；
+- `section` —— 从 `sourceText` 按 `### N.` 标题抽节，**自动带出真实原文内容**，
+  避免模板里出现「(取原文第 3 节)」这种不可直接使用的占位说明。
+
+---
+
+## 7. 兼容性
+
+本库是**独立子系统**，与既有 3D 资产子系统互不干扰：
+
+- 目录隔离：`prompts/` vs `assets/`；
+- Schema 隔离：`catalog/schemas/prompt.schema.json` vs `asset-manifest.schema.json`；
+- 校验器隔离：`tools/prompt_lib.py verify` vs `tools/validate.py`；
+- 资产索引 `catalog/index.json` 不含提示词条目（提示词库不参与资产台账）。
+
+实测基线（新增本库后）：
+
+| 检查 | 结果 |
+|---|---|
+| `tools/validate.py --strict` | 298 / 298，0 错误 0 警告 |
+| `tools/build_catalog.py --check` | ✅ 同步（assets=15） |
+| `tools/test_ingest.py` | 40 / 40 |
+| `tools/test_mutations.py` | 43 / 43 |
+| `tools/test_prompts.py` | 39 / 39（含 14 项变异） |
+
+---
+
+## 8. 抓取工具
+
+搜索与抓取用的工具也已落地，供后续扩充条目复用：
+
+| 工具 | 用途 | 备注 |
+|---|---|---|
+| `tools/web_search.py` | 多通道搜索 | Bing HTML / Bing RSS / 掘金 / 360 / 头条 / B 站 |
+| `tools/web_fetch.py` | 正文 + 链接 + 图片抓取 | 结构化输出 |
+| `tools/crawl_astra3d.py` | 批量抓 GPT-6 Astra 提示词库 | 实测 229 / 229 成功 |
+| `tools/crawl_juejin.py` | 掘金正文 API 抓取 | 需 `article_id` + `client_type` |
+| `tools/x_fetch.py` | 读取 X 推文 | 经 fxtwitter 镜像（本机直连 X 不可达） |
+
+本机网络实测结论（写在这里避免重复踩坑）：
+
+- ✅ 可达：`astra3d.app`、`news.qq.com`、`woshipm.com`、`163.com`、`api.bilibili.com`、
+  `api.juejin.cn`、`api.fxtwitter.com`、`raw.githubusercontent.com`、`codeload.github.com`
+- ❌ 不可达：`x.com`、`twitter.com`、`nitter.net`、`itch.io`、`claude.com/arcade`、
+  `sogou.com`（反爬）、`github.com` 的 git 协议（限流超时，改用 codeload tarball）
+
+---
+
+## 9. 许可与引用
+
+- 本库收录的是**第三方公开提示词**，`sourceText` 原样保留，版权归原作者。
+- 每条条目都记录了作者 / 站点、URL、可见性与取得方式，便于回溯与致谢。
+- 二次分发前请自行确认来源站点的使用条款。
+- `astra3d.app` 条目的版权与再分发条款未公开，**按「仅引用原文 + 标注出处」处理**。

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "claude-orange-reader-classic",
+  "name": "Claude 橙发大小姐 · 标准版",
+  "displayName": {
+    "zh-CN": "Claude 橙发大小姐（标准版）",
+    "en": "Claude Orange-haired Reader (Classic)",
+    "ja": "Claude オレンジ髪の令嬢（スタンダード）"
+  },
+  "summary": "以 ZipZipPipe 设计的 AI 拟人形象《AI娘化》中的 Claude 角色为原型的静态 3D 模型。橙色长发垂至腰间、手中合着一本书，胸前小花在裙摆与发间重复出现。3D 改编由 Tripo 生成静态网格与贴图，**无骨骼绑定、无动画片段**，非官方同人作品。",
+  "category": "character-3d",
+  "tags": [
+    "ai-assistant",
+    "anime",
+    "anthropic",
+    "claude",
+    "glb",
+    "mascot",
+    "static-mesh"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-18",
+  "license": {
+    "spdxId": "LicenseRef-AIGirls3D-Attribution-NonCommercial",
+    "commercialUse": false,
+    "attributionRequired": true,
+    "shareAlike": false,
+    "url": "https://github.com/dora2114/ai-girls-3d/blob/main/NOTICE.md",
+    "licenseFile": "LICENSE"
+  },
+  "attribution": {
+    "required": true,
+    "noticeFile": "NOTICE.md",
+    "credits": [
+      {
+        "role": "AI 拟人形象设计（原作）",
+        "name": "ZipZipPipe",
+        "url": "https://www.pixiv.net/users/18604994"
+      },
+      {
+        "role": "3D 改编与整理（Tripo 生成网格与贴图）",
+        "name": "AI Girls 3D",
+        "url": "https://github.com/dora2114/ai-girls-3d"
+      }
+    ],
+    "attributionText": "AI 拟人形象设计 by ZipZipPipe (https://www.pixiv.net/users/18604994)；原作《AI娘化》https://www.pixiv.net/artworks/148186519；3D 改编：AI Girls 3D (https://github.com/dora2114/ai-girls-3d)"
+  },
+  "files": [
+    {
+      "id": "vrm1",
+      "role": "primary",
+      "format": "glb",
+      "formatVersion": "",
+      "path": "files/claude-classic.glb",
+      "size": 148334924,
+      "checksum": {
+        "algo": "sha256",
+        "value": "fad3bf1ed0af72a041910a87fdf2246caa16c90587f9daec2ad7702f7d1a1be0"
+      },
+      "lfs": true,
+      "technical": {
+        "triangles": 4989854,
+        "meshes": 0,
+        "humanoidBones": 0,
+        "expressions": 0,
+        "springBoneGroups": 0,
+        "springJoints": 0,
+        "textures": 1,
+        "animations": 0,
+        "skins": 0,
+        "vertices": 2632558,
+        "qualityLevel": "experimental",
+        "qualityNotes": [
+          "静态网格：无 skin / 无骨骼 / 无动画 —— 不可驱动，仅作静态参考",
+          "文件内无动画"
+        ]
+      },
+      "distributed": false,
+      "notVendoredReason": "上游 NOTICE.md 明确「未核实具体文件的再分发许可」，且未授予统一 CC 或开源许可"
+    }
+  ],
+  "previews": [],
+  "source": {
+    "type": "metadata-only",
+    "repository": "https://github.com/dora2114/ai-girls-3d",
+    "path": "models/claude-classic/",
+    "retrieved": "2026-12-18",
+    "upstreamLicense": "LicenseRef-AIGirls3D-Attribution-NonCommercial",
+    "downloadUrl": "https://github.com/dora2114/ai-girls-3d/releases/download/v1.0.0/claude-classic.glb"
+  },
+  "integrity": {
+    "verified": true,
+    "verifiedAt": "2026-12-18",
+    "method": "upstream machine-readable catalog.json + SHA256SUMS manifest fetched and cross-checked; mesh statistics and SHA-256 taken verbatim from upstream release v1.0.0",
+    "notes": "文件 148 MB，超出本地下载预算，未做字节级验证。上游 catalog.json 与 SHA256SUMS 一致（claude-classic.glb -> fad3bf1e...）。模型为静态网格：rigged=false、animation_clips=0，若需驱动为桌宠角色须自行绑定并转换为 VRM。 | Upstream VRM metadata restricts redistribution (上游 NOTICE.md 明确「未核实具体文件的再分发许可」，且未授予统一 CC 或开源许可); the file is NOT vendored into this repository. Manifest records metadata only; consumers must fetch the asset from the upstream repository themselves. | File not byte-verified locally (upstream asset exceeds practical local download budget). Metadata (size, SHA-256, mesh statistics) taken from the upstream machine-readable catalog.json and SHA256SUMS manifest, which are authoritative for this release.",
+    "notVendored": true,
+    "verificationLevel": "upstream-declared"
+  },
+  "assetLevel": "metadata-only"
+}

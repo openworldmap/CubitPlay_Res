@@ -42,7 +42,9 @@ def fresh():
         p = dst / rel
         if p.exists():
             p.unlink()
-            p.write_bytes(b"\x00" * 64)
+            # 占位内容必须互不相同 —— 否则两文件哈希相同，会被
+            # 「同一资产内重复哈希」检查误判为缺陷（真实仓库里不可能）。
+            p.write_bytes(b"\x00" * 64 + p.name.encode("utf-8"))
     return dst
 
 
@@ -240,8 +242,27 @@ def m18(repo):
     mpath(repo).write_text(json.dumps(m, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+@mut("M19 metadata-only 却有文件落地")
+def m19(repo):
+    """assetLevel 改成 metadata-only，但 files/ 里的文件还在 ——
+    消费者会以为文件在仓内却找不到。"""
+    m = json.loads(mpath(repo).read_text(encoding="utf-8"))
+    m["assetLevel"] = "metadata-only"
+    for f in m["files"]:
+        f["distributed"] = False
+        f["notVendoredReason"] = "fake"
+    mpath(repo).write_text(json.dumps(m, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+@mut("M20 full 资产中某个文件标记为不随仓分发")
+def m20(repo):
+    m = json.loads(mpath(repo).read_text(encoding="utf-8"))
+    m["files"][0]["distributed"] = False
+    mpath(repo).write_text(json.dumps(m, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 MUTATIONS = [m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14,
-             m15, m16, m17, m18]
+             m15, m16, m17, m18, m19, m20]
 
 print("\n=== 1. 变异测试（每项都必须被抓到）===")
 for fn in MUTATIONS:
@@ -268,7 +289,8 @@ for fn in MUTATIONS:
     dst = mpath(repo)
     dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     fix_manifest_consistency(repo)   # 恢复后重算以匹配占位文件
-    for extra in ("scratch.tmp", "notes.md"):
+    for extra in ("scratch.tmp", "notes.md",
+                  "files/big-placeholder.bin"):
         p = repo / "assets" / "deepseek-chan" / extra
         if p.exists():
             p.unlink()

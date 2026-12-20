@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "pixiv-avatarsample-a-landing",
+  "name": "AvatarSample_A (YUI 落地页压缩版)",
+  "displayName": {
+    "zh-CN": "AvatarSample_A · 落地页压缩版（9.7 MB）",
+    "en": "AvatarSample_A — landing-page compressed build",
+    "ja": "AvatarSample_A · ランディングページ用軽量版"
+  },
+  "summary": "pixiv 官方 VRoid Studio 示例角色 AvatarSample_A 的**压缩版**，由 YUI 项目为其落地页重新导出。9,684,112 B（原版 26,781,812 B，节省约 64%），模型结构与原版完全一致：29,221 三角面 / 40,406 顶点 / 13 贴图 / 20 根 humanoid 骨骼 / 14 个表情 / 12 组 springBone（12 关节 / 22 碰撞器），UniGLTF 2.44.0 导出。适用于网页端首屏加载等对体积敏感的场景。**许可与原版一致**（pixiv 示例条款）：允许免费使用（含商业用途）、无需署名、允许修改与再分发；禁止设为 CC0、无故收费再分发、搭建角色生成服务、以及暗示 pixiv 背书。",
+  "category": "character-3d",
+  "tags": [
+    "base-model",
+    "commercial-ok",
+    "humanoid",
+    "no-attribution",
+    "pixiv",
+    "vrm",
+    "vrm0-0",
+    "vroid",
+    "web-optimized"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-19",
+  "license": {
+    "spdxId": "LicenseRef-Pixiv-AvatarSample-Conditions",
+    "commercialUse": true,
+    "attributionRequired": false,
+    "shareAlike": false,
+    "url": "https://vroid.pixiv.help/hc/ja/articles/4402394424089",
+    "licenseFile": "LICENSE"
+  },
+  "attribution": {
+    "required": false,
+    "noticeFile": "NOTICE.md",
+    "credits": [
+      {
+        "role": "Original model",
+        "name": "pixiv Inc. (VRoid Project)",
+        "url": "https://hub.vroid.com/en/characters/2843975675147313744/models/5644550979324015604"
+      }
+    ],
+    "attributionText": "Original model: AvatarSample_A by pixiv Inc. (VRoid Project) / redistributed via CubitPlay_Res under pixiv's AvatarSample conditions of use"
+  },
+  "files": [
+    {
+      "id": "avatarsample-a-landing",
+      "role": "primary",
+      "format": "vrm",
+      "formatVersion": "0.0",
+      "path": "files/avatarsample-a-landing.vrm",
+      "size": 9684112,
+      "checksum": {
+        "algo": "sha256",
+        "value": "6fe2485317efc505fb2fc5991da0bb0b8918ccd77838a8e92f87dae958f32b08"
+      },
+      "lfs": true,
+      "technical": {
+        "triangles": 29221,
+        "meshes": 3,
+        "humanoidBones": 20,
+        "expressions": 14,
+        "springBoneGroups": 12,
+        "springJoints": 12,
+        "textures": 13,
+        "animations": 0,
+        "vertices": 40406
+      },
+      "distributed": true
+    }
+  ],
+  "previews": [],
+  "source": {
+    "type": "upstream",
+    "repository": "https://github.com/yw0nam/YUI",
+    "path": "docs/landing/assets/yui-landing.vrm",
+    "retrieved": "2026-12-19",
+    "upstreamLicense": "LicenseRef-Pixiv-AvatarSample-Conditions"
+  },
+  "integrity": {
+    "verified": true,
+    "verifiedAt": "2026-12-19",
+    "method": "gh-proxy mirror raw.githubusercontent.com single-file download (9684112 bytes); GLB container length header verified against actual file size; git blob SHA-1 cross-checked against the upstream tree API; VRM 0.0 structure parsed via tools/validate_vrm.py",
+    "notes": "git blob SHA-1 与上游 tree API 完全一致（31c9d9e54e6a59093261ac9bb1363fa992cd744f）。⚠️ 同一路径的并发下载曾得到 5,160,942 B 的截断版本 —— 本文件为完整版。",
+    "verificationLevel": "local-byte-verified"
+  },
+  "assetLevel": "full"
+}

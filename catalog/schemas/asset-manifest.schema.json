@@ -4,16 +4,25 @@
   "title": "CubitPlay Asset Manifest",
   "description": "CubitPlay_Res 中单个资产（assets/<slug>/manifest.json）的契约。新增可选字段属于向后兼容；删除字段或改变语义必须提升 schemaVersion 主版本号。",
   "type": "object",
-  "required": ["schemaVersion", "slug", "name", "category", "version", "license", "attribution", "files", "previews", "source"],
+  "required": [
+    "schemaVersion",
+    "slug",
+    "name",
+    "category",
+    "version",
+    "license",
+    "attribution",
+    "files",
+    "previews",
+    "source"
+  ],
   "additionalProperties": false,
-
   "properties": {
     "schemaVersion": {
       "type": "string",
       "pattern": "^\\d+\\.\\d+$",
       "description": "manifest 契约版本。破坏性变更提升主版本号。"
     },
-
     "slug": {
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
@@ -21,55 +30,72 @@
       "maxLength": 64,
       "description": "资产全局唯一主键，小写 kebab-case。改名等同换资产。"
     },
-
     "name": {
       "type": "string",
       "minLength": 1,
       "maxLength": 120,
       "description": "资产内部名（技术名），通常与 slug 同源。"
     },
-
     "displayName": {
       "type": "object",
       "description": "本地化显示名。键为 BCP-47 语言标签。",
-      "additionalProperties": { "type": "string", "minLength": 1 }
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
     },
-
     "summary": {
       "type": "string",
       "maxLength": 2000,
       "description": "资产描述。可含 markdown。"
     },
-
     "category": {
       "type": "string",
-      "enum": ["character-3d", "environment-3d", "prop-3d", "texture", "audio", "music", "sfx", "animation", "ui", "font", "document", "other"],
+      "enum": [
+        "character-3d",
+        "environment-3d",
+        "prop-3d",
+        "texture",
+        "audio",
+        "music",
+        "sfx",
+        "animation",
+        "ui",
+        "font",
+        "document",
+        "other"
+      ],
       "description": "资产大类。新增类型需同时更新本 schema 的 enum。"
     },
-
     "tags": {
       "type": "array",
-      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
       "uniqueItems": true,
       "maxItems": 32,
       "description": "检索标签，小写 kebab-case。"
     },
-
     "version": {
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$",
       "description": "资产自身语义化版本。"
     },
-
     "updated": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
       "description": "最后更新日期 YYYY-MM-DD。"
     },
-
     "license": {
       "type": "object",
-      "required": ["spdxId", "commercialUse", "attributionRequired", "url", "licenseFile"],
+      "required": [
+        "spdxId",
+        "commercialUse",
+        "attributionRequired",
+        "url",
+        "licenseFile"
+      ],
       "additionalProperties": false,
       "properties": {
         "spdxId": {
@@ -101,10 +127,14 @@
         }
       }
     },
-
     "attribution": {
       "type": "object",
-      "required": ["required", "noticeFile", "credits", "attributionText"],
+      "required": [
+        "required",
+        "noticeFile",
+        "credits",
+        "attributionText"
+      ],
       "additionalProperties": false,
       "properties": {
         "required": {
@@ -120,12 +150,26 @@
           "description": "署名条目列表。至少包含原作者与制作者。",
           "items": {
             "type": "object",
-            "required": ["role", "name"],
+            "required": [
+              "role",
+              "name"
+            ],
             "additionalProperties": false,
             "properties": {
-              "role": { "type": "string", "minLength": 1, "maxLength": 80 },
-              "name": { "type": "string", "minLength": 1, "maxLength": 120 },
-              "url": { "type": "string", "format": "uri" }
+              "role": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
             }
           }
         },
@@ -137,14 +181,21 @@
         }
       }
     },
-
     "files": {
       "type": "array",
       "minItems": 1,
       "description": "资产文件列表。同一资产可有多个 variant（不同版本/格式）。",
       "items": {
         "type": "object",
-        "required": ["id", "role", "format", "path", "size", "checksum", "lfs"],
+        "required": [
+          "id",
+          "role",
+          "format",
+          "path",
+          "size",
+          "checksum",
+          "lfs"
+        ],
         "additionalProperties": false,
         "properties": {
           "id": {
@@ -154,12 +205,39 @@
           },
           "role": {
             "type": "string",
-            "enum": ["primary", "source", "variant", "texture", "audio", "supplementary"],
+            "enum": [
+              "primary",
+              "source",
+              "variant",
+              "texture",
+              "audio",
+              "supplementary",
+              "animation"
+            ],
             "description": "文件在资产中的角色。primary 为主要消费目标。"
           },
           "format": {
             "type": "string",
-            "enum": ["vrm", "vrm2", "glb", "gltf", "blend", "fbx", "obj", "png", "jpg", "webp", "wav", "mp3", "ogg", "flac", "usdz", "zip", "other"],
+            "enum": [
+              "vrm",
+              "vrm2",
+              "vrma",
+              "glb",
+              "gltf",
+              "blend",
+              "fbx",
+              "obj",
+              "png",
+              "jpg",
+              "webp",
+              "wav",
+              "mp3",
+              "ogg",
+              "flac",
+              "usdz",
+              "zip",
+              "other"
+            ],
             "description": "文件格式。新增格式需同时更新本 schema 的 enum。"
           },
           "formatVersion": {
@@ -179,11 +257,25 @@
           },
           "checksum": {
             "type": "object",
-            "required": ["algo", "value"],
+            "required": [
+              "algo",
+              "value"
+            ],
             "additionalProperties": false,
             "properties": {
-              "algo": { "type": "string", "enum": ["md5", "sha1", "sha256", "sha512"] },
-              "value": { "type": "string", "pattern": "^[a-f0-9]+$" }
+              "algo": {
+                "type": "string",
+                "enum": [
+                  "md5",
+                  "sha1",
+                  "sha256",
+                  "sha512"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^[a-f0-9]+$"
+              }
             }
           },
           "lfs": {
@@ -195,53 +287,170 @@
             "description": "引擎无关的技术参数，让消费端选型时无需下载文件即可评估。",
             "additionalProperties": true,
             "properties": {
-              "triangles": { "type": "integer", "minimum": 0 },
-              "meshes": { "type": "integer", "minimum": 0 },
-              "nodes": { "type": "integer", "minimum": 0 },
-              "humanoidBones": { "type": "integer", "minimum": 0 },
-              "expressions": { "type": "integer", "minimum": 0 },
-              "springBoneGroups": { "type": "integer", "minimum": 0 },
-              "textures": { "type": "integer", "minimum": 0 },
-              "animations": { "type": "integer", "minimum": 0 },
-              "durationSeconds": { "type": "number", "minimum": 0 },
-              "sampleRate": { "type": "integer", "minimum": 0 },
-              "channels": { "type": "integer", "minimum": 0 }
+              "triangles": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "meshes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "nodes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "humanoidBones": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "expressions": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "springBoneGroups": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "textures": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "animations": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "durationSeconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "sampleRate": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "channels": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "qualityLevel": {
+                "type": "string",
+                "enum": [
+                  "production",
+                  "standard",
+                  "simplified",
+                  "character-lowpoly",
+                  "animation-clip",
+                  "experimental"
+                ],
+                "description": "模型/动画质量分级。production=精细角色（50k+面且有贴图）；standard=标准 VRM 人形角色；simplified=风格化低模人形；character-lowpoly=非人形低模角色（猫/机器人等骨骼数少是设计而非缺陷）；animation-clip=VRMA 动画片段资产；experimental=实验级（面数极低/无贴图/仅头雕/不可驱动）。"
+              },
+              "qualityNotes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "质量评级依据的具体问题点（几何过简、无贴图、缺骨骼等）。空数组表示未发现明显问题。"
+              },
+              "vertices": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "vrmaClips": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "VRMA 动画片段数"
+              },
+              "vrmaChannels": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "VRMA 动画通道数"
+              },
+              "vrmaDurationSeconds": {
+                "type": "number",
+                "minimum": 0,
+                "description": "VRMA 动画时长（秒）"
+              },
+              "vrmaTargetBones": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "VRMA 可驱动的 humanoid 目标骨骼数"
+              },
+              "assetKind": {
+                "type": "string",
+                "enum": [
+                  "model",
+                  "animation"
+                ],
+                "description": "资产类型：模型本体 / VRMA 动画片段"
+              }
             }
+          },
+          "distributed": {
+            "type": "boolean",
+            "description": "该文件是否随本仓分发。false 表示仅记录元数据，path 指向上游定位而非本地文件。默认 true。"
+          },
+          "notVendoredReason": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "distributed=false 时，说明未落地的原因（如上游禁止再分发）。"
           }
         }
       }
     },
-
     "previews": {
       "type": "array",
       "description": "预览图列表。至少应有一张。",
       "items": {
         "type": "object",
-        "required": ["path", "role"],
+        "required": [
+          "path",
+          "role"
+        ],
         "additionalProperties": false,
         "properties": {
-          "path": { "type": "string", "pattern": "^preview/[A-Za-z0-9._/-]+$" },
+          "path": {
+            "type": "string",
+            "pattern": "^preview/[A-Za-z0-9._/-]+$"
+          },
           "role": {
             "type": "string",
-            "enum": ["turnaround", "front", "side", "back", "detail", "screenshot", "icon", "poster"]
+            "enum": [
+              "turnaround",
+              "front",
+              "side",
+              "back",
+              "detail",
+              "screenshot",
+              "icon",
+              "poster"
+            ]
           },
           "caption": {
             "type": "object",
-            "additionalProperties": { "type": "string" }
+            "additionalProperties": {
+              "type": "string"
+            }
           }
         }
       }
     },
-
     "source": {
       "type": "object",
-      "required": ["type", "retrieved"],
+      "required": [
+        "type",
+        "retrieved"
+      ],
       "additionalProperties": false,
       "properties": {
         "type": {
           "type": "string",
-          "enum": ["upstream", "original", "derived", "mirrored"],
-          "description": "upstream=来自外部仓库；original=本仓原创；derived=由其它资产加工；mirrored=镜像同步。"
+          "enum": [
+            "upstream",
+            "original",
+            "derived",
+            "mirrored",
+            "metadata-only"
+          ],
+          "description": "upstream=来自外部仓库；original=本仓原创；derived=由其它资产加工；mirrored=镜像同步；metadata-only=仅收录元数据（上游许可禁止再分发，文件不随仓分发）。"
         },
         "repository": {
           "type": "string",
@@ -263,30 +472,75 @@
         "commit": {
           "type": "string",
           "description": "上游 commit SHA（若可获取）。"
+        },
+        "downloadUrl": {
+          "type": "string",
+          "description": "资产文件的直接下载 URL。metadata-only 资产据此引导消费端到上游获取。"
         }
       },
       "allOf": [
         {
-          "if": { "properties": { "type": { "const": "upstream" } }, "required": ["type"] },
-          "then": { "required": ["repository", "path"] }
+          "if": {
+            "properties": {
+              "type": {
+                "const": "upstream"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "repository",
+              "path"
+            ]
+          }
         }
       ]
     },
-
     "integrity": {
       "type": "object",
       "description": "完整性校验记录，用于溯源与审计。",
       "additionalProperties": false,
       "properties": {
-        "verified": { "type": "boolean" },
-        "verifiedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "verified": {
+          "type": "boolean"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
         "method": {
           "type": "string",
           "maxLength": 400,
           "description": "校验方法描述。"
         },
-        "notes": { "type": "string", "maxLength": 2000 }
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "notVendored": {
+          "type": "boolean",
+          "description": "资产本体是否未随本仓分发（上游许可限制再分发）。true 时 files[].path 不指向本地文件。"
+        },
+        "verificationLevel": {
+          "type": "string",
+          "enum": [
+            "local-byte-verified",
+            "upstream-declared"
+          ],
+          "description": "local-byte-verified=文件已在本机下载并做字节级验证（GLB 容器长度、VRM 结构解析）；upstream-declared=文件未本地验证，元数据取自上游权威清单（catalog.json / SHA256SUMS）。"
+        }
       }
+    },
+    "assetLevel": {
+      "type": "string",
+      "enum": [
+        "full",
+        "metadata-only"
+      ],
+      "description": "资产收录级别。full=文件随仓分发，可直接下载；metadata-only=仅元数据收录，消费端需自行从上游获取。"
     }
   }
 }

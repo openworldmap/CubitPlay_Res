@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "pixiv-avatarsample-a",
+  "name": "AvatarSample_A (pixiv VRoid Studio 官方示例)",
+  "displayName": {
+    "zh-CN": "AvatarSample_A · pixiv 官方示例角色",
+    "en": "AvatarSample_A (pixiv VRoid Studio official sample)",
+    "ja": "AvatarSample_A · pixiv 公式サンプル"
+  },
+  "summary": "pixiv 官方 VRoid Studio 示例角色 AvatarSample_A，VRM 0.0 格式。40,406 顶点 / 29,221 三角面，13 张贴图 / 7 材质，20 根 humanoid 骨骼、14 个表情、12 组 springBone（12 关节 / 22 碰撞器），UniGLTF 2.44.0 导出。**许可条件最宽松的一类**：允许免费使用（含商业用途）、无需署名、允许修改与再分发；仅禁止设为 CC0、无故收费再分发、搭建角色生成服务、以及暗示 pixiv 背书。上游 YUI 项目附有逐条 provenance 说明文档（AvatarSample_A.PROVENANCE.md），并原样内嵌了 VRoid Hub 许可链接。",
+  "category": "character-3d",
+  "tags": [
+    "base-model",
+    "commercial-ok",
+    "humanoid",
+    "no-attribution",
+    "pixiv",
+    "vrm",
+    "vrm0-0",
+    "vroid"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-19",
+  "license": {
+    "spdxId": "LicenseRef-Pixiv-AvatarSample-Conditions",
+    "commercialUse": true,
+    "attributionRequired": false,
+    "shareAlike": false,
+    "url": "https://vroid.pixiv.help/hc/ja/articles/4402394424089",
+    "licenseFile": "LICENSE"
+  },
+  "attribution": {
+    "required": false,
+    "noticeFile": "NOTICE.md",
+    "credits": [
+      {
+        "role": "Original model",
+        "name": "pixiv Inc. (VRoid Project)",
+        "url": "https://hub.vroid.com/en/characters/2843975675147313744/models/5644550979324015604"
+      }
+    ],
+    "attributionText": "Original model: AvatarSample_A by pixiv Inc. (VRoid Project) / redistributed via CubitPlay_Res under pixiv's AvatarSample conditions of use"
+  },
+  "files": [
+    {
+      "id": "vrm1",
+      "role": "primary",
+      "format": "vrm",
+      "formatVersion": "0.0",
+      "path": "files/avatarsample-a.vrm",
+      "size": 26781812,
+      "checksum": {
+        "algo": "sha256",
+        "value": "2a0ccd84880b03d7b65503d8b6287f7a97f3bb4fab70a5fd0a47b433c97827f5"
+      },
+      "lfs": true,
+      "technical": {
+        "triangles": 29221,
+        "meshes": 3,
+        "humanoidBones": 20,
+        "expressions": 14,
+        "springBoneGroups": 12,
+        "springJoints": 12,
+        "textures": 13,
+        "animations": 0,
+        "vertices": 40406,
+        "qualityLevel": "simplified",
+        "qualityNotes": [
+          "文件内无动画",
+          "缺 humanoid 骨骼 leftEye（简化人形，无眼球控制）"
+        ]
+      },
+      "distributed": true
+    }
+  ],
+  "previews": [],
+  "source": {
+    "type": "upstream",
+    "repository": "https://github.com/yw0nam/YUI",
+    "path": "resources/vrms/AvatarSample_A.vrm",
+    "retrieved": "2026-12-19",
+    "upstreamLicense": "LicenseRef-Pixiv-AvatarSample-Conditions"
+  },
+  "integrity": {
+    "verified": true,
+    "verifiedAt": "2026-12-19",
+    "method": "gh-proxy mirror raw.githubusercontent.com single-file download (26781812 B); GLB container length header verified against actual file size; VRM 0.0 structure parsed via tools/validate_vrm.py",
+    "notes": "许可来自上游 YUI 仓内的 resources/vrms/AvatarSample_A.PROVENANCE.md（逐条摘录 pixiv 条件与 VRoid Hub 许可链接）。⚠️ VRM 内嵌 meta 的许可字段为空 —— 授权依据是 pixiv 的示例模型条款而非文件自述，因此按 upstream-declared 等级登记。",
+    "verificationLevel": "local-byte-verified"
+  },
+  "assetLevel": "full"
+}
