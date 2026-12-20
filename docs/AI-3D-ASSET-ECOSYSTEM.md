@@ -402,3 +402,37 @@ Mate Engine 的条款属于典型的「识别得出来，但覆盖不到本仓�
 上游 YUI 的声明是「非商业免费使用 + 需署名 Shiny + 商用需单独授权」。这既不是 `NOASSERTION`（许可完全未知），也不是 MIT（可自由再分发）—— 它落在中间地带：**再分发范围未明确**。
 
 因此本仓为入库器新增了 `redistributable: false` + `redistributionBlockReason` 显式开关，用来表达这种「许可已识别但不足以入库」的状态，而不是硬塞进 `NOASSERTION` 兜底。相应地，`metadata-only` 模式下**每个文件**都要标记 `distributed: false` 与未入库原因（多文件资产此前只标记了主文件）。
+
+## 远端 LFS 实体校验（2026-12-20）
+
+`git lfs pull` 与 GitHub LFS batch 端点在本机极慢/超时；改用 LFS 的 CDN 通道
+`media.githubusercontent.com/media/<owner>/<repo>/<branch>/<path>` 直接取实体，
+下载后计算 SHA-256 与本地比对。
+
+```bash
+python3 tools/verify_remote_lfs.py --repo openworldmap/CubitPlay_Res \
+    --branch main --workers 5 --json-out /tmp/lfs_remote_verify.json
+```
+
+**结果：9 / 9 全部通过，合计 110,022,776 字节**
+
+| 文件 | 远端字节 |
+|---|---|
+| `assets/codex-pet-3d-cyber-cat/files/cyber-cat.glb` | 694,524 |
+| `assets/deepseek-chan/files/deepseek-chan-blend1.blend` | 26,536,472 |
+| `assets/deepseek-chan/files/deepseek-chan-vrm1.vrm` | 33,616,628 |
+| `assets/deepseek-chan/preview/preview-01.png` | 959,356 |
+| `assets/kurocat-naiwa-3d/files/naiwa.glb` | 509,852 |
+| `assets/pixiv-avatarsample-a-landing/files/avatarsample-a-landing.vrm` | 9,684,112 |
+| `assets/pixiv-avatarsample-a/files/avatarsample-a.vrm` | 26,781,812 |
+| `assets/pixiv-vrm1-constraint-twist-sample/files/vrm1-constraint-twist-sample.vrm` | 10,776,032 |
+| `assets/quaternius-robot-expressive/files/robot-expressive.glb` | 463,988 |
+
+### 两个坑
+
+1. **串行下载不可行** —— 本机到 GitHub 带宽约 350 KB/s，单个 694 KB 文件都能耗尽
+   900s 超时。必须线程池并发（4~5 路）。
+2. **Range 续传不能叠加 `curl -C -`** —— 服务端在收到 `Range` 时返回 `206`，
+   但叠加 `-C -` 后 curl 会以 33/36 报错并**覆盖**已下载的 `.part`，
+   导致文件反复从头下载。正确做法：只用 `Range` 头 + 写 `.seg` 分片，
+   **读到 `206` 才追加，`200` 必须覆盖**。
