@@ -66,6 +66,9 @@ python3 tools/prompt_lib.py render fable-52-handpainted-art-history-speedrun --o
 
 # 校验
 python3 tools/prompt_lib.py verify
+
+# 打包交付（归档内实跑验证，输出 SHA-256）
+python3 tools/bundle_prompts.py --out /path/to/cubitplay_prompts.tar.gz
 ```
 
 详见 [docs/PROMPT-LIBRARY.md](docs/PROMPT-LIBRARY.md)。
@@ -181,6 +184,7 @@ CubitPlay_Res/
 │   ├── booth_search.py            # Booth 多语种检索
 │   ├── gh_mirror_fetch.py         # raw 镜像探测
 │   ├── prompt_lib.py              # 提示词库：加载 / 检索 / 渲染 / 校验
+│   ├── bundle_prompts.py          # 提示词库交付归档器（归档内实跑验证 + SHA-256）
 │   ├── test_prompts.py            # 提示词库测试（含 14 项变异测试）
 │   ├── web_search.py              # 多通道网页搜索（Bing/掘金/360/头条/B站）
 │   ├── web_fetch.py               # 网页正文 / 链接 / 图片结构化抓取

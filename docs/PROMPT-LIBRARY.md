@@ -254,7 +254,31 @@ hits = search(tag="astra", granularity="full-scene")
 
 ---
 
-## 9. 许可与引用
+## 9. 打包与交付
+
+```bash
+python3 tools/bundle_prompts.py --out /home/ubuntu/Projects/_bundles/cubitplay_prompts.tar.gz
+```
+
+打包器会在归档副本内**实跑**一轮完整验证（verify / 测试 / 语法 / JSON lint / 渲染冒烟），
+把结果写进 `VERIFICATION-REPORT.json`，并打印 SHA-256。任一项失败即中止打包。
+
+实测产出：
+
+| 项 | 值 |
+|---|---|
+| 文件数 | 50 |
+| 字节数 | 187,074 |
+| SHA-256 | `c063d1726ee79bfd19c53c62bd84b88ac98c61b9969bc75eb5bad89fa6813cea` |
+| 归档内验证 | 5 / 5 通过 |
+
+归档是**确定性**的：文件按路径排序、`mtime` 归零、`uid/gid` 归零，
+所以同样内容重复打包得到同样的字节流（gzip 头仍可能带时间戳，
+需要严格可复现时用 `gzip -n`）。
+
+---
+
+## 10. 许可与引用
 
 - 本库收录的是**第三方公开提示词**，`sourceText` 原样保留，版权归原作者。
 - 每条条目都记录了作者 / 站点、URL、可见性与取得方式，便于回溯与致谢。
