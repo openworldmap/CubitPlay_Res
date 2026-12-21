@@ -134,7 +134,8 @@ print(r['ok'], r['errors'], r['warnings'])
 > 📄 **想了解 Live2D（Cubism 2D）资产怎么管？** 见
 > [`docs/LIVE2D-ASSETS.md`](docs/LIVE2D-ASSETS.md)
 > —— 为什么 Live2D 需要独立子系统、三种清单形态的坑、引用闭合与孤儿判定。
-> 候选台账见 [`live2d_candidates.json`](live2d_candidates.json)（含被否决候选与通道可达性）。
+> 候选台账见 [`live2d_candidates.json`](live2d_candidates.json)
+> （含 AI 品牌覆盖矩阵、被否决候选与 12 条通道可达性实测）。
 
 
 完整清单见 [`catalog/index.json`](catalog/index.json)（**生成物**，勿手改）。

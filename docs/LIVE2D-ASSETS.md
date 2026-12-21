@@ -316,7 +316,30 @@ Live2D 的断言很容易写成**恒真**。两个真实例子：
 
 ---
 
-## 十一、相关
+## 十一、AI 品牌 Live2D 覆盖情况
+
+本轮调研的核心诉求是「大肥鱼 / Claude / Codex 等 AI avatar 的 Live2D 模型」。
+实测结论：
+
+| 品牌 | Cubism 形态 | LangCore 形态 | 说明 |
+|---|:---:|:---:|---|
+| **DeepSeek / 大肥鱼** | ✅ | ✅ | 两个 Cubism 资产已入库（1 full + 1 metadata-only）+ 1 个 Q 版 LangCore 包 |
+| **Claude** | ❌ | ✅ | 仅有 LangCore 拆层包（许可草案） |
+| **Gemini** | ❌ | ✅ | 同上 |
+| **Grok** | ⚠️ | ✅ | Cubism 模型存在但许可为 NC-ND 草案；LangCore 同 |
+| **Codex** | ❌ | ❌ | 仅 3D 形态已入库 |
+| **Qwen / 千问** | ❌ | ✅ | 仅有 LangCore 包 |
+| **长期娘** | ❌ | ✅ | 仅有 LangCore 包 |
+
+**结论**：可再分发的 Cubism 资源目前只有 DeepSeek 系的两个；Claude / Gemini /
+Grok / Qwen 的 Live2D 资源**全部**是 LangCore 拆层格式，且许可统一为
+**CC BY-NC-ND 4.0 草案（待权利人确认）** —— 既不是 Cubism，也不能 full 入库。
+
+完整候选清单与通道可达性见 [`live2d_candidates.json`](../live2d_candidates.json)。
+
+---
+
+## 十二、相关
 
 - [贡献指南](../CONTRIBUTING.md#加一个-live2d-模型cubism-2d)
 - [资产目录约定](ASSET-CONVENTION.md)

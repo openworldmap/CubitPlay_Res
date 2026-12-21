@@ -6,7 +6,8 @@
     "两者共用同一套 manifest 契约与校验器，但解析、许可判定与完整性判据各自独立实现。",
     "本台账同时记录**被否决**的候选与理由 —— 负面证据与正面证据同等重要，",
     "避免下次重复走同一条死路。",
-    "格式约定：status=ingested 已入库 / status=selected 待入库 / status=rejected 已否决。"
+    "格式约定：status=ingested 已入库 / status=selected 待入库 / status=rejected 已否决。",
+    "格式说明：Live2D 子系统当前只覆盖 **Cubism 格式**（.model3.json / .moc3）。LangCore character pack 是另一种容器（pack.json + rig.json + PNG 图层），需要独立解析分支 —— 本仓暂按候选记录，未入库。"
   ],
   "channels": [
     {
@@ -220,14 +221,41 @@
     },
     {
       "slug": "dafeiyu-q-langcore",
-      "name": "大肥鱼 Q 版 LangCore Live2D 角色包",
+      "name": "大肥鱼 Q 版 + Claude/Gemini/Grok/长期娘/千问 LangCore 角色包",
       "format": "langcore",
       "status": "selected",
       "assetLevel": "",
       "repository": "https://github.com/guxixi278/dafeiyu-q-live2d",
-      "why": "含 claude / grok / gemini / longniang / qianwen / dafeiyu-q 六个角色包，是本次调研中唯一同时覆盖多个 AI 品牌与「大肥鱼」的仓库。",
-      "blocker": "**不是 Cubism 格式** —— 是 LangCore character pack 容器，不能套用 Cubism 校验器。需要另一套格式扩展（LangCore manifest + 内嵌模型格式识别）才能收录。",
-      "nextStep": "新增 format=langcore 的解析分支，或降级为 metadata-only 收录"
+      "why": "**本次调研中唯一同时覆盖多个 AI 品牌与「大肥鱼」的 Live2D 资源**。仓库含 6 个角色包：claude / dafeiyu-q / gemini / grok / longniang / qianwen。其中 claude 与 dafeiyu-q 直接命中用户诉求。",
+      "blocker": "**不是 Cubism 格式** —— 是 LangCore character pack 容器（pack.json schema 1 + rig.json schema 2 + 31 个 PNG 部件图层），不能套用 Cubism 校验器。且 6 个角色的 LICENSE.md 全部为 **CC BY-NC-ND 4.0 草案，待权利人确认** —— NC-ND 禁止演绎，等于禁止再分发改版。",
+      "nextStep": "新增 format=langcore 的解析分支（pack.json + rig.json + parts/ 图层校验），或降级为 metadata-only 收录",
+      "structure": {
+        "format": "langcore",
+        "packSchema": 1,
+        "rigSchema": 2,
+        "rigVersion": "3.0.0",
+        "canvas": "1152x1536",
+        "characters": [
+          "claude",
+          "dafeiyu-q",
+          "gemini",
+          "grok",
+          "longniang",
+          "qianwen"
+        ],
+        "partsPerCharacter": 31,
+        "partsFormat": "PNG 真透明图层"
+      },
+      "license": {
+        "spdxId": "CC-BY-NC-ND-4.0",
+        "commercialUse": false,
+        "attributionRequired": true,
+        "shareAlike": false,
+        "status": "草案，待权利人确认",
+        "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      },
+      "verifyMethod": "codeload tarball 下载 + tar 容错提取（仓库 >30MB，完整包仍在下载中）；逐角色读取 LICENSE.md 与 pack.json 核验",
+      "verifyNotes": "6 个角色的 LICENSE.md 均为同一份 824-1123B 文本：「状态：草案。发布前须经角色权利人确认后生效。」+ CC BY-NC-ND 4.0。pack.json 内 license 字段亦为 \"CC-BY-NC-ND-4.0\"。"
     },
     {
       "slug": "grok-langcore",
@@ -280,6 +308,74 @@
       "reason": "上游 README 明确「禁止擅自重新分发模型文件」。**已按 metadata-only 收录**，不落地任何模型文件。",
       "usable": true,
       "level": "metadata-only"
+    },
+    {
+      "target": "guxixi278/dafeiyu-q-live2d 的 6 个 LangCore 角色包本体",
+      "reason": "许可为 CC BY-NC-ND 4.0 且明确「草案，待权利人确认」；ND（禁止演绎）意味着不得改作后再分发。",
+      "usable": false,
+      "level": "metadata-only"
+    }
+  ],
+  "brandCoverage": [
+    {
+      "brand": "DeepSeek / 大肥鱼",
+      "cubism": true,
+      "assets": [
+        "deepseek-chan-live2d（metadata-only，官方配布 Cubism 3）",
+        "dsh-whale-girl-live2d（full，CC BY-NC-SA 4.0 Cubism 3）"
+      ],
+      "langcore": [
+        "dafeiyu-q 角色包（Q 版拆层，许可草案）"
+      ]
+    },
+    {
+      "brand": "Claude",
+      "cubism": false,
+      "assets": [],
+      "langcore": [
+        "claude 角色包（许可草案）"
+      ]
+    },
+    {
+      "brand": "Gemini",
+      "cubism": false,
+      "assets": [],
+      "langcore": [
+        "gemini 角色包（许可草案）"
+      ]
+    },
+    {
+      "brand": "Grok",
+      "cubism": false,
+      "assets": [],
+      "langcore": [
+        "grok 角色包（许可草案）"
+      ],
+      "note": "另有 guxixi278/grok-live2d 的 Cubism 3 Grok 模型，但许可同为 CC BY-NC-ND 草案"
+    },
+    {
+      "brand": "Codex",
+      "cubism": false,
+      "assets": [
+        "（3D 形态已入库：codex-pet-3d-cyber-cat）"
+      ],
+      "langcore": []
+    },
+    {
+      "brand": "Qwen / 千问",
+      "cubism": false,
+      "assets": [],
+      "langcore": [
+        "qianwen 角色包（许可草案）"
+      ]
+    },
+    {
+      "brand": "长期娘",
+      "cubism": false,
+      "assets": [],
+      "langcore": [
+        "longniang 角色包（许可草案）"
+      ]
     }
   ]
 }
