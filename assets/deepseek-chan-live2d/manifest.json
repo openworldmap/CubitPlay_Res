@@ -1,0 +1,803 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "deepseek-chan-live2d",
+  "name": "大肥鱼 Live2D（DeepSeek-chan）",
+  "displayName": {
+    "zh": "大肥鱼 Live2D",
+    "en": "DeepSeek-chan Live2D"
+  },
+  "summary": "「大肥鱼」免费配布的 Live2D（Cubism 3）模型。\n\n上游 README 明确「禁止擅自重新分发模型文件」，因此本资产仅以 metadata-only 形式收录：登记结构、统计与来源证据，**不落地任何模型文件**。",
+  "category": "character-2d-live2d",
+  "tags": [
+    "live2d",
+    "cubism3",
+    "deepseek",
+    "dafeiyu",
+    "character",
+    "vts",
+    "metadata-only"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-21",
+  "license": {
+    "spdxId": "LicenseRef-Proprietary-NoRedistribution",
+    "commercialUse": false,
+    "attributionRequired": true,
+    "shareAlike": false,
+    "url": "https://github.com/YJackie-Li/DeepSeek-chan",
+    "licenseFile": "LICENSE"
+  },
+  "attribution": {
+    "required": true,
+    "noticeFile": "NOTICE.md",
+    "credits": [
+      {
+        "role": "原画及拆分 (Original artwork & split)",
+        "name": "神宫凉子",
+        "url": "https://www.bilibili.com/"
+      },
+      {
+        "role": "Live2D 建模 (Live2D modeling)",
+        "name": "霓虹猫_NeonNeko",
+        "url": "https://www.bilibili.com/"
+      }
+    ],
+    "attributionText": "Original artwork & split by 神宫凉子 / Live2D modeling by 霓虹猫_NeonNeko / Model published free by 神宫凉子"
+  },
+  "files": [
+    {
+      "id": "AdvancedARKitSettings.vbridger",
+      "role": "supplementary",
+      "format": "other",
+      "path": "files/AdvancedARKitSettings.vbridger",
+      "size": 18664,
+      "checksum": {
+        "algo": "md5",
+        "value": "da31def554ed0997b56f0f160a043758"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Animation__IDLE.motion3.json",
+      "role": "animation",
+      "format": "motion3json",
+      "path": "files/Animation/IDLE.motion3.json",
+      "size": 35673,
+      "checksum": {
+        "algo": "md5",
+        "value": "c7d6b010ae9e89682449eecca36c912e"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Animation__举手切默认手.motion3.json",
+      "role": "animation",
+      "format": "motion3json",
+      "path": "files/Animation/举手切默认手.motion3.json",
+      "size": 1668,
+      "checksum": {
+        "algo": "md5",
+        "value": "8df10b9399e947497e80a6b1c19a5e72"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Animation__狗尾草切回默认手.motion3.json",
+      "role": "animation",
+      "format": "motion3json",
+      "path": "files/Animation/狗尾草切回默认手.motion3.json",
+      "size": 2183,
+      "checksum": {
+        "algo": "md5",
+        "value": "152337de5a84348957672b7e92bb1dbb"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Animation__狗尾草切换出来.motion3.json",
+      "role": "animation",
+      "format": "motion3json",
+      "path": "files/Animation/狗尾草切换出来.motion3.json",
+      "size": 2479,
+      "checksum": {
+        "algo": "md5",
+        "value": "0deb40b4ee221e3754b3b7c48f407a52"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Animation__竖手指切出来动画.motion3.json",
+      "role": "animation",
+      "format": "motion3json",
+      "path": "files/Animation/竖手指切出来动画.motion3.json",
+      "size": 2601,
+      "checksum": {
+        "algo": "md5",
+        "value": "4320a27e111deefe3d5ace1eef6d4cc0"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Animation__竖手指切回默认.motion3.json",
+      "role": "animation",
+      "format": "motion3json",
+      "path": "files/Animation/竖手指切回默认.motion3.json",
+      "size": 2257,
+      "checksum": {
+        "algo": "md5",
+        "value": "a6f964d476e9e38be25e2b19639808df"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Animation__脱捕.motion3.json",
+      "role": "animation",
+      "format": "motion3json",
+      "path": "files/Animation/脱捕.motion3.json",
+      "size": 17616,
+      "checksum": {
+        "algo": "md5",
+        "value": "2d04ecd42b251490595375844e159229"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Animation__默认手切举手.motion3.json",
+      "role": "animation",
+      "format": "motion3json",
+      "path": "files/Animation/默认手切举手.motion3.json",
+      "size": 1881,
+      "checksum": {
+        "algo": "md5",
+        "value": "418510815fda558df60290634535718a"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__体型1.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/体型1.exp3.json",
+      "size": 225,
+      "checksum": {
+        "algo": "md5",
+        "value": "55d5e2519674fa73b02cf78e7a0a51c5"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__体型2.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/体型2.exp3.json",
+      "size": 210,
+      "checksum": {
+        "algo": "md5",
+        "value": "602c591148eb2af832f78cd394f09385"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__兔牙.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/兔牙.exp3.json",
+      "size": 206,
+      "checksum": {
+        "algo": "md5",
+        "value": "f039a365622d7e3ab58d345c648649eb"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__前倾.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/前倾.exp3.json",
+      "size": 213,
+      "checksum": {
+        "algo": "md5",
+        "value": "84c98160b3b1b97ab3f8718647ddab76"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__加载.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/加载.exp3.json",
+      "size": 206,
+      "checksum": {
+        "algo": "md5",
+        "value": "746798e27b4a86dfd5c91587103773df"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__单片眼镜.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/单片眼镜.exp3.json",
+      "size": 207,
+      "checksum": {
+        "algo": "md5",
+        "value": "a56be129ca5481b91462ff85f7f156d1"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__圈圈眼.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/圈圈眼.exp3.json",
+      "size": 506,
+      "checksum": {
+        "algo": "md5",
+        "value": "88a676662f92ada7525951a073dbbc61"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__尾巴开关.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/尾巴开关.exp3.json",
+      "size": 211,
+      "checksum": {
+        "algo": "md5",
+        "value": "9ffe409005486d68375a63a6f100f48e"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__屑屑眼.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/屑屑眼.exp3.json",
+      "size": 406,
+      "checksum": {
+        "algo": "md5",
+        "value": "81434ffa74cb3992f80e2b3ed61628cc"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__流冷汗.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/流冷汗.exp3.json",
+      "size": 207,
+      "checksum": {
+        "algo": "md5",
+        "value": "d738ceef727ec3503eccd802930c3130"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__流泪.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/流泪.exp3.json",
+      "size": 206,
+      "checksum": {
+        "algo": "md5",
+        "value": "ff9d9336bd94673577ee7014f6f56603"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__爱心眼.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/爱心眼.exp3.json",
+      "size": 206,
+      "checksum": {
+        "algo": "md5",
+        "value": "627103443da866598fccf0ccfdb8da9c"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__竖食指关.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/竖食指关.exp3.json",
+      "size": 211,
+      "checksum": {
+        "algo": "md5",
+        "value": "15d3171a8e9f42ab74ebd88bdbc02471"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__竖食指开.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/竖食指开.exp3.json",
+      "size": 316,
+      "checksum": {
+        "algo": "md5",
+        "value": "ca9ca471870586060abd008486ffc866"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__胸口衣服.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/胸口衣服.exp3.json",
+      "size": 210,
+      "checksum": {
+        "algo": "md5",
+        "value": "3302ad02dbc1ad081c7bb8ec6b2d322b"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__脱鞋.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/脱鞋.exp3.json",
+      "size": 210,
+      "checksum": {
+        "algo": "md5",
+        "value": "c7b909608b5a5a98fdbb71a2014c2a23"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__脸红.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/脸红.exp3.json",
+      "size": 206,
+      "checksum": {
+        "algo": "md5",
+        "value": "651fe843e990eddd9d17d42d21a3535d"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__裙子切换.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/裙子切换.exp3.json",
+      "size": 211,
+      "checksum": {
+        "algo": "md5",
+        "value": "580cc0177c8c534c30208944e624b0a5"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__钢盆.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/钢盆.exp3.json",
+      "size": 207,
+      "checksum": {
+        "algo": "md5",
+        "value": "74feb60f3cd7e1f10b4403f7936901e3"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__黑框眼镜.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/黑框眼镜.exp3.json",
+      "size": 207,
+      "checksum": {
+        "algo": "md5",
+        "value": "b437ed4126e6ade159c6b5d14be9c550"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__黑脸.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/黑脸.exp3.json",
+      "size": 206,
+      "checksum": {
+        "algo": "md5",
+        "value": "c987fe9542ccb5bba53ccf2b42e22833"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__默认体型.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/默认体型.exp3.json",
+      "size": 210,
+      "checksum": {
+        "algo": "md5",
+        "value": "3a1ea5f4a1db25ed476f56efb7c2bd45"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "Exp3__＞＜.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/Exp3/＞＜.exp3.json",
+      "size": 506,
+      "checksum": {
+        "algo": "md5",
+        "value": "9542b4e8006aa25bb610ad12a71ec991"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "README.md",
+      "role": "supplementary",
+      "format": "other",
+      "path": "files/README.md",
+      "size": 4773,
+      "checksum": {
+        "algo": "md5",
+        "value": "29444547a4b58e693a455e2b8471d2c6"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "items_pinned_to_model.json",
+      "role": "supplementary",
+      "format": "other",
+      "path": "files/items_pinned_to_model.json",
+      "size": 454,
+      "checksum": {
+        "algo": "md5",
+        "value": "79418a99eb9c4d3cb6e83762e2a5fb62"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "大肥鱼.4096__texture_00.png",
+      "role": "texture",
+      "format": "png",
+      "path": "files/大肥鱼.4096/texture_00.png",
+      "size": 10462576,
+      "checksum": {
+        "algo": "md5",
+        "value": "12b72e9fcf04a8f31f566ae01b20963c"
+      },
+      "lfs": true,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "大肥鱼.4096__texture_01.png",
+      "role": "texture",
+      "format": "png",
+      "path": "files/大肥鱼.4096/texture_01.png",
+      "size": 13210527,
+      "checksum": {
+        "algo": "md5",
+        "value": "c9692bb0ba56dfa087031f1ac5038ab5"
+      },
+      "lfs": true,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "大肥鱼.4096__texture_02.png",
+      "role": "texture",
+      "format": "png",
+      "path": "files/大肥鱼.4096/texture_02.png",
+      "size": 2264052,
+      "checksum": {
+        "algo": "md5",
+        "value": "9a276911a73d3457575099fcda3312aa"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "大肥鱼.4096__texture_03.png",
+      "role": "texture",
+      "format": "png",
+      "path": "files/大肥鱼.4096/texture_03.png",
+      "size": 18625369,
+      "checksum": {
+        "algo": "md5",
+        "value": "de7daeed6ad7e996d4196ca4f16557ea"
+      },
+      "lfs": true,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "大肥鱼.4096__texture_04.png",
+      "role": "texture",
+      "format": "png",
+      "path": "files/大肥鱼.4096/texture_04.png",
+      "size": 1148818,
+      "checksum": {
+        "algo": "md5",
+        "value": "fba56f6a92a68580d756321f565d3879"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "大肥鱼.cdi3.json",
+      "role": "supplementary",
+      "format": "cdi3json",
+      "path": "files/大肥鱼.cdi3.json",
+      "size": 53272,
+      "checksum": {
+        "algo": "md5",
+        "value": "07cd2b6da5fdb73b3b091d2e59cd83d6"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "大肥鱼.moc3",
+      "role": "primary",
+      "format": "moc3",
+      "path": "files/大肥鱼.moc3",
+      "size": 16498560,
+      "checksum": {
+        "algo": "md5",
+        "value": "5b21deaea5d94b9878356d7804b57027"
+      },
+      "lfs": true,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "大肥鱼.model3.json",
+      "role": "model",
+      "format": "model3json",
+      "path": "files/大肥鱼.model3.json",
+      "size": 550,
+      "checksum": {
+        "algo": "md5",
+        "value": "566211263fdf2b7b06c385574e3b17c6"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。",
+      "technical": {
+        "cubismGeneration": 3,
+        "cubismVersion": "3",
+        "mocCount": 1,
+        "motions": 2,
+        "motionSlots": 2,
+        "expressions": 21,
+        "physicsSettings": 1,
+        "userData": 1,
+        "parameters": 0,
+        "textures": 5,
+        "referencedFiles": 31,
+        "missingReferences": 0,
+        "orphanFiles": 4,
+        "assetKind": "model",
+        "qualityLevel": "production",
+        "qualityNotes": []
+      }
+    },
+    {
+      "id": "大肥鱼.physics3.json",
+      "role": "supplementary",
+      "format": "physics3json",
+      "path": "files/大肥鱼.physics3.json",
+      "size": 217421,
+      "checksum": {
+        "algo": "md5",
+        "value": "43237197cb5c9aef58085ff9dc5d2393"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "大肥鱼.png",
+      "role": "texture",
+      "format": "png",
+      "path": "files/大肥鱼.png",
+      "size": 682204,
+      "checksum": {
+        "algo": "md5",
+        "value": "42fd0e7ff3098eef1add1e0bed252eb2"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    },
+    {
+      "id": "大肥鱼.vtube.json",
+      "role": "supplementary",
+      "format": "vtubejson",
+      "path": "files/大肥鱼.vtube.json",
+      "size": 142608,
+      "checksum": {
+        "algo": "md5",
+        "value": "9b31e5eb0317f8b8133c736e18e73fcb"
+      },
+      "lfs": false,
+      "distributed": false,
+      "notVendoredReason": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录。"
+    }
+  ],
+  "previews": [],
+  "source": {
+    "type": "metadata-only",
+    "repository": "https://github.com/YJackie-Li/DeepSeek-chan",
+    "path": "(repo root)",
+    "retrieved": "2026-12-21",
+    "upstreamLicense": "LicenseRef-Proprietary-NoRedistribution",
+    "commit": "HEAD",
+    "downloadUrl": "https://codeload.github.com/YJackie-Li/DeepSeek-chan/tar.gz/HEAD"
+  },
+  "integrity": {
+    "verified": false,
+    "method": "codeload tarball 全量下载 + 逐文件字节校验；Live2D 解析器验证引用图闭合（31 引用 / 0 缺失）、moc3 魔数 MOC3 v5、动作 2 组（登记）、表情 21 个（登记）",
+    "notes": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录，files/ 为空。结构数据来自本地逐字节校验的完整包。",
+    "notVendored": true,
+    "verificationLevel": "upstream-declared"
+  },
+  "assetLevel": "metadata-only",
+  "live2d": {
+    "mainFile": "大肥鱼.model3.json",
+    "cubismGeneration": 3,
+    "cubismVersion": "3",
+    "mocFile": "大肥鱼.moc3",
+    "textures": [
+      "大肥鱼.4096/texture_00.png",
+      "大肥鱼.4096/texture_01.png",
+      "大肥鱼.4096/texture_02.png",
+      "大肥鱼.4096/texture_03.png",
+      "大肥鱼.4096/texture_04.png"
+    ],
+    "motionFiles": [
+      "Animation/IDLE.motion3.json",
+      "Animation/脱捕.motion3.json"
+    ],
+    "expressionFiles": [
+      "Exp3/体型1.exp3.json",
+      "Exp3/体型2.exp3.json",
+      "Exp3/兔牙.exp3.json",
+      "Exp3/前倾.exp3.json",
+      "Exp3/加载.exp3.json",
+      "Exp3/单片眼镜.exp3.json",
+      "Exp3/圈圈眼.exp3.json",
+      "Exp3/尾巴开关.exp3.json",
+      "Exp3/屑屑眼.exp3.json",
+      "Exp3/流冷汗.exp3.json",
+      "Exp3/流泪.exp3.json",
+      "Exp3/爱心眼.exp3.json",
+      "Exp3/胸口衣服.exp3.json",
+      "Exp3/脱鞋.exp3.json",
+      "Exp3/脸红.exp3.json",
+      "Exp3/裙子切换.exp3.json",
+      "Exp3/钢盆.exp3.json",
+      "Exp3/黑框眼镜.exp3.json",
+      "Exp3/黑脸.exp3.json",
+      "Exp3/默认体型.exp3.json",
+      "Exp3/＞＜.exp3.json"
+    ],
+    "physicsFiles": [
+      "大肥鱼.physics3.json"
+    ],
+    "userDataFiles": [
+      "大肥鱼.cdi3.json"
+    ],
+    "referencedFiles": [
+      "大肥鱼.moc3",
+      "大肥鱼.physics3.json",
+      "大肥鱼.cdi3.json",
+      "大肥鱼.4096/texture_00.png",
+      "大肥鱼.4096/texture_01.png",
+      "大肥鱼.4096/texture_02.png",
+      "大肥鱼.4096/texture_03.png",
+      "大肥鱼.4096/texture_04.png",
+      "Animation/IDLE.motion3.json",
+      "Animation/脱捕.motion3.json",
+      "Exp3/兔牙.exp3.json",
+      "Exp3/加载.exp3.json",
+      "Exp3/单片眼镜.exp3.json",
+      "Exp3/圈圈眼.exp3.json",
+      "Exp3/屑屑眼.exp3.json",
+      "Exp3/流泪.exp3.json",
+      "Exp3/爱心眼.exp3.json",
+      "Exp3/脱鞋.exp3.json",
+      "Exp3/脸红.exp3.json",
+      "Exp3/钢盆.exp3.json",
+      "Exp3/裙子切换.exp3.json",
+      "Exp3/黑框眼镜.exp3.json",
+      "Exp3/黑脸.exp3.json",
+      "Exp3/＞＜.exp3.json",
+      "Exp3/体型1.exp3.json",
+      "Exp3/体型2.exp3.json",
+      "Exp3/默认体型.exp3.json",
+      "Exp3/前倾.exp3.json",
+      "Exp3/尾巴开关.exp3.json",
+      "Exp3/流冷汗.exp3.json",
+      "Exp3/胸口衣服.exp3.json"
+    ],
+    "missingReferences": [],
+    "orphanFiles": [
+      "AdvancedARKitSettings.vbridger",
+      "README.md",
+      "items_pinned_to_model.json",
+      "大肥鱼.png"
+    ],
+    "integrity": "upstream-declared",
+    "parserVersion": "1.0.0"
+  }
+}

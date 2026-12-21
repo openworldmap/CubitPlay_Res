@@ -1,0 +1,1020 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "dsh-whale-girl-live2d",
+  "name": "鲸鱼娘 Live2D（DSH 桌宠）",
+  "displayName": {
+    "zh": "鲸鱼娘 Live2D",
+    "en": "Whale Girl Live2D"
+  },
+  "summary": "DeepSeek 鲸鱼娘「溟月」形象的 Live2D 桌宠模型（Cubism 3）。\n\n完整模型包：1 个 moc + 2 张纹理 + 8 组动作 + 44 个表情 + 物理设置 + 用户数据（cdi3）。\n角色形象链为 上善无形 → ZipZipPipe → 氵六青，与本仓既有的 3D 版 deepseek-chan 同源。",
+  "category": "character-2d-live2d",
+  "tags": [
+    "live2d",
+    "cubism3",
+    "deepseek",
+    "whale-girl",
+    "character",
+    "vts"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-12-21",
+  "license": {
+    "spdxId": "CC-BY-NC-SA-4.0",
+    "commercialUse": false,
+    "attributionRequired": true,
+    "shareAlike": true,
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans",
+    "licenseFile": "LICENSE"
+  },
+  "attribution": {
+    "required": true,
+    "noticeFile": "NOTICE.md",
+    "credits": [
+      {
+        "role": "Original character 溟月 (Mingyue)",
+        "name": "上善无形",
+        "url": "https://space.bilibili.com/4456176"
+      },
+      {
+        "role": "Maid whale-girl redesign",
+        "name": "ZipZipPipe",
+        "url": "https://space.bilibili.com/4168597"
+      },
+      {
+        "role": "Live2D model (rig / motion / expression)",
+        "name": "氵六青",
+        "url": "https://space.bilibili.com/11272072"
+      },
+      {
+        "role": "Plugin integration (code)",
+        "name": "Andersen216",
+        "url": "https://github.com/Andersen216"
+      }
+    ],
+    "attributionText": "Original character 溟月 (Mingyue) by 上善无形 / Maid whale-girl redesign by ZipZipPipe / Live2D model by 氵六青 / Licensed under CC BY-NC-SA 4.0"
+  },
+  "files": [
+    {
+      "id": "c_0120.2048__texture_00.png",
+      "role": "texture",
+      "format": "png",
+      "path": "files/c_0120.2048/texture_00.png",
+      "size": 1768051,
+      "checksum": {
+        "algo": "md5",
+        "value": "a156ed546a8894560afad39be8823e43"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "c_0120.2048__texture_01.png",
+      "role": "texture",
+      "format": "png",
+      "path": "files/c_0120.2048/texture_01.png",
+      "size": 90177,
+      "checksum": {
+        "algo": "md5",
+        "value": "ede0dded6cd71aa7300f9c4e0bc9818c"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "c_0120.cdi3.json",
+      "role": "supplementary",
+      "format": "cdi3json",
+      "path": "files/c_0120.cdi3.json",
+      "size": 28364,
+      "checksum": {
+        "algo": "md5",
+        "value": "a3f2320a1702f8a789af896445d16e5e"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "c_0120.moc3",
+      "role": "primary",
+      "format": "moc3",
+      "path": "files/c_0120.moc3",
+      "size": 2119552,
+      "checksum": {
+        "algo": "md5",
+        "value": "0d06626a591eec11c413b76ce6f98c95"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "c_0120.model3.json",
+      "role": "model",
+      "format": "model3json",
+      "path": "files/c_0120.model3.json",
+      "size": 2526,
+      "checksum": {
+        "algo": "md5",
+        "value": "aaf052de469eb93292524a94bba15ea6"
+      },
+      "lfs": false,
+      "distributed": true,
+      "technical": {
+        "cubismGeneration": 3,
+        "cubismVersion": "3",
+        "mocCount": 1,
+        "motions": 8,
+        "motionSlots": 8,
+        "expressions": 44,
+        "physicsSettings": 1,
+        "userData": 1,
+        "parameters": 0,
+        "textures": 2,
+        "referencedFiles": 57,
+        "missingReferences": 0,
+        "orphanFiles": 1,
+        "assetKind": "model",
+        "qualityLevel": "production",
+        "qualityNotes": []
+      }
+    },
+    {
+      "id": "c_0120.physics3.json",
+      "role": "supplementary",
+      "format": "physics3json",
+      "path": "files/c_0120.physics3.json",
+      "size": 38775,
+      "checksum": {
+        "algo": "md5",
+        "value": "0edde53aa426f8330aa8241d77a434a1"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__love.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/love.exp3.json",
+      "size": 161,
+      "checksum": {
+        "algo": "md5",
+        "value": "2a3be10988ec725d9043cae402af498c"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__兔兔贴纸.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/兔兔贴纸.exp3.json",
+      "size": 169,
+      "checksum": {
+        "algo": "md5",
+        "value": "1121041dee80d5791069d9c30ccda186"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__单边马尾.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/单边马尾.exp3.json",
+      "size": 205,
+      "checksum": {
+        "algo": "md5",
+        "value": "42d23296361a62ee456353b554fb5da5"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__双手比耶.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/双手比耶.exp3.json",
+      "size": 163,
+      "checksum": {
+        "algo": "md5",
+        "value": "6c3ae5c8c4687210286bd1a6ea1afcff"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__吐舌.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/吐舌.exp3.json",
+      "size": 576,
+      "checksum": {
+        "algo": "md5",
+        "value": "4cf19c3191d2cae20cef26a48ec3c7f7"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__吐魂.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/吐魂.exp3.json",
+      "size": 169,
+      "checksum": {
+        "algo": "md5",
+        "value": "4f764aa0fb1eedfb34465d4f38159453"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__呆呆眼.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/呆呆眼.exp3.json",
+      "size": 169,
+      "checksum": {
+        "algo": "md5",
+        "value": "fb77bdc467cc2402986d579e3a7c18d3"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__哭.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/哭.exp3.json",
+      "size": 1293,
+      "checksum": {
+        "algo": "md5",
+        "value": "046c628b65f46fdaf8d3d729cf991e90"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__喵喵手~喵~动画.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/喵喵手~喵~动画.exp3.json",
+      "size": 380,
+      "checksum": {
+        "algo": "md5",
+        "value": "ca4475c78d8d5f475a1c7e2657fa2220"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__圆眼镜.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/圆眼镜.exp3.json",
+      "size": 169,
+      "checksum": {
+        "algo": "md5",
+        "value": "03a24389c20b838c1acb9dcfb68389c3"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__墨镜.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/墨镜.exp3.json",
+      "size": 389,
+      "checksum": {
+        "algo": "md5",
+        "value": "c18ce7abb23ab435ccdbc094d93e5f76"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__头箍.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/头箍.exp3.json",
+      "size": 214,
+      "checksum": {
+        "algo": "md5",
+        "value": "53d95cc7adc33deb01998fe8e0f7fd14"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__巴菲.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/巴菲.exp3.json",
+      "size": 164,
+      "checksum": {
+        "algo": "md5",
+        "value": "aa31fff42916ec52feb30411fc3d6825"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__开心兴奋.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/开心兴奋.exp3.json",
+      "size": 1433,
+      "checksum": {
+        "algo": "md5",
+        "value": "286c1b5526f5a9f94f2ed68af0d38911"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__心跳.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/心跳.exp3.json",
+      "size": 169,
+      "checksum": {
+        "algo": "md5",
+        "value": "e8df487a765bf27ba153dee294e0e900"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__悲伤.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/悲伤.exp3.json",
+      "size": 754,
+      "checksum": {
+        "algo": "md5",
+        "value": "491b25bfa4b775937f9032f1ab90c7b8"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__情绪花花.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/情绪花花.exp3.json",
+      "size": 171,
+      "checksum": {
+        "algo": "md5",
+        "value": "2b5898fce7689cba9673f1bab0029acb"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__感叹号.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/感叹号.exp3.json",
+      "size": 169,
+      "checksum": {
+        "algo": "md5",
+        "value": "1249685afa47ebad7300d7c68437c94f"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__手机换色.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/手机换色.exp3.json",
+      "size": 163,
+      "checksum": {
+        "algo": "md5",
+        "value": "8ee4f507aa300754676332bc229d8e9f"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__挤.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/挤.exp3.json",
+      "size": 159,
+      "checksum": {
+        "algo": "md5",
+        "value": "72607067e43deb94660b72637b2fefb0"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__撤回.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/撤回.exp3.json",
+      "size": 163,
+      "checksum": {
+        "algo": "md5",
+        "value": "eae39ddc2d0209f6405d84fb490f8964"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__方眼镜.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/方眼镜.exp3.json",
+      "size": 169,
+      "checksum": {
+        "algo": "md5",
+        "value": "3821db0c5bee016b8078e63db66297cb"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__星星眼.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/星星眼.exp3.json",
+      "size": 169,
+      "checksum": {
+        "algo": "md5",
+        "value": "5627ddb54e8b3d4cd11be7bc3071f63f"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__晕晕.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/晕晕.exp3.json",
+      "size": 823,
+      "checksum": {
+        "algo": "md5",
+        "value": "960456f5be93f8d32dcc7e4b907810d2"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__椭圆眼镜.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/椭圆眼镜.exp3.json",
+      "size": 169,
+      "checksum": {
+        "algo": "md5",
+        "value": "75599fc2a3cebf0165bd231f4c603878"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__橡皮.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/橡皮.exp3.json",
+      "size": 159,
+      "checksum": {
+        "algo": "md5",
+        "value": "d4c5b01d512fa7be0410ac19a79f0427"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__流汗.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/流汗.exp3.json",
+      "size": 169,
+      "checksum": {
+        "algo": "md5",
+        "value": "0cc9e11571b7c145dab4c09dceeba209"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__深色桌布.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/深色桌布.exp3.json",
+      "size": 205,
+      "checksum": {
+        "algo": "md5",
+        "value": "e078fa9fc21bb8c4dbaeb30f30575726"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__点菜按下.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/点菜按下.exp3.json",
+      "size": 163,
+      "checksum": {
+        "algo": "md5",
+        "value": "4ecbea21efba05349e9ffbcaa20e5c33"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__爱心眼.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/爱心眼.exp3.json",
+      "size": 1319,
+      "checksum": {
+        "algo": "md5",
+        "value": "ac29e823312231606a797f829ce73f91"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__猫猫贴纸.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/猫猫贴纸.exp3.json",
+      "size": 169,
+      "checksum": {
+        "algo": "md5",
+        "value": "04be877e40c6fd2d8b0063e1a029fc7f"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__生气.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/生气.exp3.json",
+      "size": 1200,
+      "checksum": {
+        "algo": "md5",
+        "value": "4b09cce9a342a4b51ddefa463aa856f7"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__画笔.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/画笔.exp3.json",
+      "size": 159,
+      "checksum": {
+        "algo": "md5",
+        "value": "a2796a61a9925e47bddb866fda5c1954"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__脸红.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/脸红.exp3.json",
+      "size": 165,
+      "checksum": {
+        "algo": "md5",
+        "value": "81ae00ba8a946b4fd2b819b683698a15"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__蛋包饭.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/蛋包饭.exp3.json",
+      "size": 313,
+      "checksum": {
+        "algo": "md5",
+        "value": "02b2f99f10042242383918a2a2e8ad2b"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__蝴蝶结贴纸.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/蝴蝶结贴纸.exp3.json",
+      "size": 169,
+      "checksum": {
+        "algo": "md5",
+        "value": "a83dd1efbc6e1c7b8b4685f585142819"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__调皮.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/调皮.exp3.json",
+      "size": 389,
+      "checksum": {
+        "algo": "md5",
+        "value": "cdf497810c4e08d1bba85fee4390c2fb"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__闭眼口水.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/闭眼口水.exp3.json",
+      "size": 169,
+      "checksum": {
+        "algo": "md5",
+        "value": "c194742fe9388a1320f9aca466b8c7b1"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__问号.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/问号.exp3.json",
+      "size": 169,
+      "checksum": {
+        "algo": "md5",
+        "value": "0b44cf1a4e21b77f0b66e93213c10658"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__阴暗.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/阴暗.exp3.json",
+      "size": 165,
+      "checksum": {
+        "algo": "md5",
+        "value": "17cdfb2c78e807de7d7d4173af160f0b"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__魔爪.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/魔爪.exp3.json",
+      "size": 163,
+      "checksum": {
+        "algo": "md5",
+        "value": "099186433d44edf17232fd9da80ae7e6"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__魔爪换色.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/魔爪换色.exp3.json",
+      "size": 164,
+      "checksum": {
+        "algo": "md5",
+        "value": "cea0052f959d32ad6441afced6947476"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__鲸鱼.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/鲸鱼.exp3.json",
+      "size": 208,
+      "checksum": {
+        "algo": "md5",
+        "value": "3f2fbc43afccf9427c4fcddb609e11ab"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "expressions__鲸鱼放桌上.exp3.json",
+      "role": "supplementary",
+      "format": "exp3json",
+      "path": "files/expressions/鲸鱼放桌上.exp3.json",
+      "size": 215,
+      "checksum": {
+        "algo": "md5",
+        "value": "8bfd7fe974a3ef9c2118b194f30e5a7a"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "icon.png",
+      "role": "texture",
+      "format": "png",
+      "path": "files/icon.png",
+      "size": 90633,
+      "checksum": {
+        "algo": "md5",
+        "value": "b4547336ee2897e8880b7d3f691a23ec"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "manifest.json",
+      "role": "supplementary",
+      "format": "other",
+      "path": "files/manifest.json",
+      "size": 20593,
+      "checksum": {
+        "algo": "md5",
+        "value": "2ee470533f8b8cb1d742c5708ba1dbd2"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "motions___aidale.motion3.json",
+      "role": "animation",
+      "format": "motion3json",
+      "path": "files/motions/_aidale.motion3.json",
+      "size": 10871,
+      "checksum": {
+        "algo": "md5",
+        "value": "001782fa6cd6351cd94367d818371b11"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "motions__chuipaopao.motion3.json",
+      "role": "animation",
+      "format": "motion3json",
+      "path": "files/motions/chuipaopao.motion3.json",
+      "size": 3470,
+      "checksum": {
+        "algo": "md5",
+        "value": "087e018a41c48ba287132615c95d9876"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "motions__idle.motion3.json",
+      "role": "animation",
+      "format": "motion3json",
+      "path": "files/motions/idle.motion3.json",
+      "size": 45228,
+      "checksum": {
+        "algo": "md5",
+        "value": "d21f78681afa9c0b0bff7a8315760f51"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "motions__喷水.motion3.json",
+      "role": "animation",
+      "format": "motion3json",
+      "path": "files/motions/喷水.motion3.json",
+      "size": 404,
+      "checksum": {
+        "algo": "md5",
+        "value": "e7606a40e1c9008047c6e5b9b0474aaf"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "motions__开盖.motion3.json",
+      "role": "animation",
+      "format": "motion3json",
+      "path": "files/motions/开盖.motion3.json",
+      "size": 1181,
+      "checksum": {
+        "algo": "md5",
+        "value": "eb82d51794ffb1001839bc6ec8690857"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "motions__番茄酱.motion3.json",
+      "role": "animation",
+      "format": "motion3json",
+      "path": "files/motions/番茄酱.motion3.json",
+      "size": 7282,
+      "checksum": {
+        "algo": "md5",
+        "value": "d0108cff624f07bcf2715b50e9df5625"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "motions__自拍.motion3.json",
+      "role": "animation",
+      "format": "motion3json",
+      "path": "files/motions/自拍.motion3.json",
+      "size": 6580,
+      "checksum": {
+        "algo": "md5",
+        "value": "507cc4d945a81364cfbc8d0f8aa5d615"
+      },
+      "lfs": false,
+      "distributed": true
+    },
+    {
+      "id": "motions__自拍简单.motion3.json",
+      "role": "animation",
+      "format": "motion3json",
+      "path": "files/motions/自拍简单.motion3.json",
+      "size": 550,
+      "checksum": {
+        "algo": "md5",
+        "value": "e95a383354e67958096a5ba728b5ab2d"
+      },
+      "lfs": false,
+      "distributed": true
+    }
+  ],
+  "previews": [
+    {
+      "path": "preview/preview-01.png",
+      "role": "icon",
+      "caption": {
+        "zh": "鲸鱼娘 Live2D 模型图标"
+      }
+    }
+  ],
+  "source": {
+    "type": "upstream",
+    "repository": "https://github.com/Andersen216/dsh-whale-girl-live2d",
+    "path": "assets/model/",
+    "retrieved": "2026-12-21",
+    "upstreamLicense": "CC-BY-NC-SA-4.0",
+    "commit": "HEAD",
+    "downloadUrl": "https://codeload.github.com/Andersen216/dsh-whale-girl-live2d/tar.gz/HEAD"
+  },
+  "integrity": {
+    "verified": true,
+    "verifiedAt": "2026-12-21",
+    "method": "codeload tarball 全量下载 + 逐文件字节校验；Live2D 解析器验证引用图闭合（57 引用 / 0 缺失）、moc3 魔数 MOC3 v4、动作 8 组、表情 44 个",
+    "notes": "模型素材许可为 CC BY-NC-SA 4.0（上游 LICENSE 的 MIT 只覆盖代码，见 NOTICE.upstream.md）。表情与动作登记在 VTube Studio 的 manifest.json 中，model3.json 本身不引用 —— 解析器已支持该形态。",
+    "notVendored": false,
+    "verificationLevel": "local-byte-verified"
+  },
+  "assetLevel": "full",
+  "live2d": {
+    "mainFile": "c_0120.model3.json",
+    "cubismGeneration": 3,
+    "cubismVersion": "3",
+    "mocFile": "c_0120.moc3",
+    "textures": [
+      "c_0120.2048/texture_00.png",
+      "c_0120.2048/texture_01.png"
+    ],
+    "motionFiles": [
+      "motions/_aidale.motion3.json",
+      "motions/chuipaopao.motion3.json",
+      "motions/idle.motion3.json",
+      "motions/喷水.motion3.json",
+      "motions/开盖.motion3.json",
+      "motions/番茄酱.motion3.json",
+      "motions/自拍.motion3.json",
+      "motions/自拍简单.motion3.json"
+    ],
+    "expressionFiles": [
+      "expressions/love.exp3.json",
+      "expressions/兔兔贴纸.exp3.json",
+      "expressions/单边马尾.exp3.json",
+      "expressions/双手比耶.exp3.json",
+      "expressions/吐舌.exp3.json",
+      "expressions/吐魂.exp3.json",
+      "expressions/呆呆眼.exp3.json",
+      "expressions/哭.exp3.json",
+      "expressions/喵喵手~喵~动画.exp3.json",
+      "expressions/圆眼镜.exp3.json",
+      "expressions/墨镜.exp3.json",
+      "expressions/头箍.exp3.json",
+      "expressions/巴菲.exp3.json",
+      "expressions/开心兴奋.exp3.json",
+      "expressions/心跳.exp3.json",
+      "expressions/悲伤.exp3.json",
+      "expressions/情绪花花.exp3.json",
+      "expressions/感叹号.exp3.json",
+      "expressions/手机换色.exp3.json",
+      "expressions/挤.exp3.json",
+      "expressions/撤回.exp3.json",
+      "expressions/方眼镜.exp3.json",
+      "expressions/星星眼.exp3.json",
+      "expressions/晕晕.exp3.json",
+      "expressions/椭圆眼镜.exp3.json",
+      "expressions/橡皮.exp3.json",
+      "expressions/流汗.exp3.json",
+      "expressions/深色桌布.exp3.json",
+      "expressions/点菜按下.exp3.json",
+      "expressions/爱心眼.exp3.json",
+      "expressions/猫猫贴纸.exp3.json",
+      "expressions/生气.exp3.json",
+      "expressions/画笔.exp3.json",
+      "expressions/脸红.exp3.json",
+      "expressions/蛋包饭.exp3.json",
+      "expressions/蝴蝶结贴纸.exp3.json",
+      "expressions/调皮.exp3.json",
+      "expressions/闭眼口水.exp3.json",
+      "expressions/问号.exp3.json",
+      "expressions/阴暗.exp3.json",
+      "expressions/魔爪.exp3.json",
+      "expressions/魔爪换色.exp3.json",
+      "expressions/鲸鱼.exp3.json",
+      "expressions/鲸鱼放桌上.exp3.json"
+    ],
+    "physicsFiles": [
+      "c_0120.physics3.json"
+    ],
+    "userDataFiles": [
+      "c_0120.cdi3.json"
+    ],
+    "referencedFiles": [
+      "c_0120.moc3",
+      "c_0120.physics3.json",
+      "c_0120.cdi3.json",
+      "c_0120.2048/texture_00.png",
+      "c_0120.2048/texture_01.png",
+      "motions/idle.motion3.json",
+      "motions/_aidale.motion3.json",
+      "motions/自拍.motion3.json",
+      "motions/自拍简单.motion3.json",
+      "motions/番茄酱.motion3.json",
+      "motions/开盖.motion3.json",
+      "motions/chuipaopao.motion3.json",
+      "motions/喷水.motion3.json",
+      "expressions/love.exp3.json",
+      "expressions/兔兔贴纸.exp3.json",
+      "expressions/单边马尾.exp3.json",
+      "expressions/双手比耶.exp3.json",
+      "expressions/吐舌.exp3.json",
+      "expressions/吐魂.exp3.json",
+      "expressions/呆呆眼.exp3.json",
+      "expressions/哭.exp3.json",
+      "expressions/喵喵手~喵~动画.exp3.json",
+      "expressions/圆眼镜.exp3.json",
+      "expressions/墨镜.exp3.json",
+      "expressions/头箍.exp3.json",
+      "expressions/巴菲.exp3.json",
+      "expressions/开心兴奋.exp3.json",
+      "expressions/心跳.exp3.json",
+      "expressions/悲伤.exp3.json",
+      "expressions/情绪花花.exp3.json",
+      "expressions/感叹号.exp3.json",
+      "expressions/手机换色.exp3.json",
+      "expressions/挤.exp3.json",
+      "expressions/撤回.exp3.json",
+      "expressions/方眼镜.exp3.json",
+      "expressions/星星眼.exp3.json",
+      "expressions/晕晕.exp3.json",
+      "expressions/椭圆眼镜.exp3.json",
+      "expressions/橡皮.exp3.json",
+      "expressions/流汗.exp3.json",
+      "expressions/深色桌布.exp3.json",
+      "expressions/点菜按下.exp3.json",
+      "expressions/爱心眼.exp3.json",
+      "expressions/猫猫贴纸.exp3.json",
+      "expressions/生气.exp3.json",
+      "expressions/画笔.exp3.json",
+      "expressions/脸红.exp3.json",
+      "expressions/蛋包饭.exp3.json",
+      "expressions/蝴蝶结贴纸.exp3.json",
+      "expressions/调皮.exp3.json",
+      "expressions/闭眼口水.exp3.json",
+      "expressions/问号.exp3.json",
+      "expressions/阴暗.exp3.json",
+      "expressions/魔爪.exp3.json",
+      "expressions/魔爪换色.exp3.json",
+      "expressions/鲸鱼.exp3.json",
+      "expressions/鲸鱼放桌上.exp3.json"
+    ],
+    "missingReferences": [],
+    "orphanFiles": [
+      "icon.png"
+    ],
+    "integrity": "verified-local",
+    "parserVersion": "1.0.0"
+  }
+}

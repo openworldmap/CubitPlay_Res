@@ -1,0 +1,285 @@
+{
+  "schemaVersion": "1.0",
+  "updated": "2026-12-21",
+  "notes": [
+    "Live2D 候选台账 —— 与 candidates.json（3D/VRM 候选）平行但独立。",
+    "两者共用同一套 manifest 契约与校验器，但解析、许可判定与完整性判据各自独立实现。",
+    "本台账同时记录**被否决**的候选与理由 —— 负面证据与正面证据同等重要，",
+    "避免下次重复走同一条死路。",
+    "格式约定：status=ingested 已入库 / status=selected 待入库 / status=rejected 已否决。"
+  ],
+  "channels": [
+    {
+      "name": "GitHub REST API (api.github.com)",
+      "reachable": true,
+      "note": "未认证 60 次/小时；本次调研期间耗尽。code search 需 token。",
+      "use": "树枚举、单文件 blob 元数据"
+    },
+    {
+      "name": "GitHub codeload tarball",
+      "reachable": true,
+      "note": "无配额、一次拿全仓，最可靠。慢速通道需 10-20 分钟。",
+      "use": "完整包下载（本次两个候选均由此取得并逐字节校验）"
+    },
+    {
+      "name": "raw.githubusercontent.com",
+      "reachable": true,
+      "note": "对中文路径编码不可靠；大文件极慢。",
+      "use": "小文件"
+    },
+    {
+      "name": "media.githubusercontent.com (CDN)",
+      "reachable": true,
+      "note": "需仓库走 LFS 才命中；否则 404。",
+      "use": "LFS 大文件"
+    },
+    {
+      "name": "jsDelivr",
+      "reachable": true,
+      "note": "有 flat 树上限（>50MB 仓库超限）。",
+      "use": "小仓库文件树枚举"
+    },
+    {
+      "name": "BOOTH",
+      "reachable": true,
+      "note": "搜索页可匿名抓取（SSR HTML）；下载需购买后登录，匿名请求 /download 返回 404。",
+      "use": "发现渠道，不可自动下载"
+    },
+    {
+      "name": "npm registry",
+      "reachable": true,
+      "note": "意外的最佳 Cubism 2 模型来源：全量枚举 API + tarball 直下。",
+      "use": "Cubism 2 模型普查"
+    },
+    {
+      "name": "Bilibili 搜索 API",
+      "reachable": true,
+      "note": "长查询被 AND 分词导致空结果，必须用短词。",
+      "use": "中文圈候选发现"
+    },
+    {
+      "name": "Hugging Face",
+      "reachable": true,
+      "note": "需走 hf-mirror.com。",
+      "use": "模型托管"
+    },
+    {
+      "name": "Google / DuckDuckGo / Reddit / itch.io",
+      "reachable": false,
+      "note": "出口受限，全部不可达。",
+      "use": "—"
+    },
+    {
+      "name": "Sogou",
+      "reachable": true,
+      "note": "有 anticaptcha。",
+      "use": "—"
+    },
+    {
+      "name": "ModelScope 魔搭",
+      "reachable": true,
+      "note": "无可用的模型搜索 API。",
+      "use": "—"
+    }
+  ],
+  "candidates": [
+    {
+      "slug": "dsh-whale-girl-live2d",
+      "name": "鲸鱼娘 Live2D（DSH 桌宠）",
+      "format": "live2d",
+      "displayName": {
+        "zh": "鲸鱼娘 Live2D",
+        "en": "Whale Girl Live2D"
+      },
+      "summary": "DeepSeek 鲸鱼娘「溟月」形象的 Live2D 桌宠模型（Cubism 3）。\n\n完整模型包：1 个 moc + 2 张纹理 + 8 组动作 + 44 个表情 + 物理设置 + 用户数据（cdi3）。\n角色形象链为 上善无形 → ZipZipPipe → 氵六青，与本仓既有的 3D 版 deepseek-chan 同源。",
+      "category": "character-2d-live2d",
+      "tags": [
+        "live2d",
+        "cubism3",
+        "deepseek",
+        "whale-girl",
+        "character",
+        "vts"
+      ],
+      "version": "1.0.0",
+      "repository": "https://github.com/Andersen216/dsh-whale-girl-live2d",
+      "sourcePath": "assets/model/",
+      "commit": "HEAD",
+      "downloadUrl": "https://codeload.github.com/Andersen216/dsh-whale-girl-live2d/tar.gz/HEAD",
+      "license": {
+        "spdxId": "CC-BY-NC-SA-4.0",
+        "commercialUse": false,
+        "attributionRequired": true,
+        "shareAlike": true,
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans",
+        "licenseFile": "LICENSE"
+      },
+      "credits": [
+        {
+          "role": "Original character 溟月 (Mingyue)",
+          "name": "上善无形",
+          "url": "https://space.bilibili.com/4456176"
+        },
+        {
+          "role": "Maid whale-girl redesign",
+          "name": "ZipZipPipe",
+          "url": "https://space.bilibili.com/4168597"
+        },
+        {
+          "role": "Live2D model (rig / motion / expression)",
+          "name": "氵六青",
+          "url": "https://space.bilibili.com/11272072"
+        },
+        {
+          "role": "Plugin integration (code)",
+          "name": "Andersen216",
+          "url": "https://github.com/Andersen216"
+        }
+      ],
+      "attributionText": "Original character 溟月 (Mingyue) by 上善无形 / Maid whale-girl redesign by ZipZipPipe / Live2D model by 氵六青 / Licensed under CC BY-NC-SA 4.0",
+      "status": "ingested",
+      "assetLevel": "full",
+      "redistributable": true,
+      "redistributionBlockReason": "",
+      "structure": {
+        "mainFile": "c_0120.model3.json",
+        "cubismGeneration": 3,
+        "mocFile": "c_0120.moc3",
+        "textures": 2,
+        "motions": 8,
+        "expressions": 44,
+        "physics": 1,
+        "referencedFiles": 57,
+        "missingReferences": []
+      },
+      "verifyMethod": "codeload tarball 全量下载 + 逐文件字节校验；Live2D 解析器验证引用图闭合（57 引用 / 0 缺失）、moc3 魔数 MOC3 v4、动作 8 组、表情 44 个",
+      "verifyNotes": "模型素材许可为 CC BY-NC-SA 4.0（上游 LICENSE 的 MIT 只覆盖代码，见 NOTICE.upstream.md）。表情与动作登记在 VTube Studio 的 manifest.json 中，model3.json 本身不引用 —— 解析器已支持该形态。"
+    },
+    {
+      "slug": "deepseek-chan-live2d",
+      "name": "大肥鱼 Live2D（DeepSeek-chan）",
+      "format": "live2d",
+      "displayName": {
+        "zh": "大肥鱼 Live2D",
+        "en": "DeepSeek-chan Live2D"
+      },
+      "summary": "「大肥鱼」免费配布的 Live2D（Cubism 3）模型。\n\n上游 README 明确「禁止擅自重新分发模型文件」，因此本资产仅以 metadata-only 形式收录：登记结构、统计与来源证据，**不落地任何模型文件**。",
+      "category": "character-2d-live2d",
+      "tags": [
+        "live2d",
+        "cubism3",
+        "deepseek",
+        "dafeiyu",
+        "character",
+        "vts",
+        "metadata-only"
+      ],
+      "version": "1.0.0",
+      "repository": "https://github.com/YJackie-Li/DeepSeek-chan",
+      "sourcePath": "(repo root)",
+      "commit": "HEAD",
+      "downloadUrl": "https://codeload.github.com/YJackie-Li/DeepSeek-chan/tar.gz/HEAD",
+      "license": {
+        "spdxId": "LicenseRef-Proprietary-NoRedistribution",
+        "commercialUse": false,
+        "attributionRequired": true,
+        "shareAlike": false,
+        "url": "https://github.com/YJackie-Li/DeepSeek-chan",
+        "licenseFile": "LICENSE"
+      },
+      "credits": [
+        {
+          "role": "原画及拆分 (Original artwork & split)",
+          "name": "神宫凉子",
+          "url": "https://www.bilibili.com/"
+        },
+        {
+          "role": "Live2D 建模 (Live2D modeling)",
+          "name": "霓虹猫_NeonNeko",
+          "url": "https://www.bilibili.com/"
+        }
+      ],
+      "attributionText": "Original artwork & split by 神宫凉子 / Live2D modeling by 霓虹猫_NeonNeko / Model published free by 神宫凉子",
+      "status": "ingested",
+      "assetLevel": "metadata-only",
+      "redistributable": false,
+      "redistributionBlockReason": "",
+      "structure": {
+        "mainFile": "大肥鱼.model3.json",
+        "cubismGeneration": 3,
+        "mocFile": "大肥鱼.moc3",
+        "textures": 5,
+        "motions": 2,
+        "expressions": 21,
+        "physics": 1,
+        "referencedFiles": 31,
+        "missingReferences": []
+      },
+      "verifyMethod": "codeload tarball 全量下载 + 逐文件字节校验；Live2D 解析器验证引用图闭合（31 引用 / 0 缺失）、moc3 魔数 MOC3 v5、动作 2 组（登记）、表情 21 个（登记）",
+      "verifyNotes": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录，files/ 为空。结构数据来自本地逐字节校验的完整包。"
+    },
+    {
+      "slug": "dafeiyu-q-langcore",
+      "name": "大肥鱼 Q 版 LangCore Live2D 角色包",
+      "format": "langcore",
+      "status": "selected",
+      "assetLevel": "",
+      "repository": "https://github.com/guxixi278/dafeiyu-q-live2d",
+      "why": "含 claude / grok / gemini / longniang / qianwen / dafeiyu-q 六个角色包，是本次调研中唯一同时覆盖多个 AI 品牌与「大肥鱼」的仓库。",
+      "blocker": "**不是 Cubism 格式** —— 是 LangCore character pack 容器，不能套用 Cubism 校验器。需要另一套格式扩展（LangCore manifest + 内嵌模型格式识别）才能收录。",
+      "nextStep": "新增 format=langcore 的解析分支，或降级为 metadata-only 收录"
+    },
+    {
+      "slug": "grok-langcore",
+      "name": "Grok LangCore Live2D 角色包",
+      "format": "langcore",
+      "status": "selected",
+      "assetLevel": "",
+      "repository": "https://github.com/guxixi278/grok-live2d",
+      "why": "含结构完整的 Cubism 3 Grok 模型（model3.json / moc3 / atlas.png / 动作 / 3 个表情）。",
+      "blocker": "许可证是**未生效草案**（待权利人确认），且为 CC BY-NC-ND 4.0 —— NC-ND 禁止演绎，等于禁止再分发改版。",
+      "nextStep": "权利人确认生效前，只可 metadata-only"
+    },
+    {
+      "slug": "deepseek-chan-3d-reference",
+      "name": "DeepSeek-chan (3D 参考实现)",
+      "format": "vrm",
+      "status": "reference",
+      "assetLevel": "full",
+      "repository": "https://github.com/YJackie-Li/DeepSeek-chan",
+      "why": "同一仓库的 VRM 版本，已以 slug=deepseek-chan full 入库。Live2D 版许可不同（禁止再分发），两者不可互相套用。"
+    }
+  ],
+  "rejected": [
+    {
+      "target": "Live2D 官方免费素材（Hiyori / Haru / Marco / Ricardo / Mao 等）",
+      "reason": "官方条款允许衍生作品发布，但**禁止再分发素材本体**（含 .model3.json / .moc3）。",
+      "usable": false,
+      "level": "metadata-only"
+    },
+    {
+      "target": "npm registry 上的 Cubism 2 模型包",
+      "reason": "包内素材的再分发授权逐包不同，绝大多数未声明。逐包核验成本高于收益，暂不收录。",
+      "usable": false,
+      "level": "metadata-only"
+    },
+    {
+      "target": "BOOTH 平台上的 Live2D 模型",
+      "reason": "下载需购买后登录，匿名请求 /download 返回 404 —— 无自动化通道。",
+      "usable": false,
+      "level": "none"
+    },
+    {
+      "target": "guxixi278/grok-live2d 的 characters/grok/LICENSE.md",
+      "reason": "许可为草案，状态「发布前须经角色权利人确认后生效」；条款为 CC BY-NC-ND 4.0。",
+      "usable": false,
+      "level": "metadata-only"
+    },
+    {
+      "target": "YJackie-Li/DeepSeek-chan 的完整 Live2D 模型文件",
+      "reason": "上游 README 明确「禁止擅自重新分发模型文件」。**已按 metadata-only 收录**，不落地任何模型文件。",
+      "usable": true,
+      "level": "metadata-only"
+    }
+  ]
+}

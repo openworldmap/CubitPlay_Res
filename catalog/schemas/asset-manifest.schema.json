@@ -63,7 +63,8 @@
         "ui",
         "font",
         "document",
-        "other"
+        "other",
+        "character-2d-live2d"
       ],
       "description": "资产大类。新增类型需同时更新本 schema 的 enum。"
     },
@@ -200,8 +201,8 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9._-]*$",
-            "description": "资产目录内的唯一文件标识，如 vrm1 / blend1。"
+            "pattern": "^(?!.*[\\\\/])(?!.*\\s)\\S+$",
+            "description": "资产目录内的唯一文件标识，如 vrm1 / blend1。Live2D 模型包允许中文与符号文件名（表情/动作常以中文或「~」命名），因此 id 允许除路径分隔符与空白外的字符。"
           },
           "role": {
             "type": "string",
@@ -212,7 +213,12 @@
               "texture",
               "audio",
               "supplementary",
-              "animation"
+              "animation",
+              "model",
+              "motion",
+              "physics",
+              "expression",
+              "userdata"
             ],
             "description": "文件在资产中的角色。primary 为主要消费目标。"
           },
@@ -236,7 +242,15 @@
               "flac",
               "usdz",
               "zip",
-              "other"
+              "other",
+              "model3json",
+              "moc3",
+              "moc",
+              "motion3json",
+              "physics3json",
+              "exp3json",
+              "cdi3json",
+              "vtubejson"
             ],
             "description": "文件格式。新增格式需同时更新本 schema 的 enum。"
           },
@@ -247,8 +261,8 @@
           },
           "path": {
             "type": "string",
-            "pattern": "^(files|preview)/[A-Za-z0-9._/-]+$",
-            "description": "相对资产根的路径，必须位于 files/ 或 preview/ 下。"
+            "pattern": "^(files|preview)/(?!.*\\.\\./)(?!.*\\\\)[^\\x00-\\x1f]+$",
+            "description": "相对资产根的路径，必须位于 files/ 或 preview/ 下。Live2D 模型包必须保留子目录结构（主文件用相对路径引用同包资源），因此允许多级路径。"
           },
           "size": {
             "type": "integer",
@@ -381,6 +395,64 @@
                   "animation"
                 ],
                 "description": "资产类型：模型本体 / VRMA 动画片段"
+              },
+              "cubismGeneration": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 3,
+                "description": "Live2D Cubism 代次：3 = .model3.json/.moc3；2 = .model.json/.moc"
+              },
+              "cubismVersion": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "模型声明的 Cubism 版本号"
+              },
+              "mocCount": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "引用的 moc 本体数量"
+              },
+              "motions": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "去重后的动作文件数"
+              },
+              "motionSlots": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "动作槽位总数（含同文件多槽位）"
+              },
+              "physicsSettings": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "物理设置文件数"
+              },
+              "userData": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "用户数据(cdi3)文件数"
+              },
+              "parameters": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "模型参数数量"
+              },
+              "referencedFiles": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "主文件引用的文件总数"
+              },
+              "missingReferences": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "被引用但缺失的文件数（必须为 0）"
+              },
+              "orphanFiles": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "存在但未被引用的文件数"
               }
             }
           },
@@ -409,7 +481,7 @@
         "properties": {
           "path": {
             "type": "string",
-            "pattern": "^preview/[A-Za-z0-9._/-]+$"
+            "pattern": "^preview/(?!.*\\.\\./)(?!.*\\\\)[^\\x00-\\x1f]+$"
           },
           "role": {
             "type": "string",
@@ -541,6 +613,99 @@
         "metadata-only"
       ],
       "description": "资产收录级别。full=文件随仓分发，可直接下载；metadata-only=仅元数据收录，消费端需自行从上游获取。"
+    },
+    "live2d": {
+      "type": "object",
+      "description": "Live2D 模型包结构事实（仅 category=character-2d-live2d 的资产需要）",
+      "additionalProperties": false,
+      "properties": {
+        "mainFile": {
+          "type": "string",
+          "description": "主文件名（.model3.json / .model.json）"
+        },
+        "cubismGeneration": {
+          "type": "integer",
+          "enum": [
+            2,
+            3
+          ]
+        },
+        "cubismVersion": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ],
+          "description": "模型声明的 Cubism 版本号（model3.json 的 Version 字段，可能是整数）"
+        },
+        "mocFile": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "moc 本体文件名"
+        },
+        "textures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "motionFiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expressionFiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "physicsFiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "userDataFiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "referencedFiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missingReferences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "orphanFiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "integrity": {
+          "type": "string",
+          "enum": [
+            "verified-local",
+            "upstream-declared"
+          ],
+          "description": "结构事实的证据等级：本地解析验证 or 仅上游声明"
+        },
+        "parserVersion": {
+          "type": "string",
+          "description": "产出该结构的解析器版本"
+        }
+      }
     }
   }
 }

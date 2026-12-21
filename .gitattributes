@@ -16,6 +16,11 @@
 *.gltf           filter=lfs diff=lfs merge=lfs -text
 *.fbx            filter=lfs diff=lfs merge=lfs -text
 *.obj            filter=lfs diff=lfs merge=lfs -text
+# Live2D（Cubism）模型本体
+# moc 是绑定 + 网格的二进制，体积常在 2-50 MB（大贴图模型可达 100 MB+），
+# 必须走 LFS —— 普通 git 仓库会因大文件被 GitHub 硬阻塞。
+*.moc3          filter=lfs diff=lfs merge=lfs -text
+*.moc           filter=lfs diff=lfs merge=lfs -text
 # 音频
 *.wav            filter=lfs diff=lfs merge=lfs -text
 *.mp3            filter=lfs diff=lfs merge=lfs -text

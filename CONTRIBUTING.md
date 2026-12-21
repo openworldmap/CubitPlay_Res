@@ -440,9 +440,113 @@ python3 tools/test_prompts.py             # 必须全绿
 
 ---
 
+## 加一个 Live2D 模型（Cubism 2D）
+
+> Live2D 与 3D/VRM **共用 manifest 契约**，但**不共用实现**。
+> 完整的格式说明、三种清单形态的坑、引用闭合与孤儿判定规则，见
+> [`docs/LIVE2D-ASSETS.md`](docs/LIVE2D-ASSETS.md)。
+
+### 1. 先扫一遍，别急着入库
+
+```bash
+python3 tools/scan_live2d.py --dir /path/to/model
+```
+
+输出会告诉你：主文件是谁、引用闭合如何、哪些是孤儿、动作/表情各多少。
+
+**先读懂这些再决定能不能入库** —— Live2D 包的许可往往写在 `README.md` 而非
+`LICENSE` 文件里。
+
+### 2. 写候选清单
+
+Live2D 的候选清单是 `tools/ingest_live2d.py` 的输入，结构与 3D 的 `candidates.json` 类似，
+但多了几个 Live2D 专属字段：
+
+```json
+{
+  "slug": "my-live2d-model",
+  "name": "我的 Live2D 模型",
+  "category": "character-2d-live2d",
+  "packageDir": "/path/to/model",
+  "mainFile": "model.model3.json",
+  "repository": "https://github.com/owner/repo",
+  "sourcePath": "path/inside/repo",
+  "license": {
+    "spdxId": "CC-BY-NC-SA-4.0",
+    "commercialUse": false,
+    "attributionRequired": true,
+    "shareAlike": true
+  },
+  "credits": [{"role": "Original artwork", "name": "某某"}],
+  "attributionText": "Original artwork by 某某 / Licensed under CC BY-NC-SA 4.0",
+  "licenseText": "<LICENSE 全文>",
+  "noticeText": "<NOTICE.md 全文>",
+  "readmeText": "<README.md 全文>"
+}
+```
+
+### 3. 上游禁止再分发的 → 必须 metadata-only
+
+```json
+{
+  "redistributable": false,
+  "redistributionBlockReason": "上游 README 明确禁止擅自重新分发模型文件。"
+}
+```
+
+带这两个字段时，入库器**不会落地任何模型文件**，且必须显式加
+`--allow-nonredistributable` 才能执行 —— 这是防止「顺手就打进仓库了」的护栏。
+
+### 4. 干跑 → 实跑 → 校验
+
+```bash
+python3 tools/ingest_live2d.py --candidates cand.json --repo . --dry-run
+python3 tools/ingest_live2d.py --candidates cand.json --repo .
+python3 tools/validate.py --strict
+python3 tools/build_catalog.py
+```
+
+### 5. 铁律
+
+| 规则 | 为什么 |
+|---|---|
+| **保留包内子目录结构** | 主文件用**相对路径**引用同包资源（`motions/x.json`），扁平化会让引用全断 |
+| **`files/` 里不要放文档** | `LICENSE` / `NOTICE.md` / `README.md` 放资产根目录，不进 `files/` |
+| **manifest 里不写 `sourcePath`** | 那只是入库期的本地来源路径，不该进契约 |
+| **表情/动作可能不在 `model3.json` 里** | 见下方「三种清单形态」 |
+| **未登记资源 ≠ 孤儿** | VTube Studio 清单可能只登记一部分，合法 |
+
+### 6. 三种清单形态（最容易踩的坑）
+
+| 形态 | 文件 | 登记了什么 |
+|---|---|---|
+| Cubism 3 主清单 | `*.model3.json` | moc / 纹理 / 物理 / cdi3 / 动作 / 表情 |
+| VTube Studio 模型清单 | `manifest.json` | 动作组名 + 表情名 + `File` |
+| VTube Studio 模型设置 | `*.vtube.json` | `FileReferences.IdleAnimation`（动作）+ `Hotkeys[].File`（表情） |
+
+**真实案例**：`dsh-whale-girl-live2d` 的 44 个表情**全部只在 `manifest.json` 里**；
+`YJackie-Li/DeepSeek-chan` 的 8 个动作在 `*.vtube.json` 里。
+只读 `model3.json` 会把它们全判成孤儿。
+
+本仓解析器三种都支持，并会把「清单未登记但属于表情/动作扩展名」的文件单列为
+**未登记资源**，不当成错误。
+
+### 7. 测试
+
+```bash
+python3 tools/test_live2d_parser.py     # 解析器单元测试
+python3 tools/test_live2d_mutations.py  # 入库器变异测试
+```
+
+改了解析器，**必须**同时更新 `tools/test_live2d_parser.py` 的 fixture ——
+变异测试的价值在于证明断言不是恒真。
+
+---
+
 ## 相关
 
+- [Live2D 子系统说明](docs/LIVE2D-ASSETS.md)
 - [提示词库说明](docs/PROMPT-LIBRARY.md)
-- [资产目录约定](docs/ASSET_CONVENTION.md)
+- [资产目录约定](docs/ASSET-CONVENTION.md)
 - [许可政策](docs/LICENSING.md)
 - [架构设计](docs/ARCHITECTURE.md)

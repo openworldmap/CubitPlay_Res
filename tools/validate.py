@@ -454,7 +454,102 @@ def validate_asset(asset_dir, schema, rep):
     if not g_errs:
         rep.ok(G + "/G", "目录卫生检查通过（无临时文件 / 无密钥 / 无超大普通文件）")
 
+    # ── H Live2D 模型包专项 ──
+    # 只对 category=character-2d-live2d 生效；3D/VRM 资产完全不受影响。
+    # 判据来自 Live2D 的**模型包**语义：主文件引用的每个文件都必须落地。
+    if manifest.get("category") == "character-2d-live2d":
+        validate_live2d_manifest(asset_dir, manifest, rep)
+
     return manifest
+
+
+def validate_live2d_manifest(asset_dir, manifest, rep):
+    """Live2D 资产专属检查（H 组）。
+
+    检查项：
+      H1  live2d 结构块存在且主文件登记
+      H2  主文件在 files[] 中登记
+      H3  主文件引用的每个文件都在 files[] 中登记（引用图闭合）
+      H4  full 资产：引用文件全部落地（files/ 下真实存在）
+      H5  metadata-only 资产：files/ 为空，且 missingReferences 必须为空
+      H6  Cubism 代次与 moc 魔数自洽
+    """
+    G = asset_dir.name + "/H"
+    l2d = manifest.get("live2d") or {}
+    if not l2d:
+        rep.error(G, "category=character-2d-live2d 但缺少 live2d 结构块")
+        return
+
+    main_file = l2d.get("mainFile")
+    if not main_file:
+        rep.error(G, "live2d.mainFile 为空")
+        return
+    rep.ok(G, "live2d 结构块存在，主文件 %s" % main_file)
+
+    registered = set()
+    for f in manifest.get("files", []) or []:
+        p = f.get("path") or ""
+        if p.startswith("files/"):
+            registered.add(p[len("files/"):])
+
+    # H2 主文件必须登记
+    if main_file not in registered:
+        rep.error(G, "主文件 %s 未在 files[] 中登记" % main_file)
+    else:
+        rep.ok(G, "主文件已登记")
+
+    # H3 引用图闭合：live2d.referencedFiles 的每一项都必须在 files[] 里
+    refs = l2d.get("referencedFiles") or []
+    unregistered = [r for r in refs if r not in registered]
+    if unregistered:
+        rep.error(G, "主文件引用的 %d 个文件未在 files[] 中登记: %s"
+                  % (len(unregistered), ", ".join(unregistered[:3])))
+    else:
+        rep.ok(G, "引用图闭合（%d 个被引用文件均已登记）" % len(refs))
+
+    # H5a missingReferences 必须为空（上游就已缺文件时不允许入库）
+    missing = l2d.get("missingReferences") or []
+    if missing:
+        rep.error(G, "模型包存在缺失引用: %s" % ", ".join(missing[:3]))
+    else:
+        rep.ok(G, "无缺失引用")
+
+    level = manifest.get("assetLevel")
+
+    if level == "full":
+        # H4 full 资产：被引用的文件必须真的落地
+        fdir = asset_dir / "files"
+        absent = []
+        for r in refs:
+            if not (fdir / r).is_file():
+                absent.append(r)
+        if absent:
+            rep.error(G, "full 资产的引用文件未落地: %s" % ", ".join(absent[:3]))
+        else:
+            rep.ok(G, "full 资产的引用文件全部落地")
+        # 目录结构必须保留（Live2D 用相对路径引用）
+        if any("/" in r for r in registered):
+            rep.ok(G, "模型包目录结构已保留（存在子路径引用）")
+        else:
+            rep.warn(G, "模型包无子路径引用，确认是否确为扁平布局")
+    elif level == "metadata-only":
+        fdir = asset_dir / "files"
+        on_disk = [p for p in fdir.rglob("*") if p.is_file()] if fdir.is_dir() else []
+        if on_disk:
+            rep.error(G, "metadata-only 资产不应落地模型文件: %s"
+                      % ", ".join(p.name for p in on_disk[:3]))
+        else:
+            rep.ok(G, "metadata-only 资产未落地模型文件")
+
+    # H6 Cubism 代次与 moc 魔数自洽
+    gen = l2d.get("cubismGeneration")
+    moc = l2d.get("mocFile")
+    if gen == 3 and moc and not moc.lower().endswith(".moc3"):
+        rep.error(G, "Cubism 3 资产的 moc 应为 .moc3，实为 %s" % moc)
+    if gen == 2 and moc and not moc.lower().endswith(".moc"):
+        rep.error(G, "Cubism 2 资产的 moc 应为 .moc，实为 %s" % moc)
+    if gen in (2, 3) and moc:
+        rep.ok(G, "Cubism 代次(%s) 与 moc(%s) 一致" % (gen, moc))
 
 
 
@@ -486,9 +581,21 @@ def validate_asset_consistency(asset_dir, manifest, rep):
     rep.ok(G, "文件哈希唯一 (%d 个文件)" % len(files))
 
     # 2) 登记 vs 落地
+    # ⚠️ 必须用**相对路径**比较，不能用 basename。
+    #    VRM/GLB 资产都是平铺的单文件，basename 够用；但 Live2D 模型包
+    #    必须保留子目录结构（主文件用相对路径引用同包资源），
+    #    basename 会把 ``motions/x.json`` 与 ``expressions/x.json`` 混为一谈。
     fdir = asset_dir / "files"
-    on_disk = {p.name for p in fdir.iterdir() if p.is_file()} if fdir.is_dir() else set()
-    registered = {os.path.basename(f.get("path") or "") for f in files}
+    on_disk = set()
+    if fdir.is_dir():
+        for p in fdir.rglob("*"):
+            if p.is_file():
+                on_disk.add(p.relative_to(fdir).as_posix())
+    registered = set()
+    for f in files:
+        pth = f.get("path") or ""
+        if pth.startswith("files/"):
+            registered.add(pth[len("files/"):])
     level = manifest.get("assetLevel")
 
     if level == "full":

@@ -75,6 +75,40 @@ python3 tools/bundle_prompts.py --out /path/to/cubitplay_prompts.tar.gz
 
 ---
 
+## Live2D 模型（Cubism 2D）
+
+Live2D 是**多文件模型包**，不是单文件 —— 它的治理与 3D/VRM **共用契约但不共用实现**。
+
+```bash
+# 扫描一个模型包：结构 / 引用闭合 / 孤儿 / 资源统计
+python3 tools/scan_live2d.py --dir /path/to/model
+
+# 解析单个包（打印引用图与统计）
+python3 tools/live2d_parser.py /path/to/model
+
+# 校验（退出码非 0 表示有问题）
+python3 -c "
+import sys; sys.path.insert(0,'tools')
+from live2d_parser import validate_live2d_package
+r = validate_live2d_package('/path/to/model')
+print(r['ok'], r['errors'], r['warnings'])
+"
+```
+
+**核心能力**
+
+| 能力 | 说明 |
+|---|---|
+| 多清单形态 | 同时读 `model3.json` / VTube Studio `manifest.json` / `*.vtube.json` |
+| 引用闭合 | 校验主文件引用的每个资源都存在，并登记为孤儿 vs「未登记资源」 |
+| 魔数校验 | moc 二进制 `MOC3`（Cubism 3）/ `MOC\0`（Cubism 2） |
+| 子目录保留 | `files/` 完整保留包内结构（主文件用相对路径引用同包资源） |
+| 许可分级 | 上游禁止再分发 → 强制 metadata-only，文件不落地 |
+
+详见 [docs/LIVE2D-ASSETS.md](docs/LIVE2D-ASSETS.md)。
+
+---
+
 ## 当前资产
 
 | slug | 类型 | 许可 | 商用 | 体积 | 入库级别 |
@@ -94,6 +128,14 @@ python3 tools/bundle_prompts.py --out /path/to/cubitplay_prompts.tar.gz
 | [`yui-vrma-neco-emote-pack`](assets/yui-vrma-neco-emote-pack/) | **VRMA 动画 × 17**（表情） | EmoteSet 免费版 · 需署名 | ❌ | 3.2 MB | `full`（文件入库） |
 | [`yui-vrma-mate-engine-emote-pack`](assets/yui-vrma-mate-engine-emote-pack/) | **VRMA 动画 × 51**（表情/坐姿） | Mate Engine · 非商业+需署名 | ❌ | 10.3 MB | `metadata-only`（再分发范围未明确） |
 | [`pixiv-avatarsample-a-landing`](assets/pixiv-avatarsample-a-landing/) | VRM 0.0 人形基底（网页压缩版） | pixiv 示例条款 · 可商用+免署名+可改可再分发 | ✅ | 9.7 MB | `full`（文件入库） |
+| [`dsh-whale-girl-live2d`](assets/dsh-whale-girl-live2d/) | **Live2D Cubism 3** 鲸鱼娘（8 动作 + 44 表情） | CC BY-NC-SA 4.0 | ❌ | 4.2 MB | `full`（文件入库） |
+| [`deepseek-chan-live2d`](assets/deepseek-chan-live2d/) | **Live2D Cubism 3** 大肥鱼（5 纹理 4096） | 上游条款 · **禁止再分发** | ❌ | — | `metadata-only` |
+
+> 📄 **想了解 Live2D（Cubism 2D）资产怎么管？** 见
+> [`docs/LIVE2D-ASSETS.md`](docs/LIVE2D-ASSETS.md)
+> —— 为什么 Live2D 需要独立子系统、三种清单形态的坑、引用闭合与孤儿判定。
+> 候选台账见 [`live2d_candidates.json`](live2d_candidates.json)（含被否决候选与通道可达性）。
+
 
 完整清单见 [`catalog/index.json`](catalog/index.json)（**生成物**，勿手改）。
 
@@ -148,6 +190,7 @@ CubitPlay_Res/
 │   ├── ASSET_CONVENTION.md        # 资产目录约定 + manifest 字段语义
 │   ├── LICENSING.md               # 许可分级与合规流程
 │   ├── AI-3D-ASSET-ECOSYSTEM.md   # AI 助手 3D/VRM 资产生态调研（含实测数据）
+│   ├── LIVE2D-ASSETS.md           # Live2D（Cubism 2D）子系统：独立解析器 / 三种清单形态 / 引用闭合
 │   ├── PROMPT-LIBRARY.md          # 提示词库：手绘 / 游戏画面提示词集（用法 + 数据模型）
 │   ├── DOWNLOAD-LINKS.md          # 上游直链清单（自动生成）
 │   └── VERIFIED-DOWNLOADS.md      # 本轮实测下载记录与 SHA-256
@@ -168,7 +211,12 @@ CubitPlay_Res/
 ├── tools/
 │   ├── validate.py                # 校验器
 │   ├── build_catalog.py           # 索引构建器
-│   ├── ingest_asset.py            # 入库器（候选清单 -> 合规资产目录）
+│   ├── ingest_asset.py            # 入库器（3D/VRM：候选清单 -> 合规资产目录）
+│   ├── ingest_live2d.py           # 入库器（Live2D 模型包：多文件包 -> 合规资产目录）
+│   ├── live2d_parser.py           # Live2D 解析器（Cubism 2/3 + 三种清单形态 + 引用闭合）
+│   ├── scan_live2d.py             # Live2D 模型包扫描器（本地目录 / 仓库树普查）
+│   ├── test_live2d_parser.py      # Live2D 解析器单元测试（26 项）
+│   ├── test_live2d_mutations.py   # Live2D 入库器变异测试（33 项，断言真的会失败）
 │   ├── validate_vrm.py            # VRM/GLB 解析与验证器（含质量分级）
 │   ├── refresh_technical.py       # 用解析器刷新 manifest 的 technical（防漂移）
 │   ├── backfill_metadata_technical.py  # 为 metadata-only 资产补实测技术数据
@@ -191,7 +239,8 @@ CubitPlay_Res/
 │   ├── crawl_astra3d.py           # 批量抓 GPT-6 Astra 提示词库
 │   ├── crawl_juejin.py            # 掘金正文 API 抓取
 │   └── x_fetch.py                 # 读取 X 推文（经 fxtwitter 镜像）
-├── candidates.json                # 候选清单（入库器的输入）
+├── candidates.json                # 3D/VRM 候选清单（入库器的输入）
+├── live2d_candidates.json         # Live2D 候选台账（含被否决候选 + 通道可达性）
 └── .github/workflows/validate.yml # CI
 ```
 

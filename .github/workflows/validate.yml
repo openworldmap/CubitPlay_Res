@@ -176,6 +176,60 @@ jobs:
           sys.exit(1 if bad else 0)
           PY
 
+  live2d-test:
+    name: Live2D 子系统测试
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Live2D 解析器单元测试（覆盖 3 种清单形态 + Cubism 2/3）
+        run: |
+          python3 tools/test_live2d_parser.py
+
+      - name: Live2D 入库器变异测试（断言校验真的会失败）
+        run: |
+          python3 tools/test_live2d_mutations.py
+
+      - name: Live2D 模型包解析冒烟（对已入库资产逐包验证引用闭合）
+        run: |
+          python3 - <<'PY'
+          import sys, json
+          from pathlib import Path
+          sys.path.insert(0, 'tools')
+          from live2d_parser import parse_live2d_package, validate_live2d_package
+          bad = 0
+          assets = Path('assets')
+          for m in sorted(assets.glob('*/manifest.json')):
+              d = json.loads(m.read_text(encoding='utf-8'))
+              if not d.get('live2d'):
+                  continue
+              slug = d['slug']
+              # metadata-only 资产不落地模型文件，跳过解析
+              if d.get('assetLevel') != 'full':
+                  print(f"  SKIP {slug}  (metadata-only，不落地模型文件)")
+                  continue
+              pkg = m.parent / 'files'
+              f = parse_live2d_package(pkg)
+              v = validate_live2d_package(pkg)
+              status = 'OK ' if v['ok'] else 'FAIL'
+              if not v['ok']:
+                  bad += 1
+              print(f"  {status} {slug}  引用 {f['referencedCount']} / 缺失 {f['missingCount']}"
+                    f" / 动作 {f['counts']['motions']} / 表情 {f['counts']['expressions']}")
+              if v['errors']:
+                  for e in v['errors']:
+                      print(f"       ERROR {e}")
+          print()
+          print(f"Live2D 资产解析：失败 {bad}")
+          sys.exit(1 if bad else 0)
+          PY
+
   json-lint:
     name: JSON 语法检查
     runs-on: ubuntu-latest
