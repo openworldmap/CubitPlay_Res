@@ -439,5 +439,41 @@ class TestDisplayInfoSemantics(unittest.TestCase):
         self.assertEqual(f["missingCount"], 0, f["missingFiles"])
 
 
+class TestRelativePathPackage(unittest.TestCase):
+    """``pkg_dir`` 传相对路径时也必须正常工作。
+
+    真实踩坑：归档内实跑验证时用相对路径调解析器，
+    孤儿文件集合运算混用了相对/绝对路径，导致
+    ``relative_to()`` 抛 ValueError。
+    """
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name)
+        self.pkg = self.base / "m"
+        self.pkg.mkdir()
+        doc = {"Version": 3, "FileReferences": {
+            "Moc": "a.moc3", "Textures": ["a.png"]}}
+        _write(self.pkg / "a.model3.json", json.dumps(doc).encode())
+        _write(self.pkg / "a.moc3", _moc3())
+        _write(self.pkg / "a.png", _png())
+
+    def test_relative_pkg_dir(self):
+        import os
+        cwd = os.getcwd()
+        try:
+            os.chdir(self.base)
+            f = parse_live2d_package(Path("m"))
+            self.assertEqual(f["missingCount"], 0, f["missingFiles"])
+            self.assertEqual(f["orphanCount"], 0, f["orphanFiles"])
+        finally:
+            os.chdir(cwd)
+
+    def test_absolute_pkg_dir(self):
+        f = parse_live2d_package(self.pkg)
+        self.assertEqual(f["missingCount"], 0, f["missingFiles"])
+        self.assertEqual(f["orphanCount"], 0, f["orphanFiles"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

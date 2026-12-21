@@ -547,12 +547,17 @@ def parse_live2d_package(pkg_dir: Path, main_name: str | None = None) -> dict:
     expression_files = {e["file"] for e in expressions}
 
     # ── 孤儿文件（存在但未被引用）──
+    # ⚠️ 全部用**绝对路径**做集合运算，再用绝对基准算相对路径。
+    #    早前这里混用了相对 pkg_dir 与 resolve() 后的绝对路径，
+    #    在 pkg_dir 是相对路径时（如归档内实跑）集合运算会静默错乱，
+    #    且 relative_to() 会抛 ValueError。
+    pkg_abs = pkg_dir.resolve()
     on_disk = set()
-    for p in pkg_dir.rglob("*"):
+    for p in pkg_abs.rglob("*"):
         if p.is_file() and p.resolve() != main_path.resolve():
             on_disk.add(p.resolve())
     orphans = sorted(
-        str(p.relative_to(pkg_dir)) for p in (on_disk - referenced_abs))
+        str(p.relative_to(pkg_abs)) for p in (on_disk - referenced_abs))
 
     # ── 「已知未登记」：VTube Studio 的清单并不总是登记包内全部资源 ──
     # 真实案例（YJackie-Li/DeepSeek-chan）：
