@@ -706,10 +706,49 @@
   },
   "integrity": {
     "verified": false,
-    "method": "codeload tarball 全量下载 + 逐文件字节校验；Live2D 解析器验证引用图闭合（31 引用 / 0 缺失）、moc3 魔数 MOC3 v5、动作 2 组（登记）、表情 21 个（登记）",
+    "method": "codeload tarball 全量下载 + 逐文件字节校验；Live2D 解析器验证引用图闭合（31 引用 / 0 缺失）、moc3 魔数 MOC3 v5、动作 2 组（登记）、表情 21 个（登记）；**双通道交叉验证**：raw.githubusercontent.com 单文件 Range 续传 与 codeload 整仓 tarball 两条独立通道产出的 SHA-256 逐字节一致（大肥鱼.moc3 16,498,560 B = b708e795…52e6）",
     "notes": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录，files/ 为空。结构数据来自本地逐字节校验的完整包。",
     "notVendored": true,
-    "verificationLevel": "upstream-declared"
+    "verificationLevel": "upstream-declared",
+    "crossChannelVerified": true,
+    "crossChannelPairs": [
+      {
+        "path": "大肥鱼.moc3",
+        "bytes": 16498560,
+        "sha256": "b708e7953db9deeb5bf783643255dee1f3bf20d24786bc287e72d07e1b1052e6",
+        "channels": [
+          "raw.githubusercontent.com (Range 续传)",
+          "codeload tarball"
+        ]
+      },
+      {
+        "path": "大肥鱼.cdi3.json",
+        "bytes": 53272,
+        "sha256": "24d1a66f530153b2b4c0c528b4bdf305f18ce6aa790d5b8d2612dbb641b0d746",
+        "channels": [
+          "raw.githubusercontent.com",
+          "codeload tarball"
+        ]
+      },
+      {
+        "path": "大肥鱼.physics3.json",
+        "bytes": 217421,
+        "sha256": "eb5f6cac515123a8b90ba476c898ffea28ed8b560e7be5fe82e096c5d7e21415",
+        "channels": [
+          "raw.githubusercontent.com (Range 续传)",
+          "codeload tarball"
+        ]
+      },
+      {
+        "path": "大肥鱼.png",
+        "bytes": 682204,
+        "sha256": "d5833656f9d48b5039e25598e2dd3f2ca59123a78353926d0d8bf0af0ed4b435",
+        "channels": [
+          "raw.githubusercontent.com",
+          "codeload tarball"
+        ]
+      }
+    ]
   },
   "assetLevel": "metadata-only",
   "live2d": {

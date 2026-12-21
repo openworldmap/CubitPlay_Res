@@ -874,10 +874,22 @@
   "integrity": {
     "verified": true,
     "verifiedAt": "2026-12-21",
-    "method": "codeload tarball 全量下载 + 逐文件字节校验；Live2D 解析器验证引用图闭合（57 引用 / 0 缺失）、moc3 魔数 MOC3 v4、动作 8 组、表情 44 个",
+    "method": "codeload tarball 全量下载 + 逐文件字节校验；Live2D 解析器验证引用图闭合（57 引用 / 0 缺失）、moc3 魔数 MOC3 v4、动作 8 组、表情 44 个；**双通道交叉验证**：raw.githubusercontent.com 单文件 Range 续传 与 codeload 整仓 tarball 两条独立通道产出的 SHA-256 逐字节一致（texture_01.png = 39a6da77…d43b9；纹理整体 5 个对象经 CDN 内容级校验）",
     "notes": "模型素材许可为 CC BY-NC-SA 4.0（上游 LICENSE 的 MIT 只覆盖代码，见 NOTICE.upstream.md）。表情与动作登记在 VTube Studio 的 manifest.json 中，model3.json 本身不引用 —— 解析器已支持该形态。",
     "notVendored": false,
-    "verificationLevel": "local-byte-verified"
+    "verificationLevel": "local-byte-verified",
+    "crossChannelVerified": true,
+    "crossChannelPairs": [
+      {
+        "path": "assets/model/c_0120.2048/texture_01.png",
+        "bytes": 90177,
+        "sha256": "39a6da7736cbae495494be1dfe515874a2e4fe72c21f399c47da33924b3d43b9",
+        "channels": [
+          "raw.githubusercontent.com (Range 续传)",
+          "codeload tarball"
+        ]
+      }
+    ]
   },
   "assetLevel": "full",
   "live2d": {

@@ -265,6 +265,19 @@ def run_ingest(repo: Path, cand: dict, extra=None):
     return r.returncode, r.stdout + r.stderr
 
 
+def run_validate(repo: Path, extra=None):
+    """在给定 repo 根下跑 validate.py --strict。
+
+    注意：validate.py 依赖 assets/ 全量 + catalog/schema，
+    因此调用方需自行把需要的目录铺好。
+    """
+    cmd = [sys.executable, str(repo / "tools" / "validate.py"), "--strict"]
+    if extra:
+        cmd += extra
+    r = subprocess.run(cmd, capture_output=True, text=True, cwd=str(repo))
+    return r.returncode, r.stdout + r.stderr
+
+
 def make_cand_file(tmp: Path, cand: dict) -> Path:
     p = tmp / "cands.json"
     p.write_text(json.dumps([cand], ensure_ascii=False), encoding="utf-8")
@@ -400,6 +413,66 @@ def mut_ingest_missing_pkg_dir():
         check("I19 错误信息可读", "不存在" in out, out[-200:])
 
 
+
+def mut_schema_crosschannel_bad_sha():
+    """跨通道互证记录里的 SHA-256 格式非法 → schema 必须拒绝。
+
+    跨通道互证是完整性声明的核心；如果 schema 允许随便写哈希，
+    这个字段就只是装饰，审计时无法作为证据。
+    """
+    import json as _json
+    import shutil as _sh
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        repo = tmp / "repo"
+        (repo / "catalog" / "schemas").mkdir(parents=True)
+        (repo / "assets").mkdir(parents=True)
+        (repo / "tools").mkdir(parents=True)
+        _sh.copy2(REPO_ROOT / "catalog" / "schemas" / "asset-manifest.schema.json",
+                  repo / "catalog" / "schemas" / "asset-manifest.schema.json")
+        _sh.copy2(REPO_ROOT / "tools" / "validate.py", repo / "tools" / "validate.py")
+        _sh.copytree(REPO_ROOT / "assets" / "dsh-whale-girl-live2d",
+                     repo / "assets" / "dsh-whale-girl-live2d")
+        mf = repo / "assets" / "dsh-whale-girl-live2d" / "manifest.json"
+        m = _json.loads(mf.read_text(encoding="utf-8"))
+        m["integrity"]["crossChannelPairs"][0]["sha256"] = "NOT-A-HASH"
+        mf.write_text(_json.dumps(m, ensure_ascii=False, indent=2) + "\n",
+                      encoding="utf-8")
+        rc, out = run_validate(repo, ["--strict"])
+        check("S1 非法 SHA-256 被 schema 拒绝", rc != 0, out[-300:])
+        check("S1b 校验器确实跑起来了",
+              "can't open file" not in out, out[-300:])
+        check("S2 错误指向 crossChannelPairs",
+              "crossChannelPairs" in out and "sha256" in out, out[-300:])
+
+
+def mut_schema_crosschannel_single_channel():
+    """跨通道互证至少要 2 条通道 → 1 条必须被拒绝。"""
+    import json as _json
+    import shutil as _sh
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        repo = tmp / "repo"
+        (repo / "catalog" / "schemas").mkdir(parents=True)
+        (repo / "assets").mkdir(parents=True)
+        (repo / "tools").mkdir(parents=True)
+        _sh.copy2(REPO_ROOT / "catalog" / "schemas" / "asset-manifest.schema.json",
+                  repo / "catalog" / "schemas" / "asset-manifest.schema.json")
+        _sh.copy2(REPO_ROOT / "tools" / "validate.py", repo / "tools" / "validate.py")
+        _sh.copytree(REPO_ROOT / "assets" / "dsh-whale-girl-live2d",
+                     repo / "assets" / "dsh-whale-girl-live2d")
+        mf = repo / "assets" / "dsh-whale-girl-live2d" / "manifest.json"
+        m = _json.loads(mf.read_text(encoding="utf-8"))
+        m["integrity"]["crossChannelPairs"][0]["channels"] = ["only-one"]
+        mf.write_text(_json.dumps(m, ensure_ascii=False, indent=2) + "\n",
+                      encoding="utf-8")
+        rc, out = run_validate(repo, ["--strict"])
+        check("S3 单通道不得声称已互证", rc != 0, out[-300:])
+        check("S3b 校验器确实跑起来了",
+              "can't open file" not in out, out[-300:])
+        check("S4 错误指向 channels",
+              "channels" in out, out[-300:])
+
 MUTATIONS = [
     mut_parser_baseline,
     mut_parser_missing_texture,
@@ -415,6 +488,8 @@ MUTATIONS = [
     mut_ingest_incomplete_pkg_rejected,
     mut_ingest_dry_run_no_side_effect,
     mut_ingest_missing_pkg_dir,
+    mut_schema_crosschannel_bad_sha,
+    mut_schema_crosschannel_single_channel,
 ]
 
 

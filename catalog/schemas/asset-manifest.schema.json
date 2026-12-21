@@ -603,6 +603,51 @@
             "upstream-declared"
           ],
           "description": "local-byte-verified=文件已在本机下载并做字节级验证（GLB 容器长度、VRM 结构解析）；upstream-declared=文件未本地验证，元数据取自上游权威清单（catalog.json / SHA256SUMS）。"
+        },
+        "crossChannelVerified": {
+          "type": "boolean",
+          "description": "是否已用两条独立下载通道对同一文件做交叉验证（SHA-256 逐字节一致）。单通道自证只能证明『下载未损坏』；双通道互证才能排除通道侧污染。"
+        },
+        "crossChannelPairs": {
+          "type": "array",
+          "description": "跨通道交叉验证的样本记录（文件级）。",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "bytes",
+              "sha256",
+              "channels"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400,
+                "description": "相对于模型包根的路径。"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "文件字节数。"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "description": "小写十六进制 SHA-256。"
+              },
+              "channels": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "参与交叉验证的通道名，至少 2 条。"
+              }
+            }
+          }
         }
       }
     },
