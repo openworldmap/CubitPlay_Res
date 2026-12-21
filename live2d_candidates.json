@@ -7,7 +7,8 @@
     "本台账同时记录**被否决**的候选与理由 —— 负面证据与正面证据同等重要，",
     "避免下次重复走同一条死路。",
     "格式约定：status=ingested 已入库 / status=selected 待入库 / status=rejected 已否决。",
-    "格式说明：Live2D 子系统当前只覆盖 **Cubism 格式**（.model3.json / .moc3）。LangCore character pack 是另一种容器（pack.json + rig.json + PNG 图层），需要独立解析分支 —— 本仓暂按候选记录，未入库。"
+    "格式说明：Live2D 子系统当前只覆盖 **Cubism 格式**（.model3.json / .moc3）。LangCore character pack 是另一种容器（pack.json + rig.json + PNG 图层），需要独立解析分支 —— 本仓暂按候选记录，未入库。",
+    "『大肥鱼 Q 版』与『Grok』两个仓库都是**双格式仓库**（Cubism 3 + LangCore），收录时需按目录区分许可范围 —— 根目录 Cubism 部分与 characters/ 下的 LangCore 部分适用**不同的条款**，不能笼统按仓库级许可一刀切。"
   ],
   "channels": [
     {
@@ -259,14 +260,43 @@
     },
     {
       "slug": "grok-langcore",
-      "name": "Grok LangCore Live2D 角色包",
-      "format": "langcore",
+      "name": "Grok Live2D（Cubism 3 + LangCore 双格式）",
+      "format": "cubism3 + langcore",
       "status": "selected",
-      "assetLevel": "",
+      "assetLevel": "metadata-only",
       "repository": "https://github.com/guxixi278/grok-live2d",
-      "why": "含结构完整的 Cubism 3 Grok 模型（model3.json / moc3 / atlas.png / 动作 / 3 个表情）。",
-      "blocker": "许可证是**未生效草案**（待权利人确认），且为 CC BY-NC-ND 4.0 —— NC-ND 禁止演绎，等于禁止再分发改版。",
-      "nextStep": "权利人确认生效前，只可 metadata-only"
+      "why": "**双格式仓库**：根目录是 Cubism 3 模型（Grok.moc3 / atlas.png / Idle.motion3.json / 3 个 exp3），characters/grok/ 是 LangCore 拆层包（25 个部件，1752x2336）。是本次调研中唯一提供 Cubism 形态的 AI 品牌。",
+      "blocker": "**双重阻断**：① 根目录 Cubism 模型（moc3 / atlas.png / cmo3）**没有任何许可声明** —— 仓库根无 LICENSE 文件，README 与 LICENSE.md 都只覆盖 characters/grok/ 的 LangCore 美术素材；② LangCore 美术素材为 CC BY-NC-ND 4.0 **草案，待权利人确认**，ND 禁止演绎即禁止再分发改版。",
+      "nextStep": "权利人确认生效前，只可 metadata-only",
+      "structure": {
+        "cubism": {
+          "mainFile": "Grok.model3.json",
+          "moc": "Grok.moc3",
+          "mocBytes": 1468864,
+          "mocMagic": "MOC3 v4",
+          "texture": "atlas.png",
+          "textureBytes": 2030823,
+          "motions": 1,
+          "expressions": 3,
+          "referencedFiles": 6,
+          "missingReferences": 0,
+          "extra": "Grok.cmo3（5,307,060B，附加模型数据）"
+        },
+        "langcore": {
+          "parts": 25,
+          "canvas": "1752x2336",
+          "rigSchema": 2
+        }
+      },
+      "license": {
+        "spdxId": "未声明（Cubism 部分）/ CC-BY-NC-ND-4.0 草案（LangCore 美术）",
+        "commercialUse": false,
+        "attributionRequired": true,
+        "shareAlike": false,
+        "status": "Cubism 部分授权不明；LangCore 美术为 NC-ND 草案待确认"
+      },
+      "verifyMethod": "codeload tarball 全量下载（47 成员 / 14,695,447 B）+ 逐文件字节校验；Live2D 解析器验证 Cubism 引用闭合（6/6）",
+      "verifyNotes": "已用本仓解析器实测：moc3 魔数 MOC3 v4、纹理 1 / 动作 1 / 表情 3、引用闭合 6 引用 0 缺失。GitHub API license 端点返回 404（仓库无根 LICENSE）。"
     },
     {
       "slug": "deepseek-chan-3d-reference",
@@ -314,6 +344,12 @@
       "reason": "许可为 CC BY-NC-ND 4.0 且明确「草案，待权利人确认」；ND（禁止演绎）意味着不得改作后再分发。",
       "usable": false,
       "level": "metadata-only"
+    },
+    {
+      "target": "guxixi278/grok-live2d 根目录的 Cubism 3 模型（Grok.moc3 / atlas.png / Grok.cmo3）",
+      "reason": "仓库根**无 LICENSE 文件**（GitHub license API 返回 404），README 与 characters/grok/LICENSE.md 均只覆盖 LangCore 美术素材，Cubism 部分**授权不明** → 按本仓规则只能 metadata-only。",
+      "usable": false,
+      "level": "metadata-only"
     }
   ],
   "brandCoverage": [
@@ -351,7 +387,7 @@
       "langcore": [
         "grok 角色包（许可草案）"
       ],
-      "note": "另有 guxixi278/grok-live2d 的 Cubism 3 Grok 模型，但许可同为 CC BY-NC-ND 草案"
+      "note": "**实测确认**：guxixi278/grok-live2d 根目录是完整的 Cubism 3 模型（moc3 魔数 MOC3 v4 / atlas 2.0MB / 1 动作 / 3 表情 / 引用闭合 6-6）。但仓库根**无 LICENSE**，Cubism 部分授权不明；LangCore 美术为 NC-ND 草案 → 两者都只能 metadata-only。"
     },
     {
       "brand": "Codex",
