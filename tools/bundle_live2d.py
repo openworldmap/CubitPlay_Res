@@ -65,6 +65,9 @@ EXCLUDE_DIRS = {"__pycache__", ".git", ".git-lfs"}
 # 只收录这些工具 —— 归档不需要下载器/爬虫等外围工具
 TOOL_INCLUDE = {
     "live2d_parser.py",
+    "langcore_parser.py",
+    "test_langcore_parser.py",
+    "test_langcore_mutations.py",
     "ingest_live2d.py",
     "scan_live2d.py",
     "test_live2d_parser.py",
@@ -180,6 +183,8 @@ def _run_in_archive(root: Path, script: str, args: list[str]) -> dict:
 VERIFY_STEPS = [
     ("tools/test_live2d_parser.py", []),
     ("tools/test_live2d_mutations.py", []),
+    ("tools/test_langcore_parser.py", []),
+    ("tools/test_langcore_mutations.py", []),
     ("tools/test_validate_vrm.py", []),
     # manifest 契约校验：归档内含完整 catalog/index.json + Live2D 资产
     ("tools/validate.py", ["--strict"]),
@@ -193,6 +198,7 @@ import json, sys
 from pathlib import Path
 sys.path.insert(0, "tools")
 from live2d_parser import parse_live2d_package, validate_live2d_package
+from langcore_parser import parse_langcore_pack, validate_langcore_pack
 
 bad = 0
 rows = []
@@ -205,17 +211,26 @@ for mf in sorted(Path("assets").glob("*/manifest.json")):
         rows.append({"slug": meta["slug"], "level": "metadata-only",
                      "skipped": True})
         continue
-    f = parse_live2d_package(pkg)
-    v = validate_live2d_package(pkg)
+    fmt = (meta.get("live2d") or {}).get("format", "cubism")
+    # 两种容器格式用各自的解析器 —— 不共用实现
+    if fmt == "langcore":
+        f = parse_langcore_pack(pkg)
+        v = validate_langcore_pack(pkg)
+        counts = f["counts"]
+    else:
+        f = parse_live2d_package(pkg)
+        v = validate_live2d_package(pkg)
+        counts = f["counts"]
     if not v["ok"]:
         bad += 1
     rows.append({
         "slug": meta["slug"],
+        "format": fmt,
         "ok": v["ok"],
         "referenced": f["referencedCount"],
         "missing": f["missingCount"],
-        "motions": f["counts"]["motions"],
-        "expressions": f["counts"]["expressions"],
+        "motions": counts["motions"],
+        "expressions": counts["expressions"],
         "errors": v["errors"],
     })
 print(json.dumps({"bad": bad, "rows": rows}, ensure_ascii=False))
@@ -272,11 +287,24 @@ def build(out_path: Path) -> dict:
             encoding="utf-8")
 
         # ── 3. 打包 ──
+        # ⚠️ 必须保留**空目录** —— 资产契约要求每个资产都有 preview/ 目录，
+        #    而 tar 默认只收文件，空目录会整个消失，
+        #    导致解压后 validate.py 报「缺少必备目录 preview/」。
         out_path.parent.mkdir(parents=True, exist_ok=True)
         members = [p for p in sorted(tmpdir.rglob("*")) if p.is_file()]
         with tarfile.open(out_path, "w:gz") as tf:
             for p in members:
                 tf.add(p, arcname=p.relative_to(tmpdir).as_posix())
+            member_arcs = {p.relative_to(tmpdir).as_posix() for p in members}
+            for d in sorted(tmpdir.rglob("*")):
+                if d.is_dir():
+                    arc = d.relative_to(tmpdir).as_posix()
+                    # 只补那些没有任何文件落在其下的目录
+                    if not any(a.startswith(arc + "/") for a in member_arcs):
+                        ti = tarfile.TarInfo(arc)
+                        ti.type = tarfile.DIRTYPE
+                        ti.mode = 0o755
+                        tf.addfile(ti)
 
         size = out_path.stat().st_size
         h = hashlib.sha256(out_path.read_bytes()).hexdigest()

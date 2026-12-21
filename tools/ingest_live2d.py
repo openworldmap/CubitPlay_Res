@@ -38,6 +38,11 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from langcore_parser import (
+    LangCoreError,
+    parse_langcore_pack,
+    validate_langcore_pack,
+)
 from live2d_parser import (  # noqa: E402
     Live2DError, parse_live2d_package, validate_live2d_package,
 )
@@ -91,6 +96,46 @@ def classify(rel: str):
     return ("supplementary", "other")
 
 
+def detect_format(pkg_dir: Path, cand: dict) -> str:
+    """探测角色包的容器格式。
+
+    优先用候选里显式声明的 ``format``，否则按目录内容自动判定：
+
+    - 有 ``rig.json``（或候选声明 format=langcore）→ langcore
+    - 有 ``*.model3.json`` / ``*.model.json``        → cubism
+    """
+    explicit = (cand.get("format") or "").strip().lower()
+    if explicit in ("langcore", "cubism"):
+        return explicit
+    pkg_dir = Path(pkg_dir)
+    if (pkg_dir / "rig.json").is_file():
+        return "langcore"
+    if list(pkg_dir.glob("*.model3.json")) or list(pkg_dir.glob("*.model.json")):
+        return "cubism"
+    return "cubism"
+
+
+def parse_package(pkg_dir: Path, cand: dict):
+    """按格式派发到对应解析器，返回 (facts, fmt)。
+
+    两种格式的解析器**完全独立** —— Cubism 的魔数校验、清单形态判定
+    对 LangCore 不适用，反之亦然。
+    """
+    fmt = detect_format(pkg_dir, cand)
+    if fmt == "langcore":
+        facts = parse_langcore_pack(pkg_dir, cand.get("mainFile"))
+        return facts, fmt
+    facts = parse_live2d_package(pkg_dir, cand.get("mainFile"))
+    return facts, fmt
+
+
+def validate_package(pkg_dir: Path, cand: dict, fmt: str):
+    """按格式派发到对应校验器。"""
+    if fmt == "langcore":
+        return validate_langcore_pack(pkg_dir, cand.get("mainFile"))
+    return validate_live2d_package(pkg_dir, cand.get("mainFile"))
+
+
 def collect_package_files(pkg_dir: Path, main_name: str | None):
     """列出模型包内所有应当入库的文件（相对 pkg_dir 的路径）。
 
@@ -109,9 +154,74 @@ def collect_package_files(pkg_dir: Path, main_name: str | None):
     return out
 
 
+def _display_name(cand: dict) -> dict:
+    """displayName 必须是 {语言标签: 显示名} 的对象。
+
+    候选里为了好写可能直接给一个字符串 —— 这里补成 ``{"zh-CN": ...}``。
+    """
+    dn = cand.get("displayName")
+    if isinstance(dn, dict):
+        return dn or {"zh-CN": cand.get("name", "未命名")}
+    if isinstance(dn, str) and dn.strip():
+        return {"zh-CN": dn.strip()}
+    return {"zh-CN": cand.get("name", "未命名")}
+
+
+def _live2d_block(facts: dict, fmt: str, redistributed: bool) -> dict:
+    """构造 live2d 结构块。
+
+    Cubism 与 LangCore 的结构事实**字段不同**，不能塞在同一套字段里 ——
+    LangCore 没有 moc、没有动作/表情、Cubism 没有 parts/groups。
+    但它们共享 format / mainFile / referencedFiles / integrity 等公共字段，
+    以便下游工具用同一套查询逻辑区分处理。
+    """
+    common = {
+        "format": fmt,
+        "mainFile": facts.get("mainFile"),
+        "referencedFiles": facts.get("referencedFiles", []),
+        "missingReferences": facts.get("missingFiles", []),
+        "orphanFiles": facts.get("orphanFiles", []),
+        "integrity": "verified-local" if redistributed else "upstream-declared",
+        "parserVersion": PARSER_VERSION,
+    }
+
+    if fmt == "langcore":
+        canvas = facts.get("canvas") or [None, None]
+        common.update({
+            "rigFile": facts.get("mainFile"),
+            "rigSchema": facts.get("rigSchema"),
+            "rigVersion": facts.get("rigVersion"),
+            "canvas": canvas,
+            "partCount": facts.get("partCount"),
+            "partGroups": facts.get("groups"),
+            "duplicateZIndex": facts.get("duplicateZIndex", []),
+            # LangCore 用「部件」而非「纹理」计数
+            "textures": [],
+            "motionFiles": [],
+            "expressionFiles": [],
+        })
+        return common
+
+    # Cubism
+    common.update({
+        "cubismGeneration": facts.get("cubismGeneration"),
+        "cubismVersion": (str(facts["version"])
+                          if facts.get("version") is not None else None),
+        "mocFile": (facts.get("roles", {}).get("moc3")
+                    or facts.get("roles", {}).get("moc2") or [None])[0],
+        "textures": facts.get("roles", {}).get("texture", []),
+        "motionFiles": sorted({m["file"] for m in facts.get("motions", [])}),
+        "expressionFiles": sorted({e["file"]
+                                   for e in facts.get("expressions", [])}),
+        "physicsFiles": facts.get("roles", {}).get("physics", []),
+        "userDataFiles": facts.get("roles", {}).get("userdata", []),
+    })
+    return common
+
+
 def build_manifest(cand: dict, facts: dict, pkg_dir: Path,
                    adir: Path, redistributed: bool, retrieved: str,
-                   blocked_reason: str | None):
+                   blocked_reason: str | None, fmt: str = "cubism"):
     """构造 manifest。结构与 VRM 资产一致，附加 live2d 结构块。"""
     files = []
     total = 0
@@ -119,13 +229,14 @@ def build_manifest(cand: dict, facts: dict, pkg_dir: Path,
         src = pkg_dir / rel
         size = src.stat().st_size
         total += size
-        role, fmt = classify(rel.name)
+        # ⚠️ 不要用 fmt 做局部变量名 —— 它会遮蔽函数参数 fmt（容器格式）。
+        role, file_fmt = classify(rel.name)
         if rel.name == facts.get("mainFile"):
             role = "model"
         entry = {
             "id": str(rel).replace("/", "__"),
             "role": role,
-            "format": fmt,
+            "format": file_fmt,
             "path": "files/%s" % rel.as_posix(),
             "size": size,
             "checksum": {"algo": "md5", "value": _md5(src)},
@@ -146,8 +257,12 @@ def build_manifest(cand: dict, facts: dict, pkg_dir: Path,
         _cv = str(_cv)
 
     technical = {
-        "cubismGeneration": facts.get("cubismGeneration"),
-        "cubismVersion": _cv,
+        # Cubism 专属字段：LangCore 没有 moc / 代次概念，
+        # 写 null 会触发 schema 的 integer 类型校验失败。
+        **({} if fmt == "langcore" else {
+            "cubismGeneration": facts.get("cubismGeneration"),
+            "cubismVersion": _cv,
+        }),
         "mocCount": len(facts.get("roles", {}).get("moc3", []))
                      + len(facts.get("roles", {}).get("moc2", [])),
         "motions": counts.get("motions", 0),
@@ -168,8 +283,20 @@ def build_manifest(cand: dict, facts: dict, pkg_dir: Path,
         main_entry["technical"] = technical
 
     lic = cand.get("license") or {}
-    att = cand.get("credits") or []
+    att = list(cand.get("credits") or [])
+    # 候选没显式给 credits 时，从 attribution 字段推导
+    if not att and isinstance(cand.get("attribution"), dict):
+        a = cand["attribution"]
+        if a.get("creator"):
+            att.append({"role": "原作者 / 制作者", "name": a["creator"]})
+        if a.get("sourceUrl"):
+            att.append({"role": "来源", "name": a["sourceUrl"],
+                        "url": a["sourceUrl"]})
     attribution_text = cand.get("attributionText") or ""
+    if not attribution_text and att:
+        attribution_text = " / ".join(
+            "%s: %s" % (c.get("role", ""), c.get("name", ""))
+            for c in att)
 
     cubism_version = facts.get("version")
     if cubism_version is not None:
@@ -179,9 +306,12 @@ def build_manifest(cand: dict, facts: dict, pkg_dir: Path,
         "schemaVersion": "1.0",
         "slug": cand["slug"],
         "name": cand.get("name", cand["slug"]),
-        "displayName": cand.get("displayName", {}),
+        "displayName": _display_name(cand),
         "summary": cand.get("summary", ""),
-        "category": cand.get("category", "character-2d-live2d"),
+        "category": cand.get(
+            "category",
+            "character-2d-langcore" if fmt == "langcore"
+            else "character-2d-live2d"),
         "tags": cand.get("tags", []),
         "version": cand.get("version", "1.0.0"),
         "updated": cand.get("updated", retrieved),
@@ -223,25 +353,7 @@ def build_manifest(cand: dict, facts: dict, pkg_dir: Path,
                                  else "upstream-declared",
         },
         "assetLevel": "full" if redistributed else "metadata-only",
-        "live2d": {
-            "mainFile": main_rel,
-            "cubismGeneration": facts.get("cubismGeneration"),
-            "cubismVersion": cubism_version,
-            "mocFile": (facts.get("roles", {}).get("moc3")
-                        or facts.get("roles", {}).get("moc2") or [None])[0],
-            "textures": facts.get("roles", {}).get("texture", []),
-            "motionFiles": sorted({m["file"] for m in facts.get("motions", [])}),
-            "expressionFiles": sorted({e["file"]
-                                       for e in facts.get("expressions", [])}),
-            "physicsFiles": facts.get("roles", {}).get("physics", []),
-            "userDataFiles": facts.get("roles", {}).get("userdata", []),
-            "referencedFiles": facts.get("referencedFiles", []),
-            "missingReferences": facts.get("missingFiles", []),
-            "orphanFiles": facts.get("orphanFiles", []),
-            "integrity": "verified-local" if redistributed
-                         else "upstream-declared",
-            "parserVersion": PARSER_VERSION,
-        },
+        "live2d": _live2d_block(facts, fmt, redistributed),
     }
     if cand.get("officialNote"):
         manifest["summary"] = manifest["summary"] + "\n\n" + cand["officialNote"]
@@ -264,12 +376,12 @@ def ingest_one(cand: dict, opts) -> dict:
                 "error": "模型包目录不存在: %s" % pkg_dir}
 
     try:
-        facts = parse_live2d_package(pkg_dir, cand.get("mainFile"))
-    except Live2DError as e:
+        facts, fmt = parse_package(pkg_dir, cand)
+    except (Live2DError, LangCoreError) as e:
         return {"slug": slug, "ok": False, "error": str(e)}
 
     # 完整性：被引用的文件必须齐全
-    vres = validate_live2d_package(pkg_dir, cand.get("mainFile"))
+    vres = validate_package(pkg_dir, cand, fmt)
     if not vres["ok"]:
         return {"slug": slug, "ok": False,
                 "error": "模型包完整性校验失败: %s" % "; ".join(vres["errors"])}
@@ -295,7 +407,7 @@ def ingest_one(cand: dict, opts) -> dict:
     (adir / "preview").mkdir(parents=True, exist_ok=True)
 
     manifest, total = build_manifest(cand, facts, pkg_dir, adir,
-                                     redistributed, retrieved, reason)
+                                     redistributed, retrieved, reason, fmt)
 
     # 落地文件（仅可再分发时）
     if redistributed:
@@ -331,9 +443,15 @@ def ingest_one(cand: dict, opts) -> dict:
 
     write_text(adir / "manifest.json",
                json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-    write_text(adir / "LICENSE", cand.get("licenseText", ""))
-    write_text(adir / "NOTICE.md", cand.get("noticeText", ""))
-    write_text(adir / "README.md", cand.get("readmeText", ""))
+    # ⚠️ 只有候选**显式提供**文本时才写。
+    #    否则会把已有的 LICENSE / NOTICE.md / README.md 覆盖成空文件
+    #    （重新入库时把之前写好的说明抹掉了）。
+    for _fn, _key in (("LICENSE", "licenseText"),
+                       ("NOTICE.md", "noticeText"),
+                       ("README.md", "readmeText")):
+        _txt = cand.get(_key)
+        if _txt:
+            write_text(adir / _fn, _txt)
 
     # 额外随附文件（上游许可原文、来源存档等）
     # ⚠️ 这些文件**不在** files[] 里登记 —— 它们是文档，不是模型资源。

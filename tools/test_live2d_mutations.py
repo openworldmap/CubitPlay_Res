@@ -296,7 +296,9 @@ def mut_ingest_full():
         repo = tmp / "repo"
         (repo / "assets").mkdir(parents=True)
         (repo / "tools").mkdir(parents=True)
-        for f in ("ingest_live2d.py", "live2d_parser.py"):
+        # ingest_live2d.py 现在按格式派发，需要两个解析器都在
+        for f in ("ingest_live2d.py", "live2d_parser.py",
+                  "langcore_parser.py"):
             shutil.copy2(REPO_ROOT / "tools" / f, repo / "tools" / f)
         rc, out = run_ingest(repo, cand)
         check("I1 入库成功", rc == 0, out[-300:])
@@ -334,7 +336,9 @@ def mut_ingest_metadata_only():
         repo = tmp / "repo"
         (repo / "assets").mkdir(parents=True)
         (repo / "tools").mkdir(parents=True)
-        for f in ("ingest_live2d.py", "live2d_parser.py"):
+        # ingest_live2d.py 现在按格式派发，需要两个解析器都在
+        for f in ("ingest_live2d.py", "live2d_parser.py",
+                  "langcore_parser.py"):
             shutil.copy2(REPO_ROOT / "tools" / f, repo / "tools" / f)
         rc, out = run_ingest(repo, cand)
         check("I9 metadata-only 入库成功", rc == 0, out[-300:])
@@ -368,7 +372,9 @@ def mut_ingest_incomplete_pkg_rejected():
         repo = tmp / "repo"
         (repo / "assets").mkdir(parents=True)
         (repo / "tools").mkdir(parents=True)
-        for f in ("ingest_live2d.py", "live2d_parser.py"):
+        # ingest_live2d.py 现在按格式派发，需要两个解析器都在
+        for f in ("ingest_live2d.py", "live2d_parser.py",
+                  "langcore_parser.py"):
             shutil.copy2(REPO_ROOT / "tools" / f, repo / "tools" / f)
         rc, out = run_ingest(repo, cand)
         check("I14 不完整模型包被拒绝", rc != 0, out[-200:])
@@ -388,7 +394,9 @@ def mut_ingest_dry_run_no_side_effect():
         repo = tmp / "repo"
         (repo / "assets").mkdir(parents=True)
         (repo / "tools").mkdir(parents=True)
-        for f in ("ingest_live2d.py", "live2d_parser.py"):
+        # ingest_live2d.py 现在按格式派发，需要两个解析器都在
+        for f in ("ingest_live2d.py", "live2d_parser.py",
+                  "langcore_parser.py"):
             shutil.copy2(REPO_ROOT / "tools" / f, repo / "tools" / f)
         rc, out = run_ingest(repo, cand, ["--dry-run"])
         check("I16 dry-run 退出码 0", rc == 0, out[-200:])
@@ -406,7 +414,9 @@ def mut_ingest_missing_pkg_dir():
         repo = tmp / "repo"
         (repo / "assets").mkdir(parents=True)
         (repo / "tools").mkdir(parents=True)
-        for f in ("ingest_live2d.py", "live2d_parser.py"):
+        # ingest_live2d.py 现在按格式派发，需要两个解析器都在
+        for f in ("ingest_live2d.py", "live2d_parser.py",
+                  "langcore_parser.py"):
             shutil.copy2(REPO_ROOT / "tools" / f, repo / "tools" / f)
         rc, out = run_ingest(repo, cand)
         check("I18 缺包目录被拒绝", rc != 0, out[-200:])

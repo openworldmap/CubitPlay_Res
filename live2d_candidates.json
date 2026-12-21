@@ -82,6 +82,43 @@
       "reachable": true,
       "note": "无可用的模型搜索 API。",
       "use": "—"
+    },
+    {
+      "channel": "LangCore Live2D Studio（引擎自带角色包）",
+      "url": "https://github.com/Misakago/langcore-live2d-studio",
+      "type": "github-repo",
+      "format": "langcore",
+      "codeLicense": "AGPL-3.0",
+      "assetLicenseDefault": "CC BY-NC-ND-4.0",
+      "assetLicenseExceptions": {
+        "ai-deepseek*": "CC BY-NC-SA-4.0（可再分发 + 相同方式共享 → 允许 full 入库）",
+        "ai-mimo": "CC BY-NC（版本未注明）",
+        "其余 AI 品牌包": "作者开放分享声明（非标准开源许可，仅署名个人非商业）→ metadata-only"
+      },
+      "officialAssets": 41,
+      "aiBrandPacks": 18,
+      "listing": [
+        "ai-claude",
+        "ai-deepseek",
+        "ai-deepseek-longdress",
+        "ai-deepseek-notebook",
+        "ai-gemini",
+        "ai-grok",
+        "ai-gpt",
+        "ai-deepseek-mini",
+        "ai-hunyuan",
+        "ai-kimi",
+        "ai-llama",
+        "ai-minimax",
+        "ai-mistral",
+        "ai-glm",
+        "ai-mimo",
+        "ai-seed",
+        "ai-claude-work",
+        "dafeiyu"
+      ],
+      "discovery": "GitHub tree API 枚举 src/characters/ + public/characters/",
+      "notes": "LangCore 引擎仓库**自带 41 个角色包**，其中 18 个为 AI 品牌拟人。许可逐角色不同，不能按仓库默认 CC BY-NC-ND 4.0 一刀切 —— 必须逐包读 LICENSE.md。"
     }
   ],
   "candidates": [
@@ -219,6 +256,61 @@
       },
       "verifyMethod": "codeload tarball 全量下载 + 逐文件字节校验；Live2D 解析器验证引用图闭合（31 引用 / 0 缺失）、moc3 魔数 MOC3 v5、动作 2 组（登记）、表情 21 个（登记）",
       "verifyNotes": "上游 README「二、不允许的使用方式」明确禁止擅自重新分发模型文件（不得重新上传至网盘、素材网站或其他平台供他人直接下载）。故仅 metadata-only 收录，files/ 为空。结构数据来自本地逐字节校验的完整包。"
+    },
+    {
+      "slug": "deepseek-chan-langcore",
+      "format": "langcore",
+      "level": "full",
+      "ingested": true,
+      "role": "DeepSeek 娘（拆层包形态）",
+      "packageDir": "files/",
+      "source": "https://github.com/Misakago/langcore-live2d-studio",
+      "sourcePath": "public/characters/ai-deepseek/",
+      "engine": {
+        "repo": "https://github.com/Misakago/langcore-live2d-studio",
+        "codeLicense": "AGPL-3.0",
+        "defaultAssetLicense": "CC BY-NC-ND-4.0",
+        "assetLicenseOverride": "CC BY-NC-SA-4.0",
+        "overrideNote": "包内 LICENSE.md 明确：适用 AGPL-3.0 与仓库默认 CC BY-NC-ND 4.0 均**不适用**，按原作者 CC BY-NC-SA 4.0 发布",
+        "licenseDoc": "https://github.com/Misakago/langcore-live2d-studio/blob/HEAD/docs/ASSETS_LICENSE.md",
+        "creditsDoc": "https://github.com/Misakago/langcore-live2d-studio/blob/HEAD/public/characters/CREDITS.md"
+      },
+      "attribution": {
+        "originalCreator": "上善无形 / 上善",
+        "redesign": "ZipZipPipe",
+        "sourceArtwork": "https://www.pixiv.net/artworks/148186519"
+      },
+      "redistributable": true,
+      "obligations": [
+        "attribution",
+        "non-commercial",
+        "share-alike"
+      ],
+      "spdx": "CC-BY-NC-SA-4.0",
+      "structure": {
+        "mainFile": "rig.json",
+        "rigSchema": 2,
+        "rigVersion": "1.0.0",
+        "canvas": [
+          1152,
+          1536
+        ],
+        "parts": 39,
+        "groups": {
+          "face": 25,
+          "body": 7,
+          "hair": 4,
+          "accessory": 2,
+          "head": 1
+        },
+        "referenced": 39,
+        "missing": 0,
+        "orphan": 0,
+        "files": 42,
+        "bytes": 1854835
+      },
+      "verifyMethod": "blob API 逐文件下载 + SHA-256 校验 + 本仓 langcore_parser 实跑",
+      "notes": "LangCore 是与 Cubism **不同**的容器格式（明文 rig.json + 部件 PNG，无 moc3）。解析器 tools/langcore_parser.py 与 Cubism 解析器**不共用实现**。"
     },
     {
       "slug": "dafeiyu-q-langcore",
@@ -361,8 +453,10 @@
         "dsh-whale-girl-live2d（full，CC BY-NC-SA 4.0 Cubism 3）"
       ],
       "langcore": [
+        "deepseek-chan-langcore（full，CC BY-NC-SA 4.0，引擎官方角色包）",
         "dafeiyu-q 角色包（Q 版拆层，许可草案）"
-      ]
+      ],
+      "note": "**DeepSeek 是唯一三种形态齐备的品牌**：3D(VRM) / Cubism 3 / LangCore 拆层，且全部 CC BY-NC-SA 4.0 同许可同署名义务。"
     },
     {
       "brand": "Claude",

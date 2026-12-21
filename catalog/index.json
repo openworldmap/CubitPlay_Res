@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "generator": "tools/build_catalog.py",
-  "assetCount": 17,
+  "assetCount": 18,
   "commercialUseAllowed": [
     "codex-pet-3d-cyber-cat",
     "kurocat-naiwa-3d",
@@ -381,6 +381,675 @@
         "repository": "https://github.com/tegnike/deepseek-chan-vrm",
         "path": "DeepSeek-chan.vrm",
         "retrieved": "2026-11-28",
+        "downloadUrl": ""
+      },
+      "verificationLevel": "local-byte-verified",
+      "notVendored": false
+    },
+    {
+      "slug": "deepseek-chan-langcore",
+      "name": "DeepSeek-chan (LangCore 拆层包)",
+      "displayName": {
+        "zh-CN": "DeepSeek 娘 · LangCore character pack"
+      },
+      "summary": "LangCore Live2D Studio 的 DeepSeek 娘拆层角色包：39 个真透明 PNG 部件图层 + rig.json 明文绑定（schema 2）。与本仓 Cubism 3 的「溟月」是同一角色的不同形态。",
+      "category": "character-2d-langcore",
+      "tags": [
+        "2d",
+        "ai-girl",
+        "character-pack",
+        "deepseek",
+        "langcore",
+        "live2d"
+      ],
+      "version": "1.0.0",
+      "updated": "2026-12-21",
+      "assetLevel": "full",
+      "license": {
+        "spdxId": "CC-BY-NC-SA-4.0",
+        "commercialUse": false,
+        "attributionRequired": true,
+        "shareAlike": true,
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "attributionText": "原作者 / 制作者: 上善无形（原角色）· ZipZipPipe（女仆二次设计与拆件） / 来源: https://www.pixiv.net/artworks/148186519",
+      "credits": [
+        {
+          "role": "原作者 / 制作者",
+          "name": "上善无形（原角色）· ZipZipPipe（女仆二次设计与拆件）"
+        },
+        {
+          "role": "来源",
+          "name": "https://www.pixiv.net/artworks/148186519",
+          "url": "https://www.pixiv.net/artworks/148186519"
+        }
+      ],
+      "files": [
+        {
+          "id": "LICENSE.md",
+          "role": "supplementary",
+          "format": "other",
+          "formatVersion": "",
+          "path": "files/LICENSE.md",
+          "size": 3142,
+          "checksum": {
+            "algo": "md5",
+            "value": "d2220288df35e8672614c936e621afa2"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "avatar.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/avatar.png",
+          "size": 228837,
+          "checksum": {
+            "algo": "md5",
+            "value": "01a005a4dc64e3ed5210d7dbb7c3c607"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__arm_L.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/arm_L.png",
+          "size": 45181,
+          "checksum": {
+            "algo": "md5",
+            "value": "0c28f2c6b93729f97337d6964dadc6ad"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__arm_R.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/arm_R.png",
+          "size": 54816,
+          "checksum": {
+            "algo": "md5",
+            "value": "8c04836e718b1f0360d8f828d6d41b3c"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__back_hair.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/back_hair.png",
+          "size": 355383,
+          "checksum": {
+            "algo": "md5",
+            "value": "1eb72c7c1ec9bafed9d79af549de7455"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__body_inner.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/body_inner.png",
+          "size": 242579,
+          "checksum": {
+            "algo": "md5",
+            "value": "ce7d5bef2e9ab846b8072631cca68ce2"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__brow_L.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/brow_L.png",
+          "size": 629,
+          "checksum": {
+            "algo": "md5",
+            "value": "8389570278c825faf26a4ee041a2b1e4"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__brow_R.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/brow_R.png",
+          "size": 713,
+          "checksum": {
+            "algo": "md5",
+            "value": "c2467232385363361e7b4354f8f149d7"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__collar_front.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/collar_front.png",
+          "size": 10084,
+          "checksum": {
+            "algo": "md5",
+            "value": "6257281d2d66139d5ab914d274c79335"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__eye_L_closed.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/eye_L_closed.png",
+          "size": 1283,
+          "checksum": {
+            "algo": "md5",
+            "value": "93adb9aa9d4995f48a5d0dca1092131e"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__eye_L_crease.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/eye_L_crease.png",
+          "size": 359,
+          "checksum": {
+            "algo": "md5",
+            "value": "711347bf07c915b728065a5e04647954"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__eye_L_highlight_main.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/eye_L_highlight_main.png",
+          "size": 393,
+          "checksum": {
+            "algo": "md5",
+            "value": "1a6fd4ba49ce2e592404072bbce24a0f"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__eye_L_iris.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/eye_L_iris.png",
+          "size": 1704,
+          "checksum": {
+            "algo": "md5",
+            "value": "6b83c71db1854a9e27b82b173f7da651"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__eye_L_lashes_lower.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/eye_L_lashes_lower.png",
+          "size": 472,
+          "checksum": {
+            "algo": "md5",
+            "value": "3b486bb38d3b63e888947e1771c7f3a3"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__eye_L_lashes_upper.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/eye_L_lashes_upper.png",
+          "size": 1690,
+          "checksum": {
+            "algo": "md5",
+            "value": "4d433a0ead48784021dec86eee633db8"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__eye_L_sclera.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/eye_L_sclera.png",
+          "size": 1490,
+          "checksum": {
+            "algo": "md5",
+            "value": "2253b2d7bbb1dac5995e4b3dcfd93851"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__eye_L_starry.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/eye_L_starry.png",
+          "size": 1161,
+          "checksum": {
+            "algo": "md5",
+            "value": "aed0ed3182fc3b883cf3f01f0828cf01"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__eye_R_closed.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/eye_R_closed.png",
+          "size": 1123,
+          "checksum": {
+            "algo": "md5",
+            "value": "9f881a61e79f889f8b76d8d5c4515f07"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__eye_R_crease.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/eye_R_crease.png",
+          "size": 323,
+          "checksum": {
+            "algo": "md5",
+            "value": "d760e63e70ba98d9b6339a5861225cfe"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__eye_R_highlight_main.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/eye_R_highlight_main.png",
+          "size": 380,
+          "checksum": {
+            "algo": "md5",
+            "value": "d3bbb2413d8ae1e7658722f0f3414904"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__eye_R_iris.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/eye_R_iris.png",
+          "size": 1569,
+          "checksum": {
+            "algo": "md5",
+            "value": "014cbf8c752aaff02a9e6dd4e22e54d5"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__eye_R_lashes_lower.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/eye_R_lashes_lower.png",
+          "size": 510,
+          "checksum": {
+            "algo": "md5",
+            "value": "d403e52399348187f67f6510b6cbfbb8"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__eye_R_lashes_upper.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/eye_R_lashes_upper.png",
+          "size": 1409,
+          "checksum": {
+            "algo": "md5",
+            "value": "1e29d4cab10bcfbe07359120441acf39"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__eye_R_sclera.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/eye_R_sclera.png",
+          "size": 1333,
+          "checksum": {
+            "algo": "md5",
+            "value": "7e467ab8b52ab951d436b6d2234c0062"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__eye_R_starry.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/eye_R_starry.png",
+          "size": 1039,
+          "checksum": {
+            "algo": "md5",
+            "value": "6a93a5941eb9480876bc527b002587fe"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__face_base.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/face_base.png",
+          "size": 21750,
+          "checksum": {
+            "algo": "md5",
+            "value": "deb81ef105c72346eac6f5b2b7495de0"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__hair_bangs.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/hair_bangs.png",
+          "size": 63574,
+          "checksum": {
+            "algo": "md5",
+            "value": "ed2bc4877dc6c80f29b6d4400c96a887"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__hair_side_L.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/hair_side_L.png",
+          "size": 27408,
+          "checksum": {
+            "algo": "md5",
+            "value": "dc9af0633def55410eca17b472f90556"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__hair_side_R.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/hair_side_R.png",
+          "size": 24039,
+          "checksum": {
+            "algo": "md5",
+            "value": "3b2e3a6b9f95291e2498273308e56321"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__headdress_main.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/headdress_main.png",
+          "size": 40188,
+          "checksum": {
+            "algo": "md5",
+            "value": "dbb33565c62756c94dd71a530bb93c8c"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__jacket_torso.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/jacket_torso.png",
+          "size": 83157,
+          "checksum": {
+            "algo": "md5",
+            "value": "047ae92ddfda25fe77dded0abda53f7e"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__mouth_cavity.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/mouth_cavity.png",
+          "size": 1145,
+          "checksum": {
+            "algo": "md5",
+            "value": "08d4f3391986d86f8edfe8597a526cbf"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__mouth_closed.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/mouth_closed.png",
+          "size": 414,
+          "checksum": {
+            "algo": "md5",
+            "value": "9a38f02e6b47269cc21aa04eaa8cc29c"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__mouth_lip_open.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/mouth_lip_open.png",
+          "size": 725,
+          "checksum": {
+            "algo": "md5",
+            "value": "eaeab3c6b910851fad5be588b821138a"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__mouth_pout.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/mouth_pout.png",
+          "size": 339,
+          "checksum": {
+            "algo": "md5",
+            "value": "00f28cc0e6aa3fd781504e29cbe85d7a"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__mouth_teeth.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/mouth_teeth.png",
+          "size": 435,
+          "checksum": {
+            "algo": "md5",
+            "value": "7e7024a9d4610f6dfc28cd083ecc9be7"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__mouth_tongue.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/mouth_tongue.png",
+          "size": 1042,
+          "checksum": {
+            "algo": "md5",
+            "value": "f20b1c99c0e606af95243a2cb8642234"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__neck_shadow.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/neck_shadow.png",
+          "size": 8333,
+          "checksum": {
+            "algo": "md5",
+            "value": "b1e54d84687dbe4f8c6b33ba4c416565"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__nose.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/nose.png",
+          "size": 264,
+          "checksum": {
+            "algo": "md5",
+            "value": "3e3114743b3b3153cba660c31e821b13"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__skirt_pleated.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/skirt_pleated.png",
+          "size": 544952,
+          "checksum": {
+            "algo": "md5",
+            "value": "a57ebf2be846f0b4604d0b89da1ac730"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "parts__whale_tail.png",
+          "role": "texture",
+          "format": "png",
+          "formatVersion": "",
+          "path": "files/parts/whale_tail.png",
+          "size": 61357,
+          "checksum": {
+            "algo": "md5",
+            "value": "398af262ef08b9f31dcf123320405a8a"
+          },
+          "distributed": true,
+          "technical": {}
+        },
+        {
+          "id": "rig.json",
+          "role": "model",
+          "format": "other",
+          "formatVersion": "",
+          "path": "files/rig.json",
+          "size": 18111,
+          "checksum": {
+            "algo": "md5",
+            "value": "01e4941a330a8e6f2bce38265b5dc67b"
+          },
+          "distributed": true,
+          "technical": {
+            "mocCount": 0,
+            "motions": 0,
+            "motionSlots": 0,
+            "expressions": 0,
+            "physicsSettings": 0,
+            "userData": 0,
+            "parameters": 0,
+            "textures": 39,
+            "referencedFiles": 39,
+            "missingReferences": 0,
+            "orphanFiles": 0,
+            "assetKind": "model",
+            "qualityLevel": "production",
+            "qualityNotes": []
+          }
+        }
+      ],
+      "previews": [
+        {
+          "path": "preview/preview-01.png",
+          "role": "icon",
+          "caption": {
+            "zh-CN": "DeepSeek 娘 · LangCore 角色头像"
+          }
+        },
+        {
+          "path": "preview/preview-02.png",
+          "role": "icon",
+          "caption": {
+            "zh-CN": "面部底图层（face_base 部件）"
+          }
+        }
+      ],
+      "source": {
+        "type": "upstream",
+        "repository": "",
+        "path": "",
+        "retrieved": "2026-12-21",
         "downloadUrl": ""
       },
       "verificationLevel": "local-byte-verified",

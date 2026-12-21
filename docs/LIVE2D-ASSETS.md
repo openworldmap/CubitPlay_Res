@@ -83,6 +83,56 @@ Live2D 与既有 3D/VRM 资产**共用同一套契约**，但**不共用实现**
 
 > ⚠️ Cubism 2 的魔数是 `MOC\0` 而不是 `MOC`。写错会让魔数校验变成恒真断言。
 
+### LangCore character pack（`rig.json` + 部件 PNG）
+
+**这是与 Cubism 完全不同的容器。** Live2D 有多种运行时生态，
+Cubism 只是其中之一 —— 社区引擎 **LangCore Live2D Studio** 用了另一种包结构。
+
+| | Cubism | LangCore |
+|---|---|---|
+| 主文件 | `*.model3.json` / `*.model.json` | `rig.json` |
+| 绑定数据 | `*.moc3` / `*.moc`（编译后二进制） | `rig.json`（明文 JSON，`schema: 2`） |
+| 资源 | 纹理 PNG + 动作 + 表情 | **部件 PNG**（`parts/*.png`，真透明图层） |
+| 引用方式 | `FileReferences.{Textures,Motions,Expressions}` | `parts[].src` |
+| 渲染顺序 | 由 moc 内部决定 | `parts[].zIndex`（**同一 zIndex 即冲突**） |
+| 网格 | 编译在 moc 内 | `parts[].meshCols` / `meshRows` 明文 |
+
+```jsonc
+// rig.json（节选）
+{
+  "schema": 2,
+  "version": "1.0.0",
+  "canvasWidth": 1152,
+  "canvasHeight": 1536,
+  "parts": [
+    {
+      "id": "whale_tail",
+      "group": "body",
+      "zIndex": 12,
+      "pivot": [576, 1200],
+      "meshCols": 16, "meshRows": 18,
+      "src": "./characters/ai-deepseek/parts/whale_tail.png",
+      "bounds": {"x": 480, "y": 1100, "w": 192, "h": 260},
+      "visible": true, "opacity": 1.0
+    }
+  ]
+}
+```
+
+**两个必踩的坑：**
+
+1. **路径基准不一致** —— `parts[].src` 写的是**引擎仓库内**的路径
+   （`./characters/ai-deepseek/parts/x.png`），而包目录里实际是
+   `parts/x.png`。解析器必须做**多基准回退**：
+   包根 → 父目录 → 剥掉 `./` → 剥掉 `<role>/` 前缀 → 只取文件名。
+2. **元文件不是孤儿** —— `LICENSE.md` / `README.md` / `avatar.png`
+   本来就不被 `rig.json` 引用，报成「孤儿资源」是误判。
+
+**解析器独立**：`tools/langcore_parser.py` 与 `tools/live2d_parser.py`
+**不共用实现**。Cubism 的 moc 魔数校验（`MOC3` / `MOC\0`）、
+三种 VTube Studio 清单形态判定，对 LangCore 全不适用；反之亦然。
+共享的只有 manifest / catalog / 严格校验 / 归档 / CI 契约。
+
 ### 目录约定
 
 ```
@@ -201,6 +251,9 @@ Live2D 与既有 3D/VRM 资产**共用同一套契约**，但**不共用实现**
 | `tools/test_live2d_mutations.py` | 入库器变异测试（33 项） |
 
 ```bash
+# LangCore 角色包解析（人类可读）
+python3 tools/langcore_parser.py --dir assets/deepseek-chan-langcore/files
+
 # 扫描
 python3 tools/scan_live2d.py --dir /path/to/model
 
@@ -290,6 +343,17 @@ registered.add(pth[len("files/"):])
 
 ## 九、测试
 
+### 两套解析器、两套测试
+
+| 格式 | 单元测试 | 变异测试 | 解析器 |
+|---|---|---|---|
+| Cubism | `tools/test_live2d_parser.py`（28） | `tools/test_live2d_mutations.py`（39） | `tools/live2d_parser.py` |
+| LangCore | `tools/test_langcore_parser.py`（13） | `tools/test_langcore_mutations.py`（25） | `tools/langcore_parser.py` |
+
+LangCore 测试**单独成文件** —— 两个格式的故障模式完全不同，
+混在一起会让失败原因难定位。
+
+
 | 套件 | 数量 | 覆盖 |
 |---|---|---|
 | `test_live2d_parser.py` | 26 | Cubism 2/3、三种清单形态、`DisplayInfo` 语义、`UserData.meta` 不误判、BOM、中文路径、失败模式 |
@@ -313,6 +377,10 @@ Live2D 的断言很容易写成**恒真**。两个真实例子：
 |---|---|---|---|
 | [`dsh-whale-girl-live2d`](../assets/dsh-whale-girl-live2d/) | `full` | CC BY-NC-SA 4.0 | Cubism 3 · 1 moc + 2 纹理 + 8 动作 + 44 表情 · 57 引用 / 0 缺失 |
 | [`deepseek-chan-live2d`](../assets/deepseek-chan-live2d/) | `metadata-only` | 上游条款 · 禁止再分发 | Cubism 3 · 1 moc(16.5MB) + 5 纹理 4096 + 8 动作 + 23 表情 · 31 引用 / 0 缺失 |
+| [`deepseek-chan-langcore`](../assets/deepseek-chan-langcore/) | `full` | CC BY-NC-SA 4.0 | LangCore · rig.json(schema 2) + 39 部件 PNG · 1152×1536 · 39 引用 / 0 缺失 |
+
+**DeepSeek 娘是唯一三种形态齐备的角色**（3D/VRM + Cubism 3 + LangCore 拆层），
+且三者**同许可（CC BY-NC-SA 4.0）、同署名义务**。
 
 ---
 
@@ -323,17 +391,36 @@ Live2D 的断言很容易写成**恒真**。两个真实例子：
 
 | 品牌 | Cubism 形态 | LangCore 形态 | 说明 |
 |---|:---:|:---:|---|
-| **DeepSeek / 大肥鱼** | ✅ | ✅ | 两个 Cubism 资产已入库（1 full + 1 metadata-only）+ 1 个 Q 版 LangCore 包 |
-| **Claude** | ❌ | ✅ | 仅有 LangCore 拆层包（许可草案） |
+| **DeepSeek / 大肥鱼** | ✅ | ✅ | **三形态齐备**：3D/VRM + Cubism 3(full) + Cubism 3(metadata-only) + LangCore(full) |
+| **Claude** | ❌ | ✅ | 引擎自带 LangCore 拆层包；许可为「作者开放分享声明」（非标准） |
 | **Gemini** | ❌ | ✅ | 同上 |
-| **Grok** | ⚠️ | ✅ | Cubism 模型存在但许可为 NC-ND 草案；LangCore 同 |
+| **Grok** | ⚠️ | ✅ | Cubism 模型存在但根目录无许可声明；LangCore 同 |
 | **Codex** | ❌ | ❌ | 仅 3D 形态已入库 |
 | **Qwen / 千问** | ❌ | ✅ | 仅有 LangCore 包 |
 | **长期娘** | ❌ | ✅ | 仅有 LangCore 包 |
 
-**结论**：可再分发的 Cubism 资源目前只有 DeepSeek 系的两个；Claude / Gemini /
-Grok / Qwen 的 Live2D 资源**全部**是 LangCore 拆层格式，且许可统一为
-**CC BY-NC-ND 4.0 草案（待权利人确认）** —— 既不是 Cubism，也不能 full 入库。
+> 🔍 **新发现**：LangCore 引擎仓库
+> [`Misakago/langcore-live2d-studio`](https://github.com/Misakago/langcore-live2d-studio)
+> **自带 41 个角色包**，其中 **18 个是 AI 品牌拟人**
+> （`ai-claude` / `ai-deepseek` / `ai-gemini` / `ai-grok` / `ai-gpt` / `ai-kimi` /
+> `ai-llama` / `ai-glm` / `ai-hunyuan` / `ai-minimax` / `ai-mistral` / `ai-mimo` /
+> `ai-seed` / `dafeiyu` 等）—— 这是目前**覆盖 AI 品牌最广**的 Live2D 资产源。
+>
+> **但不能一刀切**：引擎代码是 AGPL-3.0，仓库默认素材许可是
+> CC BY-NC-ND 4.0，而**逐包**另有声明：
+>
+> | 角色包 | 许可 | 可否 full 入库 |
+> |---|---|---|
+> | `ai-deepseek` / `ai-deepseek-longdress` / `ai-deepseek-notebook` | **CC BY-NC-SA 4.0**（包内 LICENSE.md 明确排除 AGPL 与仓库默认） | ✅ **可以**（本仓已入库其一） |
+> | `ai-mimo` | CC BY-NC（版本未注明） | ❌ 非标准版本 |
+> | 其余 AI 品牌包 | 「作者开放分享声明」——**非标准开源许可**，仅署名个人非商业 | ❌ 不可再分发 |
+>
+> 详见引擎仓库的 [`docs/ASSETS_LICENSE.md`](https://github.com/Misakago/langcore-live2d-studio/blob/HEAD/docs/ASSETS_LICENSE.md)
+> 与 [`public/characters/CREDITS.md`](https://github.com/Misakago/langcore-live2d-studio/blob/HEAD/public/characters/CREDITS.md)。
+
+**结论**：可再分发的 Live2D 资源目前集中在 DeepSeek 系（Cubism + LangCore 皆可）。
+Claude / Gemini / Grok / Qwen 的 Live2D 资源以 LangCore 拆层格式为主，
+许可为「作者开放分享声明」等**非标准条款** —— 不可再分发，只能 metadata-only。
 
 完整候选清单与通道可达性见 [`live2d_candidates.json`](../live2d_candidates.json)。
 

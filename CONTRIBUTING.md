@@ -534,12 +534,82 @@ python3 tools/build_catalog.py
 ### 7. 测试
 
 ```bash
-python3 tools/test_live2d_parser.py     # 解析器单元测试
-python3 tools/test_live2d_mutations.py  # 入库器变异测试
+python3 tools/test_live2d_parser.py     # Cubism 解析器单元测试
+python3 tools/test_live2d_mutations.py  # Cubism 入库器变异测试
 ```
 
 改了解析器，**必须**同时更新 `tools/test_live2d_parser.py` 的 fixture ——
 变异测试的价值在于证明断言不是恒真。
+
+---
+
+## 加一个 LangCore 角色包（拆层 Live2D）
+
+> LangCore 是**另一种 Live2D 容器**（明文 `rig.json` + 部件 PNG，无 `moc3`），
+> 与 Cubism **不共用实现**。本节流程与上面一节平行，仅解析器与格式字段不同。
+
+### 1. 认格式
+
+```bash
+python3 tools/langcore_parser.py --dir /path/to/pack
+```
+
+包里应该有 `rig.json`（`schema: 2`）和 `parts/*.png`。
+
+### 2. 读许可 —— **逐包读，不要套用仓库默认**
+
+LangCore 引擎仓库的代码是 AGPL-3.0、素材默认 CC BY-NC-ND 4.0，
+但**每个角色包目录下的 `LICENSE.md` 可以单独声明**。
+
+真实例子：`ai-deepseek` 的包内 LICENSE.md 明确写了
+「**不适用** AGPL-3.0，**不套用**仓库默认的 CC BY-NC-ND 4.0」，
+按原作者的 **CC BY-NC-SA 4.0** 发布 —— 这是可再分发的。
+
+引擎侧总则与逐角色署名表：
+
+- <https://github.com/Misakago/langcore-live2d-studio/blob/HEAD/docs/ASSETS_LICENSE.md>
+- <https://github.com/Misakago/langcore-live2d-studio/blob/HEAD/public/characters/CREDITS.md>
+
+**「作者开放分享声明」不是标准开源许可** → 只能 metadata-only。
+
+### 3. 入库
+
+候选清单加 `"format": "langcore"`，其余字段与 Cubism 一致：
+
+```json
+{
+  "slug": "my-langcore-pack",
+  "format": "langcore",
+  "packageDir": "files/",
+  "redistributable": true,
+  "attribution": {
+    "creator": "原作者姓名",
+    "sourceUrl": "https://..."
+  }
+}
+```
+
+```bash
+python3 tools/ingest_live2d.py --candidates cand.json --repo . --dry-run
+python3 tools/ingest_live2d.py --candidates cand.json --repo .
+```
+
+### 4. 两个必踩的坑
+
+1. **路径基准不一致** —— `parts[].src` 写的是引擎仓库内路径
+   （`./characters/<id>/parts/x.png`），包目录里却是 `parts/x.png`。
+   解析器已做多基准回退；**新增解析逻辑时必须保持这个回退**。
+2. **元文件不是孤儿** —— `LICENSE.md` / `README.md` / `avatar.png`
+   本来就不被 `rig.json` 引用，报成孤儿是误判。
+
+### 5. 测试
+
+```bash
+python3 tools/test_langcore_parser.py     # LangCore 解析器单元测试
+python3 tools/test_langcore_mutations.py  # LangCore 变异测试
+```
+
+**测试必须单独成文件** —— 两个格式的故障模式不同，混在一起会让失败原因难定位。
 
 ---
 

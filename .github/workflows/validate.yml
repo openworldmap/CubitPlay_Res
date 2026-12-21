@@ -196,6 +196,14 @@ jobs:
         run: |
           python3 tools/test_live2d_mutations.py
 
+      - name: LangCore 解析器单元测试
+        run: |
+          python3 tools/test_langcore_parser.py
+
+      - name: LangCore 变异测试（断言校验真的会失败）
+        run: |
+          python3 tools/test_langcore_mutations.py
+
       - name: Live2D 模型包解析冒烟（对已入库资产逐包验证引用闭合）
         run: |
           python3 - <<'PY'
@@ -203,6 +211,7 @@ jobs:
           from pathlib import Path
           sys.path.insert(0, 'tools')
           from live2d_parser import parse_live2d_package, validate_live2d_package
+          from langcore_parser import parse_langcore_pack, validate_langcore_pack
           bad = 0
           assets = Path('assets')
           for m in sorted(assets.glob('*/manifest.json')):
@@ -215,8 +224,14 @@ jobs:
                   print(f"  SKIP {slug}  (metadata-only，不落地模型文件)")
                   continue
               pkg = m.parent / 'files'
-              f = parse_live2d_package(pkg)
-              v = validate_live2d_package(pkg)
+              # 两种容器格式用各自的解析器 —— 不共用实现
+              fmt = (d.get('live2d') or {}).get('format', 'cubism')
+              if fmt == 'langcore':
+                  f = parse_langcore_pack(pkg)
+                  v = validate_langcore_pack(pkg)
+              else:
+                  f = parse_live2d_package(pkg)
+                  v = validate_live2d_package(pkg)
               status = 'OK ' if v['ok'] else 'FAIL'
               if not v['ok']:
                   bad += 1

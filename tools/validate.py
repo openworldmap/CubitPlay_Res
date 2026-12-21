@@ -455,9 +455,12 @@ def validate_asset(asset_dir, schema, rep):
         rep.ok(G + "/G", "目录卫生检查通过（无临时文件 / 无密钥 / 无超大普通文件）")
 
     # ── H Live2D 模型包专项 ──
-    # 只对 category=character-2d-live2d 生效；3D/VRM 资产完全不受影响。
+    # 只对 Live2D 类资产生效；3D/VRM 资产完全不受影响。
+    #   character-2d-live2d  = Cubism 容器
+    #   character-2d-langcore = LangCore character pack 容器
     # 判据来自 Live2D 的**模型包**语义：主文件引用的每个文件都必须落地。
-    if manifest.get("category") == "character-2d-live2d":
+    if manifest.get("category") in ("character-2d-live2d",
+                                   "character-2d-langcore"):
         validate_live2d_manifest(asset_dir, manifest, rep)
 
     return manifest
@@ -477,7 +480,7 @@ def validate_live2d_manifest(asset_dir, manifest, rep):
     G = asset_dir.name + "/H"
     l2d = manifest.get("live2d") or {}
     if not l2d:
-        rep.error(G, "category=character-2d-live2d 但缺少 live2d 结构块")
+        rep.error(G, "Live2D 类资产缺少 live2d 结构块")
         return
 
     main_file = l2d.get("mainFile")
@@ -540,6 +543,32 @@ def validate_live2d_manifest(asset_dir, manifest, rep):
                       % ", ".join(p.name for p in on_disk[:3]))
         else:
             rep.ok(G, "metadata-only 资产未落地模型文件")
+
+    # H7 LangCore 专属结构检查
+    fmt = l2d.get("format") or "cubism"
+    if fmt == "langcore":
+        if l2d.get("rigSchema") != 2:
+            rep.error(G, "LangCore rigSchema 应为 2，实际 %r"
+                      % (l2d.get("rigSchema"),))
+        else:
+            rep.ok(G, "LangCore rig schema 2")
+        pc = l2d.get("partCount")
+        if not pc:
+            rep.error(G, "LangCore partCount 为空")
+        else:
+            rep.ok(G, "LangCore 部件数 %d" % pc)
+        dupz = l2d.get("duplicateZIndex") or []
+        if dupz:
+            rep.error(G, "LangCore 存在重复 zIndex: %s" % dupz[:3])
+        else:
+            rep.ok(G, "LangCore 无 zIndex 冲突")
+        canvas = l2d.get("canvas") or []
+        if len(canvas) != 2 or not all(isinstance(x, int) and x > 0
+                                       for x in canvas):
+            rep.error(G, "LangCore canvas 非法: %r" % (canvas,))
+        else:
+            rep.ok(G, "LangCore 画布 %dx%d" % tuple(canvas))
+        return
 
     # H6 Cubism 代次与 moc 魔数自洽
     gen = l2d.get("cubismGeneration")

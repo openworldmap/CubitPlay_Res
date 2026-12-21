@@ -64,7 +64,8 @@
         "font",
         "document",
         "other",
-        "character-2d-live2d"
+        "character-2d-live2d",
+        "character-2d-langcore"
       ],
       "description": "资产大类。新增类型需同时更新本 schema 的 enum。"
     },
@@ -661,7 +662,7 @@
     },
     "live2d": {
       "type": "object",
-      "description": "Live2D 模型包结构事实（仅 category=character-2d-live2d 的资产需要）",
+      "description": "Live2D 模型包结构事实（category=character-2d-live2d 或 character-2d-langcore 的资产需要）。format 区分容器类型：cubism = Cubism .model3.json/.moc3；langcore = LangCore character pack（rig.json + 部件 PNG）。",
       "additionalProperties": false,
       "properties": {
         "mainFile": {
@@ -749,8 +750,82 @@
         "parserVersion": {
           "type": "string",
           "description": "产出该结构的解析器版本"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "cubism",
+            "langcore"
+          ],
+          "description": "Live2D 容器类型。cubism = Cubism 二进制模型（.model3.json + .moc3）；langcore = LangCore character pack（rig.json 明文绑定 + parts/*.png 部件图层）。两者结构与校验规则完全不同，不共用解析器。"
+        },
+        "rigFile": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "LangCore 绑定数据文件名（rig.json）。"
+        },
+        "rigSchema": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "LangCore rig.json 的 schema 版本（当前为 2）。"
+        },
+        "rigVersion": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "LangCore rig.json 的 version 字符串。"
+        },
+        "canvas": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "maxItems": 2,
+          "items": {
+            "type": "integer"
+          },
+          "description": "LangCore 画布尺寸 [width, height]。"
+        },
+        "partCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "LangCore 部件图层数量。"
+        },
+        "partGroups": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "LangCore 部件按 group 统计（如 {\"face\":25,\"body\":7}）。",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "duplicateZIndex": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "LangCore 存在重复的 zIndex 值（渲染顺序冲突，属结构错误）。"
         }
-      }
+      },
+      "required": [
+        "format",
+        "mainFile",
+        "referencedFiles",
+        "missingReferences",
+        "orphanFiles",
+        "integrity"
+      ]
     }
   }
 }

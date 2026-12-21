@@ -75,9 +75,16 @@ python3 tools/bundle_prompts.py --out /path/to/cubitplay_prompts.tar.gz
 
 ---
 
-## Live2D 模型（Cubism 2D）
+## Live2D 模型（2D）
 
 Live2D 是**多文件模型包**，不是单文件 —— 它的治理与 3D/VRM **共用契约但不共用实现**。
+
+Live2D 有**两种互不兼容的容器格式**，本仓分别用独立解析器处理：
+
+| 格式 | 主文件 | 资源 | 解析器 |
+|---|---|---|---|
+| **Cubism** | `*.model3.json` / `*.model.json` | 纹理 PNG + 动作 + 表情 | `tools/live2d_parser.py` |
+| **LangCore** | `rig.json`（schema 2） | 部件 PNG（真透明图层） | `tools/langcore_parser.py` |
 
 ```bash
 # 扫描一个模型包：结构 / 引用闭合 / 孤儿 / 资源统计
@@ -85,6 +92,9 @@ python3 tools/scan_live2d.py --dir /path/to/model
 
 # 解析单个包（打印引用图与统计）
 python3 tools/live2d_parser.py /path/to/model
+
+# LangCore 角色包
+python3 tools/langcore_parser.py --dir /path/to/pack
 
 # 校验（退出码非 0 表示有问题）
 python3 -c "
@@ -130,10 +140,12 @@ print(r['ok'], r['errors'], r['warnings'])
 | [`pixiv-avatarsample-a-landing`](assets/pixiv-avatarsample-a-landing/) | VRM 0.0 人形基底（网页压缩版） | pixiv 示例条款 · 可商用+免署名+可改可再分发 | ✅ | 9.7 MB | `full`（文件入库） |
 | [`dsh-whale-girl-live2d`](assets/dsh-whale-girl-live2d/) | **Live2D Cubism 3** 鲸鱼娘（8 动作 + 44 表情） | CC BY-NC-SA 4.0 | ❌ | 4.2 MB | `full`（文件入库） |
 | [`deepseek-chan-live2d`](assets/deepseek-chan-live2d/) | **Live2D Cubism 3** 大肥鱼（5 纹理 4096） | 上游条款 · **禁止再分发** | ❌ | — | `metadata-only` |
+| [`deepseek-chan-langcore`](assets/deepseek-chan-langcore/) | **Live2D LangCore** 拆层包（39 部件 PNG） | CC BY-NC-SA 4.0 | ❌ | 1.9 MB | `full`（文件入库） |
 
 > 📄 **想了解 Live2D（Cubism 2D）资产怎么管？** 见
 > [`docs/LIVE2D-ASSETS.md`](docs/LIVE2D-ASSETS.md)
-> —— 为什么 Live2D 需要独立子系统、三种清单形态的坑、引用闭合与孤儿判定。
+> —— 为什么 Live2D 需要独立子系统、两种容器格式的差异、三种清单形态的坑、
+> 引用闭合与孤儿判定、逐角色许可分级。
 > 候选台账见 [`live2d_candidates.json`](live2d_candidates.json)
 > （含 AI 品牌覆盖矩阵、被否决候选与 12 条通道可达性实测）。
 
@@ -215,9 +227,12 @@ CubitPlay_Res/
 │   ├── ingest_asset.py            # 入库器（3D/VRM：候选清单 -> 合规资产目录）
 │   ├── ingest_live2d.py           # 入库器（Live2D 模型包：多文件包 -> 合规资产目录）
 │   ├── live2d_parser.py           # Live2D 解析器（Cubism 2/3 + 三种清单形态 + 引用闭合）
+│   ├── langcore_parser.py         # LangCore 解析器（rig.json + 部件 PNG，与 Cubism 不共用实现）
 │   ├── scan_live2d.py             # Live2D 模型包扫描器（本地目录 / 仓库树普查）
-│   ├── test_live2d_parser.py      # Live2D 解析器单元测试（26 项）
-│   ├── test_live2d_mutations.py   # Live2D 入库器变异测试（33 项，断言真的会失败）
+│   ├── test_live2d_parser.py      # Live2D 解析器单元测试（28 项）
+│   ├── test_live2d_mutations.py   # Live2D 入库器变异测试（39 项，断言真的会失败）
+│   ├── test_langcore_parser.py    # LangCore 解析器单元测试（13 项）
+│   ├── test_langcore_mutations.py # LangCore 变异测试（25 项，断言真的会失败）
 │   ├── validate_vrm.py            # VRM/GLB 解析与验证器（含质量分级）
 │   ├── refresh_technical.py       # 用解析器刷新 manifest 的 technical（防漂移）
 │   ├── backfill_metadata_technical.py  # 为 metadata-only 资产补实测技术数据

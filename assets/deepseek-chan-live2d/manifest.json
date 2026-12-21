@@ -752,6 +752,7 @@
   },
   "assetLevel": "metadata-only",
   "live2d": {
+    "format": "cubism",
     "mainFile": "大肥鱼.model3.json",
     "cubismGeneration": 3,
     "cubismVersion": "3",
