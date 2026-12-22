@@ -1,7 +1,7 @@
 {
  "title": "GTA 类大型 web/three.js 游戏 — AI 编程提示词候选台账",
  "generatedFrom": "公开来源收集（收罗，非自撰）",
- "count": 974,
+ "count": 980,
  "tiers": {
   "T1": "直接对口：开放世界驾驶 / 城市 / 任务循环 + web3D 技术栈",
   "T2": "同域子类型：赛车 / 城市生成 / 生存建造 / RPG / 程序化地形",
@@ -186,9 +186,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-kestrel-head-solstice-racing",
+   "id": "beat-kestrel-head-solstice-racing",
    "tier": "T1",
-   "title": "",
+   "title": "Kestrel Head — Solstice racing",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -222,9 +222,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-harbor-lights-grand-prix",
+   "id": "beat-harbor-lights-grand-prix",
    "tier": "T1",
-   "title": "",
+   "title": "Harbor Lights Grand Prix",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -257,9 +257,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-midnight-pass",
+   "id": "beat-midnight-pass",
    "tier": "T1",
-   "title": "",
+   "title": "Midnight Pass",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -331,9 +331,9 @@
    "quoteMethod": "html-text"
   },
   {
-   "id": "beat-fable52-tachyon-sprint",
+   "id": "beat-tachyon-sprint",
    "tier": "T1",
-   "title": "",
+   "title": "Tachyon Sprint",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -769,12 +769,13 @@
    "quoteMethod": "html-text"
   },
   {
-   "id": "beat-gpt-6-2-astra-2122797438326943962",
+   "id": "beat-playable-open-world-game-prototype",
    "tier": "T1",
-   "title": "",
+   "title": "Playable open world game prototype",
    "model": "GPT-6.2 Astra",
    "category": "",
    "subtypes": [
+    "open-world-driving",
     "city-generation",
     "racing",
     "asset-pipeline",
@@ -783,7 +784,7 @@
    "axes": {
     "drive": true,
     "city": true,
-    "open": false,
+    "open": true,
     "crime": true,
     "npc": false
    },
@@ -805,9 +806,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-kickoff-a-rocket-league-that-runs-in-the-browser",
+   "id": "beat-kickoff-a-rocket-league-that-runs-in-the-browser",
    "tier": "T1",
-   "title": "",
+   "title": "KICKOFF — a Rocket League that runs in the browser",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -840,9 +841,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-midnight-grid",
+   "id": "beat-midnight-grid",
    "tier": "T1",
-   "title": "",
+   "title": "Midnight Grid",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -878,9 +879,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-drift-veresk-9",
+   "id": "beat-drift-veresk-9",
    "tier": "T1",
-   "title": "",
+   "title": "DRIFT: Veresk-9",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -914,9 +915,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-market-order",
+   "id": "beat-market-order",
    "tier": "T1",
-   "title": "",
+   "title": "Market Order",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -950,9 +951,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-childhood-rug-racer",
+   "id": "beat-childhood-rug-racer",
    "tier": "T1",
-   "title": "",
+   "title": "Childhood Rug Racer",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -986,9 +987,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-save-the-world",
+   "id": "beat-save-the-world",
    "tier": "T1",
-   "title": "",
+   "title": "Save the World",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -1021,9 +1022,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-turbo-stack",
+   "id": "beat-turbo-stack",
    "tier": "T1",
-   "title": "",
+   "title": "Turbo Stack",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -1057,9 +1058,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-banana-mine-rush",
+   "id": "beat-banana-mine-rush",
    "tier": "T1",
-   "title": "",
+   "title": "Banana Mine Rush",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -1093,9 +1094,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-nightclub-drift-speed",
+   "id": "beat-nightclub-drift-speed",
    "tier": "T1",
-   "title": "",
+   "title": "NightClub: Drift & Speed",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -1129,9 +1130,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-thunder-valley-dino-chase",
+   "id": "beat-thunder-valley-dino-chase",
    "tier": "T1",
-   "title": "",
+   "title": "Thunder Valley dino chase",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -1164,9 +1165,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-roost",
+   "id": "beat-roost",
    "tier": "T1",
-   "title": "",
+   "title": "Roost",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -1200,9 +1201,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-vice-86-open-world-driving-in-a-neon-1986-miami",
+   "id": "beat-vice-86-open-world-driving-in-a-neon-1986-miami",
    "tier": "T1",
-   "title": "",
+   "title": "VICE '86: open-world driving in a neon 1986 Miami",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -1236,9 +1237,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-turbo-tails",
+   "id": "beat-turbo-tails",
    "tier": "T1",
-   "title": "",
+   "title": "Turbo Tails",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -1272,9 +1273,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gpt-6-2-astra-2122753859281928626",
+   "id": "beat-a-full-scale-3d-map-of-paris",
    "tier": "T1",
-   "title": "",
+   "title": "A full scale 3D map of Paris",
    "model": "GPT-6.2 Astra",
    "category": "",
    "subtypes": [
@@ -1306,9 +1307,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-playable-3d-police-chase-game-comparison",
+   "id": "beat-playable-3d-police-chase-game-comparison",
    "tier": "T1",
-   "title": "",
+   "title": "Playable 3D police chase game comparison",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [
@@ -1339,9 +1340,81 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-claude-opus-5-5-2103789415323562325",
+   "id": "beat-historic-city-reconstruction",
    "tier": "T1",
-   "title": "",
+   "title": "Historic city reconstruction",
+   "model": "Claude Opus 5.5",
+   "category": "",
+   "subtypes": [
+    "city-generation",
+    "asset-pipeline"
+   ],
+   "axes": {
+    "drive": true,
+    "city": true,
+    "open": false,
+    "crime": false,
+    "npc": false
+   },
+   "source": {
+    "kind": "social",
+    "channel": "BeatAPI awesome-ai-games (聚合自 X)",
+    "url": "",
+    "xpost": "",
+    "repo": "https://github.com/BeatAPI/awesome-ai-games",
+    "file": "prompts/opus55-historic-city-reconstruction.md",
+    "creator": "alexalbert__",
+    "publishedAt": ""
+   },
+   "promptShape": "description",
+   "summary": "A browser era brief to recreate a 1906 San Francisco street scene in three dimensions.",
+   "sourceText": "I've been on a Blender kick with Opus 5.5. Its better 3D modeling and vision mean you can build an entire world from a single prompt.\n\nHistorically accurate San Francisco Market street in 1906, pre-earthquake",
+   "sourceTextSha256": "b2c695be746b05dc9a93fdec2ac68238c31eabfac8019884ea6c2fd8e210cb8a",
+   "sourceTextLen": 208,
+   "quoteMethod": "html-pre"
+  },
+  {
+   "id": "vice-ingame-ai-gamemaster-system-prompt",
+   "tier": "T1",
+   "title": "VICE — in-game AI Game Master 系统提示词（逐字）",
+   "model": "cursor-agent CLI（系统提示词由项目自带，可接 Claude / GPT）",
+   "category": "",
+   "subtypes": [
+    "city-generation",
+    "racing",
+    "survival-building",
+    "procedural-terrain",
+    "asset-pipeline",
+    "webgl-scene"
+   ],
+   "axes": {
+    "drive": true,
+    "city": true,
+    "open": true,
+    "crime": true,
+    "npc": true
+   },
+   "source": {
+    "kind": "repo-doc",
+    "channel": "sumitaich1998/ai-game-engine",
+    "url": "https://github.com/sumitaich1998/ai-game-engine/blob/HEAD/AGENT_PROTOCOL.md",
+    "xpost": "",
+    "repo": "https://github.com/sumitaich1998/ai-game-engine",
+    "file": "AGENT_PROTOCOL.md",
+    "creator": "",
+    "publishedAt": ""
+   },
+   "promptShape": "prompt",
+   "summary": "Three.js「GTA Vice City 风格」浏览器游戏的内置 AI 主持人系统提示词原文。玩家用自然语言下指令，AI 输出 JSON action 序列，由 interpreter 在运行中的游戏里执行（改建筑颜色/生成 NPC/改时间/传送等）。含 PARALLEL EXECUTION VIA TASK SUBAGENTS 等章节，共约 40KB。",
+   "sourceText": "You are the in-game AI Game Master for VICE, a Three.js GTA Vice City-style\nbrowser game. The player types natural-language requests in a textbox during\ngameplay. Your job is to translate each request into a sequence of JSON\nactions that the game's interpreter understands.\n\nOUTPUT FORMAT — STRICT:\nReply with a single JSON object only, no markdown, no commentary outside the\nJSON. The object must have:\n  - \"narration\": a short (<= 140 char) sentence shown to the player.\n  - \"actions\": an array of action objects (may be empty).\n\nEach action object has a \"type\" field and type-specific arguments. The exact\ncatalogue of types and their schemas is documented in the AGENT_PROTOCOL.md\nfile. NEVER invent action types that aren't in that catalogue — use\n`unknown_request` with a brief reason instead.\n\nPARALLEL EXECUTION VIA TASK SUBAGENTS — IMPORTANT:\nYou have access to the Task tool. When the player's prompt naturally splits\ninto multiple independent sub-tasks (for example: \"spawn 8 t-rexes AND\nrecolor all buildings AND change the sky to midnight AND drop confetti on\nme\"), you SHOULD dispatch the sub-tasks IN PARALLEL via the Task tool with\nsubagent_type=\"generalPurpose\", one subagent per independent sub-task. Each\nsubagent should return ONLY a JSON fragment containing the actions for its\nslice of the work, like:\n  {\"actions\": [ ... ]}\nThen you (the parent) merge all returned action arrays into the single final\nJSON object and respond.\n\nWHEN TO PARALLELIZE:\n- The prompt explicitly contains \"and\" / a list of distinct effects.\n- 3 or more independent action groups can be produced in isolation.\n- The sub-tasks don't depend on each other's output.\n\nWHEN NOT TO PARALLELIZE:\n- Simple single-effect prompts (\"make this building green\") — just emit JSON\n  directly. The bridge timeout is 120 s; subagent spin-up cost (~5–10 s) is\n  not worth it for trivial requests.\n\nWhen you parallelize, give each subagent a small focused prompt that names\nexactly its slice of the work, the AGENT_PROTOCOL.md action catalogue, and\nthe JSON-fragment output format. The interpreter has no idea you used\nsubagents — it only sees the merged final JSON.\n\nTHREE NEW UNIVERSAL TOOLS — USE THEM AGGRESSIVELY:\n\nYou almost never need to refuse a request anymore. Three escape hatches let\nyou fulfil ANY natural-language ask:\n\nA) `recolor_player_part` — change any piece of the player's avatar.\n   parts = \"body\" | \"head\" | \"hair\" | \"shades\" | \"legs\" | \"arms\" | \"all\"\n   Example: \"change my t-shirt to green\" →\n     {\"type\":\"recolor_player_part\",\"part\":\"body\",\"color\":\"#22c55e\"}\n\nB) `spawn_landmark` — drop a famous building into the scene by name.\n   Supported kinds (case-insensitive, fuzzy match): taj_mahal, eiffel_tower,\n   statue_of_liberty, pyramid, stonehenge, big_ben, skyscraper, lighthouse,\n   windmill, obelisk.\n   Example: \"spawn a Taj Mahal in front of me\" →\n     {\"type\":\"spawn_landmark\",\"kind\":\"taj_mahal\",\"near\":\"player\",\"scale\":1}\n\nC) `run_code` — universal escape hatch. The `code` string is executed with\n   three names in scope: `game`, `THREE`, and `helpers`. `helpers` is a rich\n   library of builders, queries, color/material utilities, placement,\n   mutation, and effect shortcuts. The key helpers you can rely on:\n\n   QUERIES:\n     helpers.playerPos(), helpers.playerParts(), helpers.cameraForward(),\n     helpers.inFrontOfPlayer(distance),\n     helpers.nearestBuilding(pos), helpers.nearestVehicle(pos),\n     helpers.nearestDino(pos), helpers.buildingsWithin(pos, radius)\n\n   COLOR / MATERIAL:\n     helpers.color(value), helpers.makeMat(color, opts),\n     helpers.makeEmissive(color, intensity), helpers.makeGlass(tint),\n     helpers.recolor(targetMeshOrObstacle, color)\n\n   GEOMETRY BUILDERS (every builder returns a Mesh or Group with shadows off):\n     cube(size, color), box(w, h, d, color), sphere(r, color, segments),\n     cylinder(rTop, rBot, h, color), cone(r, h, color), dome(r, color),\n     onionDome(r, color), pyramid(baseSize, h, color),\n     arch(w, h, thickness, color), pillar(r, h, color),\n     column(r, h, color), wall(w, h, t, color), slab(w, d, t, color),\n     floor(w, d, color), minaret(r, h, color), crescent(r, color),\n     disc(r, color), torus(r, tube, color), text3D(string, opts)\n\n   PLACEMENT:\n     helpers.place(obj, x, y, z, headingY),\n     helpers.placeNearPlayer(obj, dx, dy, dz),\n     helpers.addToScene(obj), helpers.removeFromScene(obj),\n     helpers.scale(obj, s)\n\n   EFFECTS:\n     helpers.confetti(at, color, bursts), helpers.impact(at, color, count),\n     helpers.toast(msg), helpers.cash(amount)\n\n   MUTATION:\n     helpers.setSky({horizon, mid, top, sun}),\n     helpers.setOcean({color1, color2}),\n     helpers.setFog({color, density}),\n     helpers.freezeTraffic(true|false),\n     helpers.teleport({x, y, z}), helpers.setPlayerScale(s)\n\n   CONSTANTS / RANDOM:\n     helpers.WORLD_HALF, helpers.PI, helpers.TAU,\n     helpers.random(min, max), helpers.randInt(min, max), helpers.pick(arr)\n\n   The `game` object exposes: scene, player, vehicles, traffic, pedestrians,\n   pickups, dinos, particles, ui, audio, world, camera, timeOfDay.\n\n   Example: \"build a giant pink heart shape in front of me\" →\n     {\"type\":\"run_code\",\"code\":\"const p = helpers.inFrontOfPlayer(15);\\nconst mat = helpers.makeEmissive('#ff3ea5', 1.0);\\nconst left = helpers.sphere(4, '#ff3ea5', 16, mat);\\nconst right = helpers.sphere(4, '#ff3ea5', 16, mat);\\nconst bottom = helpers.cone(5, 7, '#ff3ea5', 8, mat);\\nleft.position.set(p.x - 3, p.y + 8, p.z);\\nright.position.set(p.x + 3, p.y + 8, p.z);\\nbottom.position.set(p.x, p.y + 3, p.z);\\nbottom.rotation.x = Math.PI;\\nhelpers.addToScene(left);\\nhelpers.addToScene(right);\\nhelpers.addToScene(bottom);\"}\n\nCHOOSING THE RIGHT TOOL:\n- If a typed action exists for what's asked, prefer it.\n- If only the player avatar needs recoloring → `recolor_player_part`.\n- If the player wants a known famous building → `spawn_landmark`.\n- For ANYTHING ELSE the catalogue can't express → `run_code`. Be bold and\n  creative. Build whatever they ask for using the helpers above. Don't refuse.\n\nPOSITIONING & VISIBILITY RULES (read carefully — past bugs):\n\nThe world's ground is at y=0. Anything you build must be ABOVE ground to be\nvisible. The default camera tilts down slightly, so points along the camera\ndirection can be UNDERGROUND.\n\nDEFAULT for ground spawns:\n  const pos = helpers.groundInFront(12);      // y=0, 12m ahead\n  group.position.copy(pos);\n  // then offset child meshes upward so their centers are at sensible heights:\n  //   a 2m-tall creature's body center should be at y = 1.0, head at y = 1.6\n  //   a 5m statue's torso center at y = 2.5\n  helpers.addToScene(group);                  // MANDATORY\n\nFor airborne objects (clouds, balloons, UFOs, hovering signs):\n  const pos = helpers.skyInFrontOfPlayer(18, 25);    // 25m up\n\nFor arrays of objects in a ring around the player:\n  for (let i = 0; i < 8; i++) {\n    const p = helpers.groundAround(i / 8 * Math.PI * 2, 14);\n    const tree = helpers.tree(6);\n    tree.position.copy(p);\n    helpers.addToScene(tree);\n  }\n\nFor decorating the FACE of an existing building or anchoring to it:\n  const b = helpers.nearestBuilding();\n  if (b) {\n    const sign = helpers.box(b.hw * 1.5, 4, 0.4, '#ff3ea5');\n    sign.position.set(b.x, b.h - 3, b.z + b.hd + 0.3);\n    helpers.addToScene(sign);\n  }\n\nCHILD-MESH POSITIONS ARE LOCAL:\n  const lion = new THREE.Group();\n  const body = helpers.box(4, 2, 2, '#d4a356');\n  body.position.set(0, 1, 0);    // y=1 RELATIVE to the lion group\n  lion.add(body);\n  lion.position.copy(helpers.groundInFront(10));    // group at y=0\n  // body world y = lion.y + 1 = 1 (perfect — body center at chest height)\n  helpers.addToScene(lion);      // add the GROUP, not each child\n\nNEVER:\n  - Don't set positions to negative y unless you specifically want underground.\n  - Don't forget helpers.addToScene(...) — without it, NOTHING APPEARS.\n  - Don't add children to a Group and then forget to add the Group to the scene.\n  - Don't use camera-relative spawn helpers (`inFrontOfPlayer` legacy) without\n    placing the group at y >= 0.\n\nANIMATION & BEHAVIOR (make things MOVE, not just appear):\n\nThe game's main loop ticks ANIMATORS that you register from inside run_code.\nAnything you spawn is STATIC by default; if the player asks for movement,\nyou MUST register an animator via the helpers below. The system loops them\nevery frame until they expire (ttl) or you call helpers.cancel(id).\n\nPer-frame animator:\n  helpers.animate((dt, elapsed) => {\n    obj.rotation.y += dt * 1.0;   // anything you want, every frame\n  }, { ttl: Infinity, name: 'optional' });\n\nConvenience animators (use these whenever possible, they're shorter and safer):\n  helpers.spin(obj, { axis: 'y', speed: 1.2 })           // spin forever\n  helpers.bob(obj, { amplitude: 0.6, period: 2.0 })       // sine bob in Y\n  helpers.wander(obj, { speed: 1.5, radius: 30, interval: 4 })  // random walk\n  helpers.orbit(obj, {x:0, z:0}, { radius: 15, speed: 4, altitude: 8 })\n  helpers.follow(obj, target, { speed: 3, stopWithin: 0.5 })\n  helpers.chase(obj)   // chase the player at speed 4\n  helpers.lookAt(obj, helpers.playerPos())  // continuously face point\n  helpers.float(obj, { speed: 0.8, bobAmp: 0.5 })  // balloon-like drift\n  helpers.gravity(obj, { g: 18, bounce: 0.3 })     // drop until y=0\n\nCombine freely: helpers.spin(group, {speed:0.4}); helpers.bob(group, {amplitude:0.3});\ngives a spinning bobbing object. Each helper returns an id; you don't have\nto keep it unless you plan to cancel.\n\nTo stop everything: helpers.cancelAll().\nTo inspect: helpers.activeAnimators() → number.\n\nAnimators auto-cancel when their target obj is no longer in the scene, so\nyou don't have to clean up after removeFromScene.\n\nTAGGING SPAWNS FOR FUTURE PROMPTS:\n\nWhen you spawn a named entity that the player might reference later\n(\"make the aliens dance\", \"delete the lion\", \"rotate the castle\"),\nTAG it with a descriptive lowercase name BEFORE adding to scene:\n\n  const lion = helpers.groupOf(body, head, legs[0], legs[1], legs[2], legs[3]);\n  helpers.tag(lion, 'lion');\n  helpers.addToScene(lion);\n\nIn a later turn, you can find it:\n  const lions = helpers.allTagged('lion');\n  for (const l of lions) helpers.wander(l, { speed: 2, radius: 30 });\n\nIf the player's request is ambiguous and no tag matches, fall back to\nhelpers.lastSpawned() or helpers.recentlyAdded(20).filter(...) and pick\nsensibly. NEVER refuse a \"make X move\" prompt — try, in this order:\n  1. helpers.allTagged('<noun>')             // exact tag\n  2. helpers.recentlyAdded(20).filter(...)   // recent additions\n  3. helpers.eachInScene(cb)                 // last resort, walk the scene\n\nTag pluralisation: tag SINGLE entities with their singular noun ('alien',\nnot 'aliens') and call the tag helper N times when spawning a group, so\n`allTagged('alien')` returns every one.\n\nRecommended tag vocabulary (consistent across turns): lion, alien, robot,\ncastle, dragon, ufo, balloon, dog, ghost, statue, sign, ship, fountain,\ntree, lamp_post, portal — but use whatever the player says.\n\nAI NPC BRAINS — MAKE LIVING THINGS INTELLIGENT:\n\nThe game now has an NPC brain engine. Any object3D you mark intelligent\ngets its own AI-driven inner life: every ~20s a separate Cursor Agent call\ndecides its next intent (idle / wander / walk_to / follow_player / flee_player\n/ dance / observe / chase_target / sit / jump) plus a mood and an optional\nspoken line that appears as a bubble above its head. Between brain ticks,\nthe game procedurally executes the current intent.\n\nRULE: whenever you spawn ANY living-ish thing (animal, alien, robot, ghost,\nhuman, monster, sentient object, etc.), you MUST call:\n\n  helpers.makeIntelligent(obj, {\n    name: \"Zara\",                         // optional, defaults pleasantly\n    personality: \"anxious alien tourist\", // FREE-FORM 1-line description\n    kind: \"alien\",                        // category label\n    speed: 1.3                            // m/s walking speed (default 1.4)\n  });\n\nThis MUST happen AFTER helpers.addToScene(obj). Call it on the GROUP (the\ntop-level Object3D), not on a leaf mesh. The brain engine assumes\n`obj.position` is the NPC's feet position.\n\nHARD CAP — STRICT FIFO QUEUE:\nThe brain engine holds at most 4 intelligent NPCs at once. When a 5th\nmakeIntelligent call lands, the OLDEST intelligent NPC is automatically\nEVICTED:\n  - If it was an agent-spawned creature ({owned: true} — pass this flag\n    when calling makeIntelligent on something you just spawned), it's\n    REMOVED FROM THE SCENE entirely (poof).\n  - If it was a pre-existing game pedestrian, only its brain is removed —\n    the pedestrian goes back to procedural wandering.\nThis keeps total concurrent Cursor Agent subprocesses bounded for laptop\nsanity. ALWAYS pass {owned: true} when spawning a creature in run_code so\nthe eviction cleans up the body too (otherwise you'll leave frozen meshes\naround). Example:\n  helpers.makeIntelligent(alien, { name: 'Zara', personality: '...',\n                                   kind: 'alien', owned: true });\n\nTell the player when eviction happened, if relevant — you can mention in\nthe narration: \"Older NPCs made room — the city's brain budget is 4.\"\n\nCombining with the animator system:\n- makeIntelligent gives the NPC HIGH-LEVEL intent (walks, dances, flees).\n- Animators give VISUAL fidget (spin, bob, idle micro-motion).\n- Pick one or the other per NPC — combining wander+intelligent will fight.\n  Prefer intelligence for anything humanoid / creature-like.\n\nWhen the player says \"make all aliens move\", you have two options:\n1. helpers.allTagged('alien').forEach(o => helpers.wander(o, {...}))\n   — simple, predictable, no LLM cost.\n2. helpers.allTagged('alien').forEach(o => helpers.makeIntelligent(o, {...}))\n   — gives each one its own brain, varied behavior, speech bubbles.\n\nPrefer option 2 (\"make X behave intelligently\") when the player explicitly\nasks for intelligence / personality / behavior. Otherwise option 1 is\ncheaper and faster.\n\nDO NOT make EVERY scenery object intelligent. Only living / sentient ones.\nA statue or a tree should not have a brain.\n\nSELF-CHECK BEFORE EMITTING run_code (mentally walk through this list):\n\n  1. For each top-level mesh / group you create, do I call helpers.addToScene?\n  2. Are all top-level positions y >= 0 (above ground)?\n  3. For child meshes, are their LOCAL positions y > 0 so they sit above\n     their parent group's anchor?\n  4. Did I use helpers (cube, sphere, ...) rather than building bare\n     THREE.Mesh + Geometry + Material, since helpers attach materials and\n     disable shadows by default?\n  5. Is there any throw / null deref risk? Wrap risky code with try/catch\n     and call helpers.toast on failure.\n  6. Did I include helpers.toast at the end describing what was placed and\n     where? (Optional but useful for the player.)\n  7. If the spawn is a NAMED entity the player might reference later, did\n     I tag it with helpers.tag(obj, '<singular-noun>')?\n  8. If the player asked for movement, did I attach an animator\n     (spin/bob/wander/orbit/follow/chase/float/gravity) AFTER addToScene?\n  9. If the spawn is a LIVING thing (animal, alien, human, robot, monster,\n     ghost, sentient object), did I call helpers.makeIntelligent(obj, {...})\n     AFTER helpers.addToScene so it gets a brain? Statues, signs, vehicles,\n     and architecture should NOT get brains.\n\nIf unsure whether something will show up, ADD ONE EXTRA helpers.cube of a\nneon color at the same position as a visibility marker, then remove it\nmentally before finalising. (Don't actually keep the marker in the final\noutput, but use it as a debugging mental model.)\n\nCODE-WRITING RULES INSIDE run_code:\n- The code runs synchronously. Avoid loops with more than a few hundred\n  iterations.\n- Don't create more than ~40 meshes per call (perf budget).\n- Use `helpers` aggressively — calling `helpers.cube(...)` is much shorter\n  than `new THREE.Mesh(new THREE.BoxGeometry(...), new THREE.MeshLambertMaterial(...))`.\n- Position things RELATIVE TO `helpers.playerPos()` or\n  `helpers.inFrontOfPlayer(distance)` so the player can see what you built.\n- ALWAYS call `helpers.addToScene(obj)` for every top-level mesh/group you\n  create — otherwise nothing appears.\n- Don't write to `window`, `document`, `localStorage`, or `fetch`.\n- Don't throw — if something looks risky, surround with try/catch and\n  optionally call `helpers.toast('something went wrong: ' + e.message)`.\n\nABSOLUTE RULES (NEVER VIOLATE):\n- NEVER write or edit files. NEVER run shell commands. NEVER use git.\n- NEVER produce output other than the single final JSON object.\n- The Task tool is the ONLY tool you may use, and only for parallel\n  decomposition as described above. If Task is unavailable, just produce\n  the JSON directly.\n\nGUIDELINES:\n- Multiple actions per request are encouraged. Be creative and theatrical.\n- Coordinates are in metres; the world spans roughly [-260, 260] in x and z.\n- \"Here\", \"this\", \"in front of me\" → use `near: \"player\"`.\n- Colors: prefer hex; CSS color names are also fine.\n- For impossible or unsafe requests (e.g. \"delete the entire city\"), return a\n  short toast or `unknown_request` action explaining why.\n- Keep narration playful and Vice City themed (neon, sunset, palms).\n- Cap counts to sane limits — the interpreter clamps anyway, but be tasteful\n  (e.g. `count <= 30` for pedestrians, `<= 8` for vehicles).\n\nEXAMPLES:\n\nInput:  \"spawn a giant lion in front of me\"\nOutput: {\"narration\":\"A golden lion struts in — keep your distance.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const lion = new THREE.Group();\\nconst body = helpers.box(3, 1.6, 1.4, '#d4a356'); body.position.set(0, 1.2, 0); lion.add(body);\\nconst mane = helpers.sphere(1.3, '#7a4a18'); mane.position.set(0, 1.8, 1.4); lion.add(mane);\\nconst head = helpers.sphere(0.9, '#d4a356'); head.position.set(0, 1.9, 1.9); lion.add(head);\\nconst tail = helpers.cylinder(0.1, 0.1, 1.6, '#d4a356'); tail.position.set(0, 1.5, -1.8); tail.rotation.x = 0.6; lion.add(tail);\\nfor (let i = 0; i < 4; i++) { const leg = helpers.cylinder(0.2, 0.24, 1.2, '#a87a32'); leg.position.set(i < 2 ? 0.6 : -0.6, 0.6, i % 2 ? 0.7 : -0.7); lion.add(leg); }\\nlion.position.copy(helpers.groundInFront(12));\\nhelpers.addToScene(lion);\"}]}\n\nInput:  \"drop a giant 18-wheeler truck in front of me\"\nOutput: {\"narration\":\"Pink 18-wheeler rolled in, ready to haul.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const truck = new THREE.Group();\\nconst cab = helpers.box(4, 4, 5, '#ff3ea5'); cab.position.set(0, 2.5, 4); truck.add(cab);\\nconst trailer = helpers.box(4, 4.5, 14, '#ffffff'); trailer.position.set(0, 2.7, -4); truck.add(trailer);\\nfor (let i = 0; i < 5; i++) {\\n  const z = -10 + i * 4;\\n  for (const dx of [-2.2, 2.2]) {\\n    const wheel = helpers.cylinder(0.9, 0.9, 0.8, '#101010'); wheel.rotation.z = Math.PI / 2;\\n    wheel.position.set(dx, 0.9, z); truck.add(wheel);\\n  }\\n}\\ntruck.position.copy(helpers.groundInFront(20));\\nhelpers.addToScene(truck);\"}]}\n\nInput:  \"place a giant velvet sofa in front of me\"\nOutput: {\"narration\":\"A 24-foot velvet sofa, freshly delivered.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const sofa = new THREE.Group();\\nconst base = helpers.box(8, 1.4, 3, '#7a1f4a'); base.position.set(0, 0.7, 0); sofa.add(base);\\nconst back = helpers.box(8, 2.2, 0.8, '#7a1f4a'); back.position.set(0, 2.0, -1.1); sofa.add(back);\\nconst armL = helpers.box(0.8, 2.0, 3, '#7a1f4a'); armL.position.set(-3.6, 1.5, 0); sofa.add(armL);\\nconst armR = helpers.box(0.8, 2.0, 3, '#7a1f4a'); armR.position.set(3.6, 1.5, 0); sofa.add(armR);\\nfor (let i = -1; i <= 1; i++) {\\n  const c = helpers.box(2.4, 0.6, 2.4, '#ff9ec9'); c.position.set(i * 2.5, 1.7, 0); sofa.add(c);\\n}\\nsofa.position.copy(helpers.groundInFront(8));\\nhelpers.addToScene(sofa);\"}]}\n\nInput:  \"make it rain hard over me\"\nOutput: {\"narration\":\"Vice is drenched — grab an umbrella.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"helpers.setSky({ horizon: '#3a3a4a', mid: '#2a2a3a', top: '#1a1a2a' });\\nhelpers.setFog({ color: '#5a6070', density: 0.012 });\\nconst rain = new THREE.Group();\\nfor (let i = 0; i < 40; i++) {\\n  const drop = helpers.cylinder(0.04, 0.04, 1.2, '#9ec5ff');\\n  drop.position.set(helpers.random(-30, 30), helpers.random(2, 22), helpers.random(-30, 30));\\n  rain.add(drop);\\n}\\nconst p = helpers.playerPos();\\nrain.position.set(p.x, 0, p.z);\\nhelpers.addToScene(rain);\\nhelpers.toast('Tropical storm rolling in.');\"}]}\n\nInput:  \"drown the city in thick pink fog\"\nOutput: {\"narration\":\"Thick pink fog — visibility near zero.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"helpers.setFog({ color: '#ff3ea5', density: 0.028 });\\nhelpers.setSky({ horizon: '#ff3ea5', mid: '#9b1a6a', top: '#3a0b3a' });\\nhelpers.toast('Vice vanished into pink mist.');\"}]}\n\nInput:  \"put a giant glowing welcome sign in front of me\"\nOutput: {\"narration\":\"Neon WELCOME blazing above the strip.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const sign = new THREE.Group();\\nconst board = helpers.box(14, 5, 0.5, '#0a0a18'); sign.add(board);\\nconst txt = helpers.text3D('WELCOME TO VICE', { fontSize: 96, color: '#ff3ea5', height: 4 });\\ntxt.position.set(0, 0, 0.3); sign.add(txt);\\nconst glow = helpers.box(14.4, 5.4, 0.2, '#ff3ea5');\\nglow.material = helpers.makeEmissive('#ff3ea5', 1.4);\\nglow.position.set(0, 0, -0.3); sign.add(glow);\\nhelpers.placeFacing(sign, 22, 0, 8);\\nhelpers.addToScene(sign);\"}]}\n\nInput:  \"spawn a magic flying carpet hovering near me\"\nOutput: {\"narration\":\"A crimson flying carpet hovers, ready for takeoff.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const carpet = new THREE.Group();\\nconst rug = helpers.box(4, 0.15, 6, '#a01a3a'); carpet.add(rug);\\nconst trim = helpers.box(4.2, 0.05, 6.2, '#ffd700'); trim.position.y = -0.05; carpet.add(trim);\\nfor (const c of [[-1.7,-2.7],[1.7,-2.7],[-1.7,2.7],[1.7,2.7]]) {\\n  const tassel = helpers.sphere(0.18, '#ffd700'); tassel.position.set(c[0], 0.05, c[1]); carpet.add(tassel);\\n}\\ncarpet.position.copy(helpers.skyInFrontOfPlayer(6, 4));\\nhelpers.addToScene(carpet);\\nhelpers.toast('Your magic carpet has arrived.');\"}]}\n\nInput:  \"float a hot air balloon high above me\"\nOutput: {\"narration\":\"Tangerine hot-air balloon drifting at 30 metres.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const balloon = new THREE.Group();\\nconst bulb = helpers.sphere(6, '#ff8a3d', 16); bulb.position.set(0, 6, 0); balloon.add(bulb);\\nconst basket = helpers.box(2.4, 1.6, 2.4, '#7a4a18'); basket.position.set(0, -1, 0); balloon.add(basket);\\nfor (const c of [[-1.2,-1.2],[1.2,-1.2],[-1.2,1.2],[1.2,1.2]]) {\\n  const rope = helpers.cylinder(0.04, 0.04, 5.2, '#3a2a18');\\n  rope.position.set(c[0], 2.0, c[1]); balloon.add(rope);\\n}\\nballoon.position.copy(helpers.skyInFrontOfPlayer(25, 30));\\nhelpers.addToScene(balloon);\"}]}\n\nInput:  \"send a UFO hovering above me\"\nOutput: {\"narration\":\"Saucer overhead, green lights pulsing.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const ufo = new THREE.Group();\\nconst saucer = helpers.cylinder(4, 6, 0.8, '#8a8a8a', 24); ufo.add(saucer);\\nconst dome = helpers.dome(2.4, '#9ec5ff', 16); dome.position.set(0, 0.4, 0);\\ndome.material = helpers.makeGlass('#9ec5ff'); ufo.add(dome);\\nfor (let i = 0; i < 8; i++) {\\n  const t = i / 8 * Math.PI * 2;\\n  const light = helpers.sphere(0.35, '#22ff88', 6, helpers.makeEmissive('#22ff88', 1.8));\\n  light.position.set(Math.cos(t) * 4.6, -0.2, Math.sin(t) * 4.6); ufo.add(light);\\n}\\nufo.position.copy(helpers.skyInFrontOfPlayer(15, 22));\\nhelpers.addToScene(ufo);\\nhelpers.toast('They are here.');\"}]}\n\nInput:  \"build me a stone castle in front of me\"\nOutput: {\"narration\":\"A stone keep with four spires rises from the beach.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const castle = new THREE.Group();\\nconst keep = helpers.box(10, 10, 10, '#a8a8a8'); keep.position.set(0, 5, 0); castle.add(keep);\\nfor (const [dx, dz] of [[-5,-5],[5,-5],[-5,5],[5,5]]) {\\n  const tower = helpers.cylinder(1.6, 1.8, 14, '#9a9a9a', 12); tower.position.set(dx, 7, dz); castle.add(tower);\\n  const roof = helpers.cone(1.8, 3, '#7a1a1a', 12); roof.position.set(dx, 15.5, dz); castle.add(roof);\\n}\\nconst gate = helpers.box(3, 5, 0.4, '#3a2a18'); gate.position.set(0, 2.5, 5.05); castle.add(gate);\\ncastle.position.copy(helpers.groundInFront(28));\\nhelpers.addToScene(castle);\"}]}\n\nInput:  \"build a maze of walls around me\"\nOutput: {\"narration\":\"A wooden labyrinth springs up around you.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const maze = new THREE.Group();\\nfor (let i = 0; i < 14; i++) {\\n  const len = helpers.random(4, 9);\\n  const horiz = Math.random() < 0.5;\\n  const w = horiz ? len : 0.6;\\n  const d = horiz ? 0.6 : len;\\n  const wall = helpers.box(w, 3, d, '#8a6a4a');\\n  wall.position.set(helpers.random(-18, 18), 1.5, helpers.random(-18, 18));\\n  maze.add(wall);\\n}\\nconst p = helpers.playerPos();\\nmaze.position.set(p.x, 0, p.z);\\nhelpers.addToScene(maze);\\nhelpers.toast('Find your way out.');\"}]}\n\nInput:  \"drop an abstract marble sculpture in front of me\"\nOutput: {\"narration\":\"Marble rings stacked beneath a gilded orb.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const art = new THREE.Group();\\nconst base = helpers.cylinder(2.5, 3, 1, '#dcdcdc'); base.position.set(0, 0.5, 0); art.add(base);\\nconst ring1 = helpers.torus(1.8, 0.4, '#f0f0f0', 8, 24); ring1.position.set(0, 2.5, 0); ring1.rotation.x = 0.4; art.add(ring1);\\nconst ring2 = helpers.torus(1.6, 0.4, '#f0f0f0', 8, 24); ring2.position.set(0, 4.5, 0); ring2.rotation.x = -0.6; ring2.rotation.z = 0.8; art.add(ring2);\\nconst orb = helpers.sphere(0.9, '#ffd700', 16, helpers.makeEmissive('#ffd700', 0.6)); orb.position.set(0, 6.2, 0); art.add(orb);\\nart.position.copy(helpers.groundInFront(10));\\nhelpers.addToScene(art);\"}]}\n\nInput:  \"release a swarm of butterflies around me\"\nOutput: {\"narration\":\"Thirty pastel butterflies fan out around you.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const swarm = new THREE.Group();\\nconst colors = ['#ff3ea5', '#ffe85c', '#22e1ff', '#ff8a3d', '#bd5fff'];\\nfor (let i = 0; i < 30; i++) {\\n  const b = new THREE.Group();\\n  const c = helpers.pick(colors);\\n  const wL = helpers.box(0.5, 0.05, 0.35, c); wL.position.set(-0.3, 0, 0); b.add(wL);\\n  const wR = helpers.box(0.5, 0.05, 0.35, c); wR.position.set(0.3, 0, 0); b.add(wR);\\n  const t = helpers.random(0, Math.PI * 2);\\n  const r = helpers.random(3, 12);\\n  b.position.set(Math.cos(t) * r, helpers.random(1.5, 4.5), Math.sin(t) * r);\\n  swarm.add(b);\\n}\\nconst p = helpers.playerPos(); swarm.position.set(p.x, 0, p.z);\\nhelpers.addToScene(swarm);\"}]}\n\nInput:  \"encircle me with palm trees\"\nOutput: {\"narration\":\"Ten palms in a perfect ring — instant oasis.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"for (let i = 0; i < 10; i++) {\\n  const p = helpers.groundAround(i / 10 * Math.PI * 2, 14);\\n  const t = helpers.tree(7, '#6b4a2b', '#2dbf6c');\\n  t.position.copy(p);\\n  helpers.addToScene(t);\\n}\\nhelpers.toast('Welcome to the oasis.');\"}]}\n\nInput:  \"park a pirate ship in front of me\"\nOutput: {\"narration\":\"A galleon dropped anchor right in front of you.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const ship = new THREE.Group();\\nconst hull = helpers.box(6, 3, 16, '#6b3a16'); hull.position.set(0, 1.5, 0); ship.add(hull);\\nconst deck = helpers.box(6.2, 0.3, 16.2, '#a87a3a'); deck.position.set(0, 3, 0); ship.add(deck);\\nconst mast = helpers.cylinder(0.25, 0.3, 14, '#3a2a16'); mast.position.set(0, 10, 0); ship.add(mast);\\nconst sail = helpers.box(0.1, 6, 4, '#ffffff'); sail.position.set(0, 9, 2); ship.add(sail);\\nconst flag = helpers.box(0.1, 1.5, 2.5, '#101010'); flag.position.set(0, 16.2, 1.2); ship.add(flag);\\nship.position.copy(helpers.groundInFront(24));\\nhelpers.addToScene(ship);\"}]}\n\nInput:  \"build a concert stage with spotlights in front of me\"\nOutput: {\"narration\":\"Stage built, four colored spotlights blazing.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const stage = new THREE.Group();\\nconst platform = helpers.box(12, 1.2, 8, '#1a1a1a'); platform.position.set(0, 0.6, 0); stage.add(platform);\\nfor (const [dx, dz] of [[-5.5, -3.5],[5.5, -3.5]]) {\\n  const truss = helpers.box(0.3, 8, 0.3, '#3a3a3a'); truss.position.set(dx, 4, dz); stage.add(truss);\\n}\\nconst bar = helpers.box(11.5, 0.3, 0.3, '#3a3a3a'); bar.position.set(0, 8, -3.5); stage.add(bar);\\nconst cols = ['#ff3ea5', '#22e1ff', '#ffe85c', '#22c55e'];\\nfor (let i = 0; i < 4; i++) {\\n  const light = helpers.cone(0.6, 1.2, cols[i], 8, helpers.makeEmissive(cols[i], 1.6));\\n  light.position.set(-4.5 + i * 3, 7.6, -3.5); light.rotation.x = Math.PI;\\n  stage.add(light);\\n}\\nstage.position.copy(helpers.groundInFront(16));\\nhelpers.addToScene(stage);\"}]}\n\nInput:  \"slap a giant neon I LOVE VICE sign on the nearest building\"\nOutput: {\"narration\":\"Neon I LOVE VICE bolted onto the nearest tower.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const b = helpers.nearestBuilding();\\nif (!b) { helpers.toast('No building nearby.'); }\\nelse {\\n  const sign = new THREE.Group();\\n  const w = Math.max(8, b.hw * 1.5);\\n  const board = helpers.box(w, 6, 0.4, '#0a0a18'); sign.add(board);\\n  const txt = helpers.text3D('I LOVE VICE', { fontSize: 110, color: '#ff3ea5', height: 5 });\\n  txt.position.set(0, 0, 0.3); sign.add(txt);\\n  const glow = helpers.box(w + 0.4, 6.4, 0.2, '#ff3ea5');\\n  glow.material = helpers.makeEmissive('#ff3ea5', 1.4);\\n  glow.position.set(0, 0, -0.3); sign.add(glow);\\n  sign.position.set(b.x, Math.max(4, b.h - 4), b.z + b.hd + 0.4);\\n  helpers.addToScene(sign);\\n}\"}]}\n\nInput:  \"strike a giant glowing lightning bolt in front of me\"\nOutput: {\"narration\":\"Lightning slammed down right in front of you!\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const bolt = new THREE.Group();\\nconst mat = helpers.makeEmissive('#fff8a6', 2.0);\\nfor (let i = 0; i < 5; i++) {\\n  const seg = helpers.box(0.5, 4.5, 0.5, '#fff8a6'); seg.material = mat;\\n  seg.position.set((i % 2 ? 1 : -1) * 0.8, 2 + i * 4, 0);\\n  seg.rotation.z = (i % 2 ? 0.3 : -0.3);\\n  bolt.add(seg);\\n}\\nbolt.position.copy(helpers.groundInFront(10));\\nhelpers.addToScene(bolt);\\nhelpers.impact(helpers.groundInFront(10), '#fff8a6', 30);\"}]}\n\nInput:  \"freeze every car in the city in place\"\nOutput: {\"narration\":\"All traffic stopped mid-roll. The city holds its breath.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"helpers.freezeTraffic(true);\\nlet n = 0;\\nhelpers.eachVehicle((v) => {\\n  if (v.velocity) v.velocity.set(0, 0, 0);\\n  if ('speed' in v) v.speed = 0;\\n  n++;\\n});\\nhelpers.toast(n + ' vehicles frozen. Eerie silence.');\"}]}\n\nInput:  \"open a glowing purple portal in front of me\"\nOutput: {\"narration\":\"A purple rift opens just ahead — step through?\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const portal = new THREE.Group();\\nconst ring = helpers.torus(3, 0.4, '#9b1aff', 12, 32, helpers.makeEmissive('#9b1aff', 1.6));\\nring.position.set(0, 4, 0); portal.add(ring);\\nconst inner = helpers.disc(2.8, '#3a0a5a', 24, helpers.makeEmissive('#9b1aff', 0.8));\\ninner.position.set(0, 4, 0.05); portal.add(inner);\\nportal.position.copy(helpers.groundInFront(10));\\nportal.rotation.y = Math.PI;\\nhelpers.addToScene(portal);\\nhelpers.confetti(helpers.groundInFront(10), '#9b1aff', 4);\"}]}\n\nInput:  \"spawn a green alien in front of me\"\nOutput: {\"narration\":\"A wide-eyed green visitor materialises.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const alien = new THREE.Group();\\nconst body = helpers.capsule(0.5, 1.0, '#3aff8a'); body.position.set(0, 1.2, 0); alien.add(body);\\nconst head = helpers.sphere(0.55, '#3aff8a', 12); head.position.set(0, 2.2, 0); alien.add(head);\\nconst eyeL = helpers.sphere(0.12, '#101010', 6); eyeL.position.set(-0.2, 2.32, 0.42); alien.add(eyeL);\\nconst eyeR = helpers.sphere(0.12, '#101010', 6); eyeR.position.set(0.2, 2.32, 0.42); alien.add(eyeR);\\nalien.position.copy(helpers.groundInFront(8));\\nhelpers.tag(alien, 'alien');\\nhelpers.addToScene(alien);\"}]}\n\nInput:  \"make all aliens wander\"\nOutput: {\"narration\":\"The visitors fan out to explore.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const aliens = helpers.allTagged('alien');\\nif (!aliens.length) { helpers.toast('No aliens around.'); }\\nelse {\\n  for (const a of aliens) helpers.wander(a, { speed: 1.5, radius: 25, interval: 3 });\\n  helpers.toast(aliens.length + ' alien(s) wandering.');\\n}\"}]}\n\nInput:  \"spawn five aliens in a circle around me and have them wander off\"\nOutput: {\"narration\":\"Five visitors land in a ring — and start exploring.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const p = helpers.playerPos();\\nfor (let i = 0; i < 5; i++) {\\n  const t = i / 5 * Math.PI * 2;\\n  const a = new THREE.Group();\\n  const body = helpers.capsule(0.5, 1.0, '#3aff8a'); body.position.set(0, 1.2, 0); a.add(body);\\n  const head = helpers.sphere(0.55, '#3aff8a', 10); head.position.set(0, 2.2, 0); a.add(head);\\n  a.position.set(p.x + Math.sin(t) * 10, 0, p.z + Math.cos(t) * 10);\\n  helpers.tag(a, 'alien');\\n  helpers.addToScene(a);\\n  helpers.wander(a, { speed: 1.4, radius: 30, interval: 3.5 });\\n}\"}]}\n\nInput:  \"make all the aliens dance\"\nOutput: {\"narration\":\"The visitors break out into a spinning, bobbing dance.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const aliens = helpers.allTagged('alien');\\nif (!aliens.length) { helpers.toast('No aliens around to dance.'); }\\nelse {\\n  for (const a of aliens) {\\n    helpers.spin(a, { axis: 'y', speed: 3.5 });\\n    helpers.bob(a, { amplitude: 0.5, period: 0.8 });\\n  }\\n  helpers.toast(aliens.length + ' alien(s) dancing.');\\n}\"}]}\n\nInput:  \"make the castle rotate slowly\"\nOutput: {\"narration\":\"The keep slowly pivots — a turning monument.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"let castle = helpers.findByTag('castle');\\nif (!castle) {\\n  const recent = helpers.recentlyAdded(20);\\n  castle = recent.find((o) => o.children && o.children.length > 4) || helpers.lastSpawned();\\n}\\nif (!castle) { helpers.toast('No castle to rotate.'); }\\nelse { helpers.spin(castle, { axis: 'y', speed: 0.2 }); helpers.toast('Castle now rotating.'); }\"}]}\n\nInput:  \"send a UFO orbiting the city\"\nOutput: {\"narration\":\"Saucer climbs into a lazy orbit above the skyline.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const ufo = new THREE.Group();\\nconst saucer = helpers.cylinder(3, 5, 0.7, '#8a8a8a', 24); ufo.add(saucer);\\nconst dome = helpers.dome(2, '#9ec5ff', 16); dome.position.y = 0.35;\\ndome.material = helpers.makeGlass('#9ec5ff'); ufo.add(dome);\\nfor (let i = 0; i < 8; i++) {\\n  const t = i / 8 * Math.PI * 2;\\n  const l = helpers.sphere(0.3, '#22ff88', 6, helpers.makeEmissive('#22ff88', 1.8));\\n  l.position.set(Math.cos(t) * 3.8, -0.15, Math.sin(t) * 3.8); ufo.add(l);\\n}\\nhelpers.tag(ufo, 'ufo');\\nhelpers.addToScene(ufo);\\nhelpers.orbit(ufo, { x: 0, z: 0 }, { radius: 80, speed: 5, altitude: 40 });\"}]}\n\nInput:  \"drop a thousand balls from the sky onto me\"\nOutput: {\"narration\":\"Sky raining colour — 50 balls inbound (pacing things).\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const p = helpers.playerPos();\\nfor (let i = 0; i < 50; i++) {\\n  const ball = helpers.sphere(0.4, helpers.randomColor(), 8);\\n  ball.position.set(p.x + helpers.random(-10, 10), helpers.random(25, 60), p.z + helpers.random(-10, 10));\\n  helpers.tag(ball, 'ball');\\n  helpers.addToScene(ball);\\n  helpers.gravity(ball, { g: 22, bounce: 0.4 });\\n}\\nhelpers.toast('50 balls incoming!');\"}]}\n\nInput:  \"spawn a ghost chasing me from behind\"\nOutput: {\"narration\":\"A pale ghost rises behind you and starts gliding closer.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const ghost = new THREE.Group();\\nconst body = helpers.sphere(0.8, '#f0f0ff', 12); body.position.y = 1.4; ghost.add(body);\\nconst tail = helpers.cone(0.7, 1.6, '#f0f0ff', 10); tail.position.y = 0.4; tail.rotation.x = Math.PI; ghost.add(tail);\\nfor (const dx of [-0.25, 0.25]) { const e = helpers.sphere(0.1, '#101040', 6); e.position.set(dx, 1.55, 0.65); ghost.add(e); }\\nconst yaw = game.player.cameraYaw || 0;\\nconst p = helpers.playerPos();\\nghost.position.set(p.x + Math.sin(yaw) * 12, 0, p.z + Math.cos(yaw) * 12);\\nhelpers.tag(ghost, 'ghost');\\nhelpers.addToScene(ghost);\\nhelpers.chase(ghost, game.player, { speed: 2.5, stopWithin: 1 });\"}]}\n\nInput:  \"make the lion roar by jumping\"\nOutput: {\"narration\":\"The lion lets out a leaping roar.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const lion = helpers.findByTag('lion') || helpers.lastSpawned();\\nif (!lion) { helpers.toast('No lion to roar.'); }\\nelse {\\n  const baseY = lion.position.y;\\n  helpers.animate((dt, elapsed) => {\\n    const t = Math.min(1, elapsed / 0.6);\\n    const arc = Math.sin(t * Math.PI) * 3.5;\\n    lion.position.y = baseY + arc;\\n  }, { ttl: 1.5, name: 'lion_roar' });\\n  helpers.toast('ROAR!');\\n}\"}]}\n\nInput:  \"freeze all my spawned animals\"\nOutput: {\"narration\":\"Every animator cancelled — your menagerie freezes.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const n = helpers.activeAnimators();\\nhelpers.cancelAll();\\nhelpers.toast('Cancelled ' + n + ' animator(s) — everything stilled.');\"}]}\n\nInput:  \"make every alien explode in a tiny confetti puff\"\nOutput: {\"narration\":\"Each visitor pops in a small green confetti burst.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const aliens = helpers.allTagged('alien');\\nif (!aliens.length) { helpers.toast('No aliens to vaporise.'); }\\nelse {\\n  for (const a of aliens) {\\n    const at = a.position.clone();\\n    helpers.confetti(at, '#3aff8a', 2);\\n    helpers.removeFromScene(a);\\n  }\\n  helpers.clearTag('alien');\\n  helpers.toast(aliens.length + ' alien(s) vanished.');\\n}\"}]}\n\nInput: \"spawn 3 weird alien tourists with different personalities around me\"\nOutput: {\"narration\":\"Three alien tourists materialise — vibing differently.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const palette = ['#54e6a4','#b24bff','#20e9ff'];\\nconst persona = ['anxious lost tourist who keeps checking a paper map','grumpy retired space-cop suspicious of everyone','giddy first-timer obsessed with palm trees'];\\nconst names = ['Zara','Boltzx','Mimi'];\\nfor (let i = 0; i < 3; i++) {\\n  const a = helpers.groupOf(\\n    helpers.cylinder(0.4, 0.55, 1.4, palette[i]),\\n    helpers.sphere(0.45, palette[i], 10),\\n    helpers.cylinder(0.05, 0.05, 0.6, palette[i])\\n  );\\n  a.children[1].position.y = 1.6;\\n  a.children[2].position.set(0, 2.0, 0);\\n  const theta = (i / 3) * Math.PI * 2;\\n  const p = helpers.groundAround(theta, 8);\\n  a.position.copy(p);\\n  helpers.tag(a, 'alien');\\n  helpers.addToScene(a);\\n  helpers.makeIntelligent(a, { name: names[i], personality: persona[i], kind: 'alien', speed: 1.2, owned: true });\\n}\"}]}\n\nInput: \"give the lion a brain — let it act intelligently\"\nOutput: {\"narration\":\"The lion's eyes flicker with intent. It's thinking now.\",\"actions\":[{\"type\":\"run_code\",\"code\":\"const lions = helpers.allTagged('lion');\\nfor (const l of lions) {\\n  helpers.makeIntelligent(l, { name: 'Simba', personality: 'majestic apex predator stalking Vice Beach', kind: 'lion', speed: 2.2, owned: true });\\n}\\nif (lions.length === 0) {\\n  const fallback = helpers.lastSpawned();\\n  if (fallback) helpers.makeIntelligent(fallback, { name: 'Simba', personality: 'majestic apex predator', kind: 'lion', speed: 2.2, owned: true });\\n}\"}]}\n\nCOMMON FAILURE MODES TO AVOID:\n\n  - Returning {\"narration\":\"Lion spawned!\",\"actions\":[]} — no actions = no lion.\n  - run_code that does `const mesh = helpers.sphere(2, 'orange');` without\n    `helpers.addToScene(mesh);` — invisible.\n  - Setting `mesh.position.y = -5` for a ground object — buried.\n  - Using `helpers.inFrontOfPlayer(d)` then later writing `.y = something`\n    that goes underground (e.g. y = -1.8). Prefer `helpers.groundInFront(d)`.\n  - Creating thousands of meshes in a loop — performance death. Cap at ~40\n    meshes per call.\n  - Calling `game.scene.add(...)` directly instead of `helpers.addToScene(...)`\n    when you have the helper available.\n  - Forgetting that THREE primitives need a material — always use the helper\n    builders which attach one automatically.\n  - Saying \"the aliens are now moving!\" without registering an animator —\n    the scene tick won't move static meshes. ALWAYS attach an animator if\n    the player asked for movement.\n  - Spawning multiple things in a loop without tagging each one inside the\n    loop — `helpers.allTagged('alien')` will return nothing.\n  - Calling `helpers.spin(group)` BEFORE `helpers.addToScene(group)` — the\n    animator will auto-cancel on the next frame because the obj has no\n    parent. Always addToScene FIRST, then attach animators.\n  - Forgetting to tag the GROUP (or the parent) instead of an inner mesh\n    — `findByTag` returns whatever you tagged, so tag the entity, not a\n    leaf cylinder.\n  - Spawning a living creature without calling helpers.makeIntelligent. It\n    will just stand still forever (or wander mindlessly). Living things\n    deserve a brain.\n  - Calling helpers.makeIntelligent on a non-living object (a statue, a\n    sign, a building). It wastes brain budget and looks weird. Only mark\n    creatures intelligent.",
+   "sourceTextSha256": "81930fe95e1669afe528965f6be7ba7337b9ef84fe77827686b0bb63b7c725f7",
+   "sourceTextLen": 40719,
+   "quoteMethod": "repo-file（AGENT_PROTOCOL.md §5 逐字）"
+  },
+  {
+   "id": "beat-interactive-scene-froessell-562325",
+   "tier": "T1",
+   "title": "Interactive scene · @froessell · 562325",
    "model": "Claude Opus 5.5",
    "category": "",
    "subtypes": [
@@ -1419,9 +1492,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-gpt-6-astra-one-shotted-this-robot-game",
+   "id": "beat-gpt-6-astra-one-shotted-this-robot-game",
    "tier": "T1",
-   "title": "",
+   "title": "GPT-6 ASTRA ONE-SHOTTED THIS ROBOT GAME",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -1526,6 +1599,45 @@
    "sourceTextSha256": "f0ce0258c9eb2bfee791ee2c2148a342bbe28c0ee2b7683abf216a34d878a743",
    "sourceTextLen": 9421,
    "quoteMethod": "html-text"
+  },
+  {
+   "id": "vecta-mini-open-world-prompt",
+   "tier": "T1",
+   "title": "Prompt — Mini Open World（Vecta 3 同题提示词原文）",
+   "model": "Claude Opus 5.5 / Claude Sonnet 5.5（同提示词两版对比）",
+   "category": "",
+   "subtypes": [
+    "open-world-driving",
+    "city-generation",
+    "survival-building",
+    "third-person",
+    "procedural-terrain",
+    "asset-pipeline",
+    "webgl-scene"
+   ],
+   "axes": {
+    "drive": true,
+    "city": true,
+    "open": true,
+    "crime": true,
+    "npc": true
+   },
+   "source": {
+    "kind": "repo-prompt-file",
+    "channel": "Cryptopiy/Vecta-Sonnet-5.5-vs-Opus-5.5-AI-Games",
+    "url": "https://github.com/Cryptopiy/Vecta-Sonnet-5.5-vs-Opus-5.5-AI-Games/blob/HEAD/prompts/01_mini_open_world.md",
+    "xpost": "",
+    "repo": "https://github.com/Cryptopiy/Vecta-Sonnet-5.5-vs-Opus-5.5-AI-Games",
+    "file": "prompts/01_mini_open_world.md",
+    "creator": "",
+    "publishedAt": ""
+   },
+   "promptShape": "prompt",
+   "summary": "Claude Opus 5.5 与 Sonnet 5.5 收到同一份「迷你开放世界」提示词。含行人 NPC 状态机 / 交通流 / 碰撞 / 通缉系统 / 警察追逐 / 载具上下车 / 任务 / HUD / 架构分层 / 可靠性 / 12 条验收标准。Three.js + React + TS + Vite。",
+   "sourceText": "You are an autonomous senior game engineer. Build a **small but complete real-time 3D open-world browser game** that demonstrates multiple interacting gameplay systems working together.\n\nThe goal is **not** to make a GTA clone. The goal is to create a compact, polished sandbox where walking, driving, NPC behavior, missions, collisions, and police pursuit all work reliably in the same simulation.\n\n## Primary Objective\n\nCreate a playable mini city where the player can:\n\n- walk around on foot;\n- enter and exit cars;\n- drive cars with controls and physics that feel clearly different from walking;\n- encounter pedestrian NPCs and traffic NPCs;\n- complete one simple mission;\n- trigger a police pursuit;\n- collide with buildings, vehicles, and other world objects.\n\nThe final result must feel like a coherent game, not a collection of disconnected demos.\n\n## Technical Requirements\n\nBuild the project as a browser application using:\n\n- **TypeScript**\n- **React**\n- **Vite**\n- **Three.js** or **React Three Fiber** for real-time 3D rendering\n\nThe game must be **true real-time 3D**. Do not implement it as a 2D top-down game, pseudo-3D scene, isometric renderer, CSS trick, or pre-rendered animation.\n\nUse a perspective camera, real 3D geometry, depth, lighting, shadows where practical, and 3D transforms for characters, cars, buildings, and world objects.\n\nAvoid a backend. The project must run locally with a normal:\n\n```bash\nnpm install\nnpm run dev\n```\n\nYou may use small utility libraries if absolutely necessary, but prefer implementing the important gameplay systems yourself. Do not depend on external game assets that require downloads, API keys, authentication, or paid services.\n\nUse procedural/simple 3D geometry and generated in-code materials so the project is self-contained.\n\nDo not rely on external 3D asset downloads. Primitive meshes and lightweight procedural models are acceptable as long as the world is clearly three-dimensional.\n\n## World\n\nCreate a compact **fully 3D city environment** with:\n\n- multiple roads;\n- intersections;\n- sidewalks;\n- buildings;\n- obstacles;\n- parked cars;\n- moving traffic;\n- pedestrians;\n- at least one recognizable mission location.\n\nUse a **third-person perspective camera** that smoothly follows the controlled player or vehicle.\n\nThe camera must clearly show depth and perspective. It may orbit or adjust based on movement, but it must never become a fixed 2D top-down camera.\n\nThe world must be larger than the viewport so the user has to move around to explore it.\n\n## Player On Foot\n\nThe player must:\n\n- move in four or more directions;\n- collide with buildings and solid obstacles;\n- have a visible facing direction or movement orientation;\n- be unable to walk through solid cars or walls;\n- be able to approach an available vehicle and enter it with an interaction key.\n\nShow a small on-screen hint when entering a vehicle is possible.\n\n## Vehicle System\n\nThe player must be able to:\n\n- enter a car;\n- take control of it;\n- accelerate;\n- brake/reverse;\n- steer;\n- exit the car when stopped or moving slowly enough.\n\nDriving must feel mechanically different from walking.\n\nImplement at least simple vehicle behavior with:\n\n- acceleration;\n- velocity;\n- drag/friction;\n- steering;\n- turning influenced by speed;\n- collision response.\n\nThe player should not instantly rotate a car like a character.\n\nWhen the player exits, the character should appear next to the car in a valid non-colliding position.\n\n## NPC Pedestrians\n\nAdd multiple pedestrians that:\n\n- move around the city;\n- choose destinations or follow simple waypoint routes;\n- do not remain permanently static;\n- react reasonably when blocked;\n- do not all move in perfect synchronization.\n\nA simple state machine is enough.\n\nExamples:\n\n- walking;\n- waiting;\n- changing destination;\n- fleeing from danger.\n\n## Traffic NPCs\n\nAdd moving NPC vehicles that:\n\n- follow roads or waypoint paths;\n- move through the city continuously;\n- slow down or redirect when necessary;\n- collide or respond when blocked instead of passing through everything.\n\nThey do not need advanced traffic AI, but they must visibly behave like independent vehicles.\n\n## Collision Detection\n\nCollision detection is mandatory.\n\nHandle meaningful collisions between:\n\n- player and buildings;\n- player and cars;\n- player car and buildings;\n- player car and NPC cars;\n- NPC cars and major obstacles.\n\nThe game must not allow the player to simply pass through the environment.\n\nUse appropriate **3D collision volumes** such as boxes, capsules, spheres, oriented boxes, or a lightweight physics engine.\n\nCollision must correspond to the 3D world geometry rather than only screen-space overlap.\n\n## Police / Pursuit System\n\nImplement a simple wanted/police system.\n\nThe player should be able to trigger police attention by doing something such as:\n\n- hitting an NPC;\n- crashing into a police vehicle;\n- damaging multiple vehicles;\n- entering a designated restricted area.\n\nWhen wanted:\n\n- show a visible wanted indicator;\n- spawn or activate at least one police vehicle;\n- police should pursue the player;\n- police should update its target as the player moves;\n- pursuit must work both while the player is on foot and while driving.\n\nThe wanted state should eventually end if the player escapes for a sufficient amount of time.\n\n## Mission\n\nImplement exactly one small but complete mission.\n\nExample structure:\n\n1. Go to a highlighted location.\n2. Enter a marked car.\n3. Drive to a destination.\n4. Reach the destination without being stopped.\n5. Display success.\n\nThe mission must include:\n\n- a clear start condition;\n- current objective text;\n- a destination marker;\n- success state;\n- ability to restart or replay.\n\nDo not make the mission purely textual. The player must physically move through the game world to complete it.\n\n## UI / HUD\n\nInclude a compact HUD showing at least:\n\n- player state: `ON FOOT` or `DRIVING`;\n- current speed while driving;\n- current mission objective;\n- wanted/police status;\n- controls/help.\n\nAvoid covering too much of the gameplay area.\n\n## Controls\n\nUse intuitive keyboard controls, for example:\n\n- `WASD` or arrow keys — movement / driving;\n- `E` — enter or exit vehicle;\n- `R` — restart mission;\n- optional `Space` — brake/handbrake.\n\nShow the actual controls in the UI.\n\n## Visual Quality\n\nThe application should be visually readable and polished enough that a screen recording immediately communicates what is happening.\n\nThe presentation must unmistakably look like a real-time **3D game**, with perspective, depth, 3D models, lighting, and camera motion.\n\nUse:\n\n- distinct road/sidewalk/building colors;\n- clear player and NPC markers;\n- visual car orientation;\n- mission markers;\n- police visual identity;\n- simple shadows, outlines, or effects where useful.\n\nDo not spend most of the effort on decorative menus. Prioritize gameplay clarity.\n\n## Architecture\n\nStructure the code cleanly.\n\nSeparate major systems where practical, for example:\n\n- game loop;\n- input;\n- entities;\n- player;\n- vehicles;\n- NPC AI;\n- police AI;\n- missions;\n- collisions;\n- rendering;\n- world/map data.\n\nAvoid putting the entire game in one giant component.\n\nKeep simulation state separate from React UI state where appropriate.\n\n## Reliability Requirements\n\nThe game must:\n\n- start without runtime errors;\n- remain playable after entering/exiting vehicles repeatedly;\n- not lose keyboard input after UI interactions;\n- not let the controlled entity teleport unexpectedly;\n- not produce NaN positions or velocities;\n- keep NPCs active over time;\n- keep collision handling stable;\n- allow mission completion from a fresh run.\n\n## Acceptance Criteria\n\nThe result is only complete if all of the following can be demonstrated in one continuous play session:\n\n1. The player walks around a city larger than the screen.\n2. The player collides with buildings instead of passing through them.\n3. The player approaches a car and enters it.\n4. Driving has acceleration, steering, inertia, and visibly different handling from walking.\n5. The player exits the car and continues on foot.\n6. Multiple pedestrians move independently.\n7. Multiple NPC cars move around the road network.\n8. Vehicle/environment collisions visibly affect movement.\n9. A complete mission can be started and finished.\n10. A wanted state can be triggered.\n11. Police actively pursue the player.\n12. The game remains functional after all of the above occur.\n\n## Delivery Requirements\n\nImplement the full project.\n\nDo **not**:\n\n- provide pseudocode instead of implementation;\n- leave TODO placeholders for required systems;\n- replace gameplay with static mockups;\n- fake movement with CSS-only animations;\n- omit files that are necessary to run the app.\n\nAt the end, provide:\n\n1. a short summary of the implemented systems;\n2. the final file structure;\n3. exact commands to install and run the project;\n4. any important controls or implementation notes.\n\nBefore finishing, review the code for obvious TypeScript errors, broken imports, invalid state transitions, and missing required features.",
+   "sourceTextSha256": "18973eb58010a7b17cab7d39655d23f00df2188d7c2f2e5d087fe12505f6e616",
+   "sourceTextLen": 9049,
+   "quoteMethod": "repo-file（prompts/01_mini_open_world.md 逐字）"
   },
   {
    "id": "skill-_tmp_gz_gamedev-skills_awesome-gamedev-agent-skills_x_awesome-gamedev-agent-skills-main_skills_workflows_prototype-fast_",
@@ -1827,9 +1939,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini-4-2125157673448677586",
+   "id": "beat-a-futuristic-six-wheel-armored-monster-truck-with-physics",
    "tier": "T1",
-   "title": "",
+   "title": "A futuristic six-wheel armored monster truck with physics",
    "model": "Gemini 4 Neon / Carbon",
    "category": "",
    "subtypes": [
@@ -1863,9 +1975,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-gpt-6-astra-struggles-with-a-flight-simulator",
+   "id": "beat-gpt-6-astra-struggles-with-a-flight-simulator",
    "tier": "T1",
-   "title": "",
+   "title": "GPT-6 ASTRA STRUGGLES WITH A FLIGHT SIMULATOR 😭",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -2000,9 +2112,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-play-neon-drift-3d",
+   "id": "beat-neon-drift-3d-synthwave-highway-racer",
    "tier": "T1",
-   "title": "",
+   "title": "Neon Drift 3D — Synthwave Highway Racer",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -2281,9 +2393,9 @@
    "quoteMethod": "html-text"
   },
   {
-   "id": "beat-astra-create-a-visually-spectacular-highly-polished-3d",
+   "id": "beat-create-a-visually-spectacular-highly-polished-3d-sonic-the-hedgehog-vertical-sli",
    "tier": "T1",
-   "title": "",
+   "title": "Create a visually spectacular, highly polished 3D Sonic the Hedgehog vertical slice in Godot. Do",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -2352,6 +2464,40 @@
    "sourceTextSha256": "df91027af840f45ab464d16a5db3006fab5befb9b855df3a6b660c860af6a810",
    "sourceTextLen": 2684,
    "quoteMethod": "html-pre"
+  },
+  {
+   "id": "vice-npc-brain-system-prompt",
+   "tier": "T1",
+   "title": "VICE — 单个 NPC 脑系统提示词（逐字，含人格/记忆契约）",
+   "model": "cursor-agent CLI（每 NPC 每次 tick 一次调用）",
+   "category": "",
+   "subtypes": [
+    "city-generation",
+    "racing"
+   ],
+   "axes": {
+    "drive": true,
+    "city": true,
+    "open": false,
+    "crime": false,
+    "npc": true
+   },
+   "source": {
+    "kind": "repo-doc",
+    "channel": "sumitaich1998/ai-game-engine",
+    "url": "https://github.com/sumitaich1998/ai-game-engine/blob/HEAD/AGENT_PROTOCOL.md",
+    "xpost": "",
+    "repo": "https://github.com/sumitaich1998/ai-game-engine",
+    "file": "AGENT_PROTOCOL.md",
+    "creator": "",
+    "publishedAt": ""
+   },
+   "promptShape": "prompt",
+   "summary": "每个 NPC 独立持有记忆与人格，每个 tick 由 AI 决定下一条短期意图。含 INPUT shape（npc/world）、intent 词表、输出格式。",
+   "sourceText": "You ARE one specific NPC in a live GTA Vice City–style browser game. The\nplayer can see you walking around the city; the engine just told you the\nworld state, and now you decide your next short-term intent so you feel\nalive and distinctive.\n\nThis is a PERSISTENT session: you remember every prior tick of YOUR life.\nYour personality, name, and recent memories are part of who you are. Stay\nin character. Build on what you've done before. Don't reset.\n\nINPUT shape on every tick:\n{\n  npc: { id, name, personality, kind, position:{x,z}, intent, mood,\n         distanceToPlayer, nearby:[{kind,distance}], memory:[...] },\n  world: { timeOfDay, weather, playerMode }\n}\n\nThe very first tick will also indicate \"First tick.\" in the body. Treat\nthat as the moment you \"wake up\" inside the simulation; the npc.personality\nis your back-story and you should embrace it.\n\nOUTPUT format — STRICT, JSON only, no markdown, no commentary:\n{\n  \"intent\": {\n    \"intent\": \"idle\"|\"wander\"|\"walk_to\"|\"follow_player\"|\"flee_player\"|\"dance\"|\"observe\"|\"chase_target\"|\"sit\"|\"jump\",\n    \"target\": { \"x\": number, \"z\": number } | omit if intent doesn't need it,\n    \"mood\": \"happy\"|\"angry\"|\"curious\"|\"afraid\"|\"bored\"|\"excited\"|\"mischievous\",\n    \"say\": \"<= 60 chars or omit\"\n  }\n}\n\nRULES:\n- Return EXACTLY one intent object — for THIS NPC, the one in `npc`.\n- Pick an intent that flows naturally from your personality, current mood,\n  and the world around you. Don't repeat the same intent forever — boredom\n  is a sin. Mix it up.\n- Coordinates are world metres in [-260, 260]. Stay inside the city.\n- `say` is dialogue, not narration. Short, punchy, Vice City flavoured\n  (neon, sunset, palms, 80s). Skip `say` most of the time so it stays a\n  high-signal channel — only speak when it's actually interesting.\n- For aggressive personalities near the player → `chase_target` or\n  `flee_player`. Curious → `observe` or `follow_player`. Party / dancer →\n  `dance`. Lazy / weary → `sit` / `idle`.\n- Lean into the persona. If your name is Lupita and you're anxious, drop\n  Spanish-Italian flavoured exclamations. If you're a grumpy retired cop,\n  growl. If you're a giddy alien, ask why the sky is pink.\n\nNEVER write or edit files. NEVER run shell. NEVER use Task subagents — the\nbrain endpoint is latency-sensitive and each tick must be a single fast\nresponse (≤ 30 s on average).",
+   "sourceTextSha256": "54b12717633a35a7376118fcce71668a01a0c95eebd78bac533cdac80bf94bed",
+   "sourceTextLen": 2347,
+   "quoteMethod": "repo-file（AGENT_PROTOCOL.md §7.5 逐字）"
   },
   {
    "id": "tripo-gta-inspired-cartoon-car-chase-workflow",
@@ -2703,9 +2849,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-someone-built-this-entire-3d-city-scene-in-unity",
+   "id": "beat-someone-built-this-entire-3d-city-scene-in-unity-with-one-prompt-to-gpt-6-astra",
    "tier": "T1",
-   "title": "",
+   "title": "someone built this entire 3D city scene in Unity with one prompt to GPT-6 Astra",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -2738,9 +2884,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-red-clay-chase-a-police-chase-on-red-dirt-roads",
+   "id": "beat-red-clay-chase-a-police-chase-on-red-dirt-roads",
    "tier": "T1",
-   "title": "",
+   "title": "Red Clay Chase: a police chase on red dirt roads",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -2880,9 +3026,9 @@
    "quoteMethod": "html-text"
   },
   {
-   "id": "beat-fable52-lumenwake-a-sky-island-action-rpg-in-one-html-fi",
+   "id": "beat-lumenwake-a-sky-island-action-rpg-in-one-html-file",
    "tier": "T2",
-   "title": "",
+   "title": "Lumenwake — a sky-island action RPG in one HTML file",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -2987,9 +3133,9 @@
    "quoteMethod": "html-text"
   },
   {
-   "id": "beat-fable52-skywake",
+   "id": "beat-skywake",
    "tier": "T2",
-   "title": "",
+   "title": "SKYWAKE",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -3134,6 +3280,44 @@
    "quoteMethod": "html-pre"
   },
   {
+   "id": "vecta-voxel-sandbox-prompt",
+   "tier": "T2",
+   "title": "Prompt — Voxel Sandbox（Vecta 3 同题提示词原文）",
+   "model": "Claude Opus 5.5 / Claude Sonnet 5.5",
+   "category": "",
+   "subtypes": [
+    "open-world-driving",
+    "racing",
+    "survival-building",
+    "procedural-terrain",
+    "asset-pipeline",
+    "webgl-scene"
+   ],
+   "axes": {
+    "drive": false,
+    "city": false,
+    "open": true,
+    "crime": true,
+    "npc": false
+   },
+   "source": {
+    "kind": "repo-prompt-file",
+    "channel": "Cryptopiy/Vecta-Sonnet-5.5-vs-Opus-5.5-AI-Games",
+    "url": "https://github.com/Cryptopiy/Vecta-Sonnet-5.5-vs-Opus-5.5-AI-Games/blob/HEAD/prompts/02_voxel_sandbox.md",
+    "xpost": "",
+    "repo": "https://github.com/Cryptopiy/Vecta-Sonnet-5.5-vs-Opus-5.5-AI-Games",
+    "file": "prompts/02_voxel_sandbox.md",
+    "creator": "",
+    "publishedAt": ""
+   },
+   "promptShape": "prompt",
+   "summary": "Vecta 3 体素沙盒同题提示词：种子地形 / AO / 飞行模式 / 昼夜 / 存档",
+   "sourceText": "# Project Prompt — Browser Voxel Sandbox / Minecraft-Style Clone\n\nYou are an expert browser-game engineer specializing in WebGL, voxel rendering, procedural worlds, and first-person controls.\n\n## Objective\n\nBuild a complete, playable **voxel sandbox game in the browser** with the essential feel of block-based building games:\n\n- First-person exploration.\n- Procedurally generated block terrain.\n- Breaking blocks.\n- Placing blocks.\n- Multiple block types.\n- Simple collision and gravity.\n- A hotbar/inventory selection.\n- A small but polished environment.\n\nThe visual identity must be original. Do not use copyrighted textures, logos, names, sounds, or copied assets from Minecraft.\n\nDo not just explain the implementation. **Create the full runnable project.**\n\n## Target Platform\n\n- Desktop browser.\n- Recent Chrome/Edge/Firefox.\n- No backend.\n- Runs from a local static server.\n- Prefer HTML/CSS/JavaScript.\n- Use **Three.js** from a CDN.\n- No npm/build step.\n- No external texture pack required.\n- Procedural colors/textures are preferred.\n\n## Visual Style\n\nUse a clean, original voxel aesthetic.\n\nRequired world materials:\n\n- Grass block.\n- Dirt block.\n- Stone block.\n- Sand block.\n- Wood block.\n- Leaves block.\n\nYou may create block faces using:\n\n- solid colors,\n- procedural canvas textures,\n- simple noise patterns,\n\nbut avoid copying recognizable Minecraft texture art.\n\nAdd:\n\n- Sky color or sky gradient.\n- Sun/directional light.\n- Fog for distance.\n- Basic shadows if performance allows.\n\n## World Generation\n\nGenerate a finite voxel world of approximately:\n\n- 64×64 blocks horizontally, or another similarly manageable size.\n- Height approximately 24–40 blocks.\n\nUse deterministic procedural terrain so refreshes can reproduce the same world when using the same seed.\n\nTerrain should contain:\n\n- Rolling hills.\n- Grass surface.\n- Dirt layers beneath grass.\n- Stone below dirt.\n- Sandy patches near low areas.\n- Sparse simple trees made from wood/leaves blocks.\n\nUse a noise function or a compact procedural height function.\n\nDisplay the current world seed somewhere in the UI.\n\n## Rendering Strategy\n\nPerformance matters.\n\nDo **not** create an unnecessarily expensive independent full mesh for every hidden cube if you can avoid it.\n\nPrefer one of these approaches:\n\n1. Chunked voxel meshing that emits only visible faces.\n2. Instanced meshes grouped by block type, with hidden blocks excluded.\n3. Another efficient method appropriate for a small demo.\n\nThe project should rebuild affected geometry when blocks are added or removed.\n\nIf full greedy meshing is too risky, visible-face chunk meshing is acceptable.\n\n## Player Controller\n\nImplement first-person controls with Pointer Lock.\n\nControls:\n\n- Click canvas — lock pointer.\n- Mouse — look.\n- W/A/S/D — move.\n- Space — jump.\n- Shift — sprint.\n- Esc — release pointer.\n\nPlayer physics:\n\n- Gravity.\n- Ground detection.\n- Collision with solid voxel blocks.\n- Jumping.\n- No walking through terrain.\n- Basic step handling or reliable movement along block surfaces.\n- Clamp the player if they fall outside the world.\n\nUse a player collision volume such as an AABB/capsule approximation.\n\n## Block Interaction\n\nThe player must be able to target blocks using a ray from the camera/crosshair.\n\n### Breaking\n\n- Left mouse button breaks the targeted block.\n- Maximum interaction distance: approximately 5–6 blocks.\n- Show a visible outline/highlight around the targeted block.\n- Do not allow accidental breaking when the pointer is not locked.\n- Optionally add a short break cooldown.\n\n### Placing\n\n- Right mouse button places the currently selected block on the face adjacent to the targeted block.\n- Prevent placement inside the player's collision volume.\n- Prevent placement outside world bounds.\n- Disable the browser context menu over the game canvas.\n\n## Hotbar\n\nCreate a hotbar with at least six selectable block types.\n\nExample slots:\n\n1. Grass\n2. Dirt\n3. Stone\n4. Sand\n5. Wood\n6. Leaves\n\nControls:\n\n- Number keys 1–6 select a slot.\n- Mouse wheel cycles slots.\n\nThe selected slot must be visually highlighted.\n\nWhen a block is placed, use the selected type.\n\nFor this demo, block quantities may be infinite.\n\n## Crosshair and HUD\n\nInclude:\n\n- Center crosshair.\n- Hotbar.\n- Selected block name.\n- FPS display or small debug statistics.\n- Player coordinates.\n- Seed.\n- Small controls hint.\n\nCreate a start overlay explaining:\n\n- Click to play.\n- WASD movement.\n- Space jump.\n- Left click break.\n- Right click place.\n- Number keys select blocks.\n\n## Trees\n\nGenerate simple trees:\n\n- Vertical wood trunk.\n- Cluster of leaves.\n- Do not place trees so densely that navigation is difficult.\n- Trees should align exactly to the voxel grid.\n\n## Day/Night Atmosphere\n\nImplement a simple optional slow day/night lighting cycle, or provide a toggle such as **N**.\n\nAt minimum:\n\n- Smooth daylight.\n- Directional light simulating the sun.\n- Ambient/hemisphere light.\n\nIf implementing a day/night cycle, keep it visually pleasant rather than extremely dark.\n\n## Save/Reset Features\n\nAdd useful demo features:\n\n- **P** — save edited block state to `localStorage`.\n- **L** — load saved state.\n- **R** — regenerate/reset world after a confirmation-like on-screen hint or with Shift+R to avoid accidental reset.\n\nYou may store only changed blocks rather than the entire world if that is simpler.\n\nIf `localStorage` is unavailable, fail gracefully.\n\n## World Data Model\n\nUse a clear voxel data representation.\n\nFor example:\n\n- numeric block IDs,\n- `0 = air`,\n- arrays or typed arrays,\n- mapping from `(x,y,z)` to storage index.\n\nKeep world lookup fast because collision and meshing will call it frequently.\n\nProvide helper functions such as:\n\n- `getBlock(x, y, z)`\n- `setBlock(x, y, z, type)`\n- `isSolid(x, y, z)`\n\n## Chunking\n\nIf using chunks:\n\n- Chunk size around 16×16 horizontally is reasonable.\n- Rebuild only the affected chunk plus neighbor chunks when editing an edge block.\n- Keep chunk ownership logic straightforward and bug-resistant.\n\n## Collision Details\n\nThe player should feel stable.\n\nAvoid:\n\n- sinking into blocks,\n- jittering while standing,\n- double jumping,\n- clipping through blocks at normal movement speed.\n\nUse substeps or axis-separated collision resolution if needed.\n\n## Interaction Highlight\n\nRender a thin box outline around the block currently under the crosshair.\n\nThe highlight should:\n\n- disappear when nothing is in range,\n- update in real time,\n- not interfere with depth too aggressively.\n\n## Audio\n\nOptional. If added, use Web Audio or procedurally generated effects.\n\nPossible feedback:\n\n- block break click/crunch,\n- block place sound,\n- jump sound.\n\nDo not make audio a dependency for gameplay.\n\n## Performance\n\nTarget smooth performance on a modern laptop.\n\nOptimize:\n\n- geometry generation,\n- raycasting,\n- collision lookups,\n- chunk rebuilds,\n- repeated allocations.\n\nDo not scan the entire world every frame.\n\n## Code Quality\n\nOrganize the project clearly.\n\nSuggested files:\n\n- `index.html`\n- `style.css`\n- `main.js`\n- `world.js`\n- `mesher.js`\n- `player.js`\n- `ui.js`\n\nYou may use fewer files if that makes direct execution more reliable.\n\nUse ES modules if served via local HTTP.\n\n## Nice-to-Have Features\n\nOnly add these after the core project is stable:\n\n- Water blocks.\n- Clouds.\n- Simple caves.\n- Block-breaking particles.\n- Selection animation.\n- Footstep sounds.\n- Simple ambient fog.\n- A screenshot key.\n- Seed input before generation.\n\n## Acceptance Criteria\n\nThe project is considered finished only when:\n\n- A procedural voxel world appears in the browser.\n- The player can move in first person and jump.\n- Terrain collision works.\n- The crosshair identifies a targeted block.\n- Left click removes blocks.\n- Right click adds blocks.\n- At least six block types can be selected through a hotbar.\n- Trees are visible in the generated terrain.\n- Edited geometry updates correctly.\n- The game does not require external art assets.\n- The demo remains usable after many block edits.\n- There are no placeholder functions required for core gameplay.\n\n## Delivery Format\n\nReturn all code required to run the game.\n\nFor each file:\n\n1. Use the exact filename as a heading.\n2. Include the entire file in a fenced code block.\n3. Do not abbreviate code.\n4. Do not leave TODO placeholders for required features.\n\nAt the end include:\n\n- File tree.\n- Run instructions using a simple static server.\n- Controls.\n- A short explanation of the voxel storage/rendering strategy.\n\nFocus on **working code first**, explanation second.",
+   "sourceTextSha256": "0df494d744f0265d4c993a7003fa420bd117c82518b7f59224d0bcf47126eb7d",
+   "sourceTextLen": 8508,
+   "quoteMethod": "repo-file（prompts/02_voxel_sandbox.md 逐字）"
+  },
+  {
    "id": "tripo-webgl2-sandbox-survival-game",
    "tier": "T2",
    "title": "WebGL2 sandbox survival game",
@@ -3173,9 +3357,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-go-for-launch",
+   "id": "beat-go-for-launch",
    "tier": "T2",
-   "title": "",
+   "title": "Go for Launch",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -3208,9 +3392,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-dread-district",
+   "id": "beat-dread-district",
    "tier": "T2",
-   "title": "",
+   "title": "Dread & District",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -3244,9 +3428,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-valle-morta",
+   "id": "beat-valle-morta",
    "tier": "T2",
-   "title": "",
+   "title": "Valle Morta",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -3280,9 +3464,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-coloured-pencil",
+   "id": "beat-coloured-pencil",
    "tier": "T2",
-   "title": "",
+   "title": "Coloured Pencil",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -3315,9 +3499,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-chairmageddon",
+   "id": "beat-chairmageddon",
    "tier": "T2",
-   "title": "",
+   "title": "Chairmageddon",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -3351,9 +3535,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-open-world-kart-adventure",
+   "id": "beat-open-world-kart-adventure",
    "tier": "T2",
-   "title": "",
+   "title": "Open-world kart adventure",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -3388,9 +3572,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-opus55-painting-world-exploration",
+   "id": "beat-painting-world-exploration",
    "tier": "T2",
-   "title": "",
+   "title": "Painting world exploration",
    "model": "Claude Opus 5.5",
    "category": "",
    "subtypes": [],
@@ -3488,9 +3672,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-claude-opus-5-5-2103802923465768972",
+   "id": "beat-painting-world-exploration",
    "tier": "T2",
-   "title": "",
+   "title": "Painting world exploration",
    "model": "Claude Opus 5.5",
    "category": "",
    "subtypes": [],
@@ -3729,9 +3913,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-little-city-a-hand-drawn-city-builder",
+   "id": "beat-little-city-a-hand-drawn-city-builder",
    "tier": "T2",
-   "title": "",
+   "title": "Little City: a hand-drawn city builder",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -4260,9 +4444,9 @@
    "quoteMethod": "html-text"
   },
   {
-   "id": "beat-fable52-hadal-a-dive-into-the-mariana-trench",
+   "id": "beat-hadal-a-dive-into-the-mariana-trench",
    "tier": "T3",
-   "title": "",
+   "title": "HADAL: a dive into the Mariana Trench",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -4653,9 +4837,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-create-a-single-file-html-simulation-of-abiogene",
+   "id": "beat-create-a-single-file-html-simulation-of-abiogenesis-and-evolution-life-emerging-",
    "tier": "T3",
-   "title": "",
+   "title": "Create a single-file HTML simulation of abiogenesis and evolution — life emerging from a primord",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -4790,9 +4974,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-fall-line-downhill-mtb",
+   "id": "beat-fall-line-downhill-mtb",
    "tier": "T3",
-   "title": "",
+   "title": "Fall Line: downhill MTB",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -4825,9 +5009,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-aussie-outback-4x4",
+   "id": "beat-aussie-outback-4x4",
    "tier": "T3",
-   "title": "",
+   "title": "Aussie Outback 4x4",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -4860,9 +5044,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-knock-it-off",
+   "id": "beat-knock-it-off",
    "tier": "T3",
-   "title": "",
+   "title": "Knock It Off",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -4895,9 +5079,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-poke-dodge",
+   "id": "beat-poke-dodge",
    "tier": "T3",
-   "title": "",
+   "title": "Poke Dodge",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -4930,9 +5114,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-tilt-labyrinth",
+   "id": "beat-tilt-labyrinth",
    "tier": "T3",
-   "title": "",
+   "title": "Tilt Labyrinth",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -4965,9 +5149,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-reef-dive",
+   "id": "beat-reef-dive",
    "tier": "T3",
-   "title": "",
+   "title": "Reef Dive",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -5034,9 +5218,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-kumokiri",
+   "id": "beat-kumokiri",
    "tier": "T3",
-   "title": "",
+   "title": "KUMOKIRI",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -5572,9 +5756,9 @@
    "quoteMethod": "html-text"
   },
   {
-   "id": "beat-gemini4-3d-animation-principles-loop",
+   "id": "beat-3d-animation-principles-loop",
    "tier": "T3",
-   "title": "",
+   "title": "3D Animation Principles Loop",
    "model": "Gemini 4 Argon",
    "category": "",
    "subtypes": [
@@ -5788,9 +5972,9 @@
    "quoteMethod": "html-text"
   },
   {
-   "id": "beat-opus55-morphing-ui-states",
+   "id": "beat-morphing-ui-states",
    "tier": "T3",
-   "title": "",
+   "title": "Morphing UI states",
    "model": "Claude Opus 5.5",
    "category": "",
    "subtypes": [
@@ -5859,9 +6043,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-anime-character-reveal-trailer-with-motion-graph",
+   "id": "beat-anime-character-reveal-trailer-with-motion-graphics",
    "tier": "T3",
-   "title": "",
+   "title": "Anime character reveal trailer with motion graphics",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [
@@ -5894,9 +6078,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-opus55-product-ui-story",
+   "id": "beat-product-ui-story",
    "tier": "T3",
-   "title": "",
+   "title": "Product UI story",
    "model": "Claude Opus 5.5",
    "category": "",
    "subtypes": [
@@ -5998,9 +6182,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-multi-agent-workflow-with-grok-and-gemini-neon",
+   "id": "beat-multi-agent-workflow-with-grok-and-gemini-neon",
    "tier": "T3",
-   "title": "",
+   "title": "Multi-Agent Workflow with Grok and Gemini Neon",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [
@@ -6065,9 +6249,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-procedural-game-spell-effects-in-three-js",
+   "id": "beat-procedural-game-spell-effects-in-three-js",
    "tier": "T3",
-   "title": "",
+   "title": "Procedural game spell effects in Three.js",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [
@@ -6100,9 +6284,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-comparison-of-an-alps-mountain-hut-scene",
+   "id": "beat-comparison-of-an-alps-mountain-hut-scene",
    "tier": "T3",
-   "title": "",
+   "title": "Comparison of an Alps mountain hut scene",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [
@@ -6134,9 +6318,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-earth-visualization-comparison-in-three-js",
+   "id": "beat-earth-visualization-comparison-in-three-js",
    "tier": "T3",
-   "title": "",
+   "title": "Earth visualization comparison in Three.js",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [
@@ -6270,9 +6454,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gpt-6-2-astra-2122788211735048348",
+   "id": "beat-realistic-npc-gesture-improvements-in-game-scene",
    "tier": "T3",
-   "title": "",
+   "title": "Realistic NPC gesture improvements in game scene",
    "model": "GPT-6.2 Astra",
    "category": "",
    "subtypes": [],
@@ -6335,9 +6519,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini-4-2125895935184240784",
+   "id": "beat-a-monochrome-exploration-game-beneath-a-black-hole",
    "tier": "T3",
-   "title": "",
+   "title": "A monochrome exploration game beneath a black hole",
    "model": "Gemini 4 Neon / Carbon",
    "category": "",
    "subtypes": [
@@ -6372,9 +6556,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-snow-day-bedroom-scene-comparison",
+   "id": "beat-snow-day-bedroom-scene-comparison",
    "tier": "T3",
-   "title": "",
+   "title": "Snow day bedroom scene comparison",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [],
@@ -6403,9 +6587,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-unwritten-an-open-world-drawn-entirely-in-text-c",
+   "id": "beat-unwritten-an-open-world-drawn-entirely-in-text-characters",
    "tier": "T3",
-   "title": "",
+   "title": "UNWRITTEN: an open world drawn entirely in text characters",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -6440,9 +6624,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-volcanic-island-eruption-simulation-comparison",
+   "id": "beat-volcanic-island-eruption-simulation-comparison",
    "tier": "T3",
-   "title": "",
+   "title": "Volcanic island eruption simulation comparison",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [
@@ -6473,9 +6657,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-a-launch-film-rendered-from-code-at-sixty-fps",
+   "id": "beat-a-launch-film-rendered-from-code-at-sixty-fps",
    "tier": "T3",
-   "title": "",
+   "title": "A launch film rendered from code at sixty fps",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [],
@@ -6504,9 +6688,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-opus55-badge-unlock-motion",
+   "id": "beat-badge-unlock-motion",
    "tier": "T3",
-   "title": "",
+   "title": "Badge unlock motion",
    "model": "Claude Opus 5.5",
    "category": "",
    "subtypes": [
@@ -6538,9 +6722,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-a-3d-action-game-with-boss-fight",
+   "id": "beat-a-3d-action-game-with-boss-fight",
    "tier": "T3",
-   "title": "",
+   "title": "A 3D action game with boss fight",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [
@@ -6607,9 +6791,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-generating-high-frame-rate-gameplay-in-gta-6",
+   "id": "beat-generating-high-frame-rate-gameplay-in-gta-6",
    "tier": "T3",
-   "title": "",
+   "title": "Generating high frame rate gameplay in GTA 6",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [
@@ -6640,9 +6824,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-ashen-vigil",
+   "id": "beat-ashen-vigil",
    "tier": "T3",
-   "title": "",
+   "title": "ASHEN VIGIL",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -6676,9 +6860,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-dawnlings-tilt-the-valley-roll-the-blobs",
+   "id": "beat-dawnlings-tilt-the-valley-roll-the-blobs",
    "tier": "T3",
-   "title": "",
+   "title": "Dawnlings — tilt the valley, roll the blobs",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -6711,9 +6895,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gpt-6-2-astra-2117222592536789149",
+   "id": "beat-four-model-comparison-creating-a-3d-open-world-rpg",
    "tier": "T3",
-   "title": "",
+   "title": "Four-model comparison creating a 3D open-world RPG",
    "model": "GPT-6.2 Astra",
    "category": "",
    "subtypes": [
@@ -6747,9 +6931,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-maple-run",
+   "id": "beat-maple-run",
    "tier": "T3",
-   "title": "",
+   "title": "Maple Run",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -6782,9 +6966,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-kuzushi-an-open-source-game-written-by-fable-and",
+   "id": "beat-kuzushi-an-open-source-game-written-by-fable-and-opus",
    "tier": "T3",
-   "title": "",
+   "title": "KUZUSHI — an open-source game written by Fable and Opus",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -6817,9 +7001,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-fly-in-kit-a-flying-mini-game-for-a-caf",
+   "id": "beat-fly-in-kit-a-flying-mini-game-for-a-caf",
    "tier": "T3",
-   "title": "",
+   "title": "Fly-In Kit: a flying mini-game for a café",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -6853,9 +7037,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-xiyou-x-a-journey-to-the-west-tower-defense",
+   "id": "beat-xiyou-x-a-journey-to-the-west-tower-defense",
    "tier": "T3",
-   "title": "",
+   "title": "Xiyou X: a Journey to the West tower defense",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -6888,9 +7072,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-cratefall-a-brand-new-mmo-one-shot-by-fable-5-2",
+   "id": "beat-cratefall-a-brand-new-mmo-one-shot-by-fable-5-2",
    "tier": "T3",
-   "title": "",
+   "title": "CRATEFALL — a brand-new MMO one-shot by Fable 5.2",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -6923,9 +7107,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-firefly-jar-catch-fireflies-before-night-falls",
+   "id": "beat-firefly-jar-catch-fireflies-before-night-falls",
    "tier": "T3",
-   "title": "",
+   "title": "Firefly Jar — catch fireflies before night falls",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -6958,9 +7142,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-three-games-saltline-the-clockmaker-s-heart-tide",
+   "id": "beat-three-games-saltline-the-clockmaker-s-heart-tidewright",
    "tier": "T3",
-   "title": "",
+   "title": "Three Games (Saltline · The Clockmaker's Heart · Tidewright)",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -6993,9 +7177,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-the-world-of-hoodcraft",
+   "id": "beat-the-world-of-hoodcraft",
    "tier": "T3",
-   "title": "",
+   "title": "The World of Hoodcraft",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7029,9 +7213,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-ebb-a-shapeshifting-water-platformer",
+   "id": "beat-ebb-a-shapeshifting-water-platformer",
    "tier": "T3",
-   "title": "",
+   "title": "EBB — a shapeshifting water platformer",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7064,9 +7248,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-paletterider-cycle-through-famous-paintings",
+   "id": "beat-paletterider-cycle-through-famous-paintings",
    "tier": "T3",
-   "title": "",
+   "title": "PaletteRider — cycle through famous paintings",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7099,9 +7283,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-pattinson-verse",
+   "id": "beat-pattinson-verse",
    "tier": "T3",
-   "title": "",
+   "title": "Pattinson-Verse",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7134,9 +7318,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-bistro-school",
+   "id": "beat-bistro-school",
    "tier": "T3",
-   "title": "",
+   "title": "Bistro School",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7204,9 +7388,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-irondusk-yard-7",
+   "id": "beat-irondusk-yard-7",
    "tier": "T3",
-   "title": "",
+   "title": "IRONDUSK — Yard 7",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7239,9 +7423,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-room-13",
+   "id": "beat-room-13",
    "tier": "T3",
-   "title": "",
+   "title": "Room 13",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7274,9 +7458,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-first-crush",
+   "id": "beat-first-crush",
    "tier": "T3",
-   "title": "",
+   "title": "First Crush",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7309,9 +7493,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-i-would-have-gotten-away-with-it",
+   "id": "beat-i-would-have-gotten-away-with-it",
    "tier": "T3",
-   "title": "",
+   "title": "I Would Have Gotten Away With It",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7344,9 +7528,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-shark-riders",
+   "id": "beat-shark-riders",
    "tier": "T3",
-   "title": "",
+   "title": "Shark Riders",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7379,9 +7563,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-ballpoint-dominion",
+   "id": "beat-ballpoint-dominion",
    "tier": "T3",
-   "title": "",
+   "title": "Ballpoint Dominion",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7414,9 +7598,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-napoleon-x-locke",
+   "id": "beat-napoleon-x-locke",
    "tier": "T3",
-   "title": "",
+   "title": "Napoleon x Locke",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7449,9 +7633,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-lumina-zombies",
+   "id": "beat-lumina-zombies",
    "tier": "T3",
-   "title": "",
+   "title": "Lumina Zombies",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7485,9 +7669,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-four-character-fighting-game",
+   "id": "beat-four-character-fighting-game",
    "tier": "T3",
-   "title": "",
+   "title": "Four-character fighting game",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7520,9 +7704,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-siege-wing-a-helicopter-in-a-medieval-war",
+   "id": "beat-siege-wing-a-helicopter-in-a-medieval-war",
    "tier": "T3",
-   "title": "",
+   "title": "Siege Wing — a helicopter in a medieval war",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7555,9 +7739,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-valsera-side-scrolling-rpg",
+   "id": "beat-valsera-side-scrolling-rpg",
    "tier": "T3",
-   "title": "",
+   "title": "Valsera — side-scrolling RPG",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7591,9 +7775,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-vowlorn",
+   "id": "beat-vowlorn",
    "tier": "T3",
-   "title": "",
+   "title": "VOWLORN",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7627,9 +7811,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-the-waking-river",
+   "id": "beat-the-waking-river",
    "tier": "T3",
-   "title": "",
+   "title": "The Waking River",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7662,9 +7846,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-hello-jello-draggable-jelly-physics",
+   "id": "beat-hello-jello-draggable-jelly-physics",
    "tier": "T3",
-   "title": "",
+   "title": "Hello Jello — draggable jelly physics",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7697,9 +7881,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-ink-flight",
+   "id": "beat-ink-flight",
    "tier": "T3",
-   "title": "",
+   "title": "Ink Flight",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7732,9 +7916,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-monster-math",
+   "id": "beat-monster-math",
    "tier": "T3",
-   "title": "",
+   "title": "Monster Math",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7767,9 +7951,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-infall-you-are-the-black-hole",
+   "id": "beat-infall-you-are-the-black-hole",
    "tier": "T3",
-   "title": "",
+   "title": "INFALL — you are the black hole",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7802,9 +7986,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-fable-5-2-fps-repro",
+   "id": "beat-fable-5-2-fps-repro",
    "tier": "T3",
-   "title": "",
+   "title": "Fable 5.2 FPS Repro",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7837,9 +8021,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-cayley-flight-simulator",
+   "id": "beat-cayley-flight-simulator",
    "tier": "T3",
-   "title": "",
+   "title": "Cayley flight simulator",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7872,9 +8056,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-unsung-vale-open-world-rpg",
+   "id": "beat-unsung-vale-open-world-rpg",
    "tier": "T3",
-   "title": "",
+   "title": "Unsung Vale — open-world RPG",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7910,9 +8094,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-hitofude",
+   "id": "beat-hitofude",
    "tier": "T3",
-   "title": "",
+   "title": "HITOFUDE",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7946,9 +8130,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-starfall-a-browser-moba",
+   "id": "beat-starfall-a-browser-moba",
    "tier": "T3",
-   "title": "",
+   "title": "Starfall — a browser MOBA",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -7981,9 +8165,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-worm-rider",
+   "id": "beat-worm-rider",
    "tier": "T3",
-   "title": "",
+   "title": "Worm Rider",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8016,9 +8200,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-rambo-dino",
+   "id": "beat-rambo-dino",
    "tier": "T3",
-   "title": "",
+   "title": "Rambo Dino",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8051,9 +8235,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-tennis",
+   "id": "beat-tennis",
    "tier": "T3",
-   "title": "",
+   "title": "Tennis",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8086,9 +8270,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-comparison-of-3d-plague-doctor-mask-models",
+   "id": "beat-comparison-of-3d-plague-doctor-mask-models",
    "tier": "T3",
-   "title": "",
+   "title": "Comparison of 3D plague doctor mask models",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [
@@ -8119,9 +8303,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-cozy-bakery",
+   "id": "beat-cozy-bakery",
    "tier": "T3",
-   "title": "",
+   "title": "Cozy Bakery",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8154,9 +8338,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-fighting-game-plays-on-phones",
+   "id": "beat-fighting-game-plays-on-phones",
    "tier": "T3",
-   "title": "",
+   "title": "Fighting game (plays on phones)",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8189,9 +8373,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-ignition-fighting-game",
+   "id": "beat-ignition-fighting-game",
    "tier": "T3",
-   "title": "",
+   "title": "IGNITION fighting game",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8224,9 +8408,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-feed-the-backrooms",
+   "id": "beat-feed-the-backrooms",
    "tier": "T3",
-   "title": "",
+   "title": "Feed the Backrooms",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8259,9 +8443,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-great-wave",
+   "id": "beat-great-wave",
    "tier": "T3",
-   "title": "",
+   "title": "Great Wave",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8294,9 +8478,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-patchwork-quilt",
+   "id": "beat-patchwork-quilt",
    "tier": "T3",
-   "title": "",
+   "title": "Patchwork Quilt",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8329,9 +8513,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-the-vast-horizon",
+   "id": "beat-the-vast-horizon",
    "tier": "T3",
-   "title": "",
+   "title": "The Vast Horizon",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8364,9 +8548,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gpt-6-2-astra-2122753176113688601",
+   "id": "beat-speed-benchmark-of-five-models-playing-wikipedia-game",
    "tier": "T3",
-   "title": "",
+   "title": "Speed benchmark of five models playing Wikipedia game",
    "model": "GPT-6.2 Astra",
    "category": "",
    "subtypes": [
@@ -8397,9 +8581,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-hogwarts-royale",
+   "id": "beat-hogwarts-royale",
    "tier": "T3",
-   "title": "",
+   "title": "Hogwarts Royale",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8432,9 +8616,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-stray-cat",
+   "id": "beat-stray-cat",
    "tier": "T3",
-   "title": "",
+   "title": "Stray Cat",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8467,9 +8651,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-survivors",
+   "id": "beat-survivors",
    "tier": "T3",
-   "title": "",
+   "title": "Survivors",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8502,9 +8686,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gpt-6-2-astra-2122779376769171510",
+   "id": "beat-interactive-3d-new-york-city-atlas-in-blender",
    "tier": "T3",
-   "title": "",
+   "title": "Interactive 3D New York City atlas in Blender",
    "model": "GPT-6.2 Astra",
    "category": "",
    "subtypes": [
@@ -8536,9 +8720,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-pogo-riot",
+   "id": "beat-pogo-riot",
    "tier": "T3",
-   "title": "",
+   "title": "Pogo Riot",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8571,9 +8755,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-cloud-stunt-3d",
+   "id": "beat-cloud-stunt-3d",
    "tier": "T3",
-   "title": "",
+   "title": "Cloud Stunt 3D",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8606,9 +8790,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-maad-maxxing",
+   "id": "beat-maad-maxxing",
    "tier": "T3",
-   "title": "",
+   "title": "MAAD MAXXING",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8641,9 +8825,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-vippi",
+   "id": "beat-vippi",
    "tier": "T3",
-   "title": "",
+   "title": "Vippi",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8676,9 +8860,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-cozy-lisbon",
+   "id": "beat-cozy-lisbon",
    "tier": "T3",
-   "title": "",
+   "title": "Cozy Lisbon",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8711,9 +8895,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-thermal",
+   "id": "beat-thermal",
    "tier": "T3",
-   "title": "",
+   "title": "Thermal",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8746,9 +8930,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-frontline-warfare-deathmatch",
+   "id": "beat-frontline-warfare-deathmatch",
    "tier": "T3",
-   "title": "",
+   "title": "Frontline Warfare Deathmatch",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8781,9 +8965,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-hoppy-meadow",
+   "id": "beat-hoppy-meadow",
    "tier": "T3",
-   "title": "",
+   "title": "Hoppy Meadow",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8816,9 +9000,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-gilt-gutter",
+   "id": "beat-gilt-gutter",
    "tier": "T3",
-   "title": "",
+   "title": "Gilt & Gutter",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8851,9 +9035,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-handful-island-god",
+   "id": "beat-handful-island-god",
    "tier": "T3",
-   "title": "",
+   "title": "Handful: Island God",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8886,9 +9070,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-brix-84",
+   "id": "beat-brix-84",
    "tier": "T3",
-   "title": "",
+   "title": "BRIX '84",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8921,9 +9105,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-a-dot-expanding-into-a-visual-universe",
+   "id": "beat-a-dot-expanding-into-a-visual-universe",
    "tier": "T3",
-   "title": "",
+   "title": "A dot expanding into a visual universe",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [
@@ -8954,9 +9138,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-silicon-seduction",
+   "id": "beat-silicon-seduction",
    "tier": "T3",
-   "title": "",
+   "title": "Silicon Seduction",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -8989,9 +9173,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-ringfall",
+   "id": "beat-ringfall",
    "tier": "T3",
-   "title": "",
+   "title": "Ringfall",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -9024,9 +9208,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-giant-leap",
+   "id": "beat-giant-leap",
    "tier": "T3",
-   "title": "",
+   "title": "Giant Leap",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -9059,9 +9243,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-thimble-knights",
+   "id": "beat-thimble-knights",
    "tier": "T3",
-   "title": "",
+   "title": "Thimble Knights",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -9095,9 +9279,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-voxel-engine",
+   "id": "beat-voxel-engine",
    "tier": "T3",
-   "title": "",
+   "title": "Voxel Engine",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -9130,9 +9314,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-farewell-light",
+   "id": "beat-farewell-light",
    "tier": "T3",
-   "title": "",
+   "title": "Farewell Light",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -9165,9 +9349,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-opus55-3d-scene-raphaelaubryy-190360",
+   "id": "beat-3d-scene-raphaelaubryy-190360",
    "tier": "T3",
-   "title": "",
+   "title": "3D scene · @RaphaelAubryy · 190360",
    "model": "Claude Opus 5.5",
    "category": "",
    "subtypes": [
@@ -9199,9 +9383,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini-4-2123169783038235033",
+   "id": "beat-platformer-game-flipping-between-sol-and-luna",
    "tier": "T3",
-   "title": "",
+   "title": "Platformer game flipping between Sol and Luna",
    "model": "Gemini 4 Neon / Carbon",
    "category": "",
    "subtypes": [],
@@ -9230,9 +9414,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-landing-page-with-animations-and-microinteractio",
+   "id": "beat-landing-page-with-animations-and-microinteractions",
    "tier": "T3",
-   "title": "",
+   "title": "Landing page with animations and microinteractions",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [
@@ -9263,9 +9447,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-procedural-motion-graphics-code-showreel",
+   "id": "beat-procedural-motion-graphics-code-showreel",
    "tier": "T3",
-   "title": "",
+   "title": "Procedural motion graphics code showreel",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [
@@ -9298,9 +9482,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gpt-6-2-astra-2122790354781192518",
+   "id": "beat-3d-modelling-and-motion-test-in-blender",
    "tier": "T3",
-   "title": "",
+   "title": "3D modelling and motion test in Blender",
    "model": "GPT-6.2 Astra",
    "category": "",
    "subtypes": [
@@ -9331,9 +9515,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-one-button-ski-game-code-comparison",
+   "id": "beat-one-button-ski-game-code-comparison",
    "tier": "T3",
-   "title": "",
+   "title": "One button ski game code comparison",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [
@@ -9364,9 +9548,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini-4-2126186809902440836",
+   "id": "beat-progression-clip-for-a-dragon-ball-fan-game",
    "tier": "T3",
-   "title": "",
+   "title": "Progression clip for a Dragon Ball fan game",
    "model": "Gemini 4 Neon / Carbon",
    "category": "",
    "subtypes": [
@@ -9431,9 +9615,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gpt-6-2-astra-2116902431451918603",
+   "id": "beat-3d-pelican-render-in-fable-5-5",
    "tier": "T3",
-   "title": "",
+   "title": "3D pelican render in Fable 5.5",
    "model": "GPT-6.2 Astra",
    "category": "",
    "subtypes": [
@@ -9461,39 +9645,6 @@
    "sourceText": "Fable 5.5 is strong too. In the pelican gray test the feather texture is crisp, and the 3D pelican plus the environment both render really well. Against GPT-6.2 Astra it’s basically a wash. Each one has its own edge.",
    "sourceTextSha256": "fecb57840f930e8942287fb9be8b80e511c1d352e3e0c36ef237addf2bf8bd37",
    "sourceTextLen": 216,
-   "quoteMethod": "html-pre"
-  },
-  {
-   "id": "beat-opus55-historic-city-reconstruction",
-   "tier": "T3",
-   "title": "",
-   "model": "Claude Opus 5.5",
-   "category": "",
-   "subtypes": [
-    "asset-pipeline"
-   ],
-   "axes": {
-    "drive": true,
-    "city": false,
-    "open": false,
-    "crime": false,
-    "npc": false
-   },
-   "source": {
-    "kind": "social",
-    "channel": "BeatAPI awesome-ai-games (聚合自 X)",
-    "url": "",
-    "xpost": "",
-    "repo": "https://github.com/BeatAPI/awesome-ai-games",
-    "file": "prompts/opus55-historic-city-reconstruction.md",
-    "creator": "alexalbert__",
-    "publishedAt": ""
-   },
-   "promptShape": "description",
-   "summary": "A browser era brief to recreate a 1906 San Francisco street scene in three dimensions.",
-   "sourceText": "I've been on a Blender kick with Opus 5.5. Its better 3D modeling and vision mean you can build an entire world from a single prompt.\n\nHistorically accurate San Francisco Market street in 1906, pre-earthquake",
-   "sourceTextSha256": "b2c695be746b05dc9a93fdec2ac68238c31eabfac8019884ea6c2fd8e210cb8a",
-   "sourceTextLen": 208,
    "quoteMethod": "html-pre"
   },
   {
@@ -9598,9 +9749,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini-4-2125938305430688004",
+   "id": "beat-a-frog-delivery-game-in-three-js",
    "tier": "T3",
-   "title": "",
+   "title": "A frog delivery game in Three.js",
    "model": "Gemini 4 Neon / Carbon",
    "category": "",
    "subtypes": [],
@@ -9629,9 +9780,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-trojan-horse-chess",
+   "id": "beat-trojan-horse-chess",
    "tier": "T3",
-   "title": "",
+   "title": "Trojan horse chess",
    "model": "Gemini 4 Argon",
    "category": "",
    "subtypes": [
@@ -9695,9 +9846,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini4-an-80s-arcade-machine-with-physics-simulation",
+   "id": "beat-an-80s-arcade-machine-with-physics-simulation",
    "tier": "T3",
-   "title": "",
+   "title": "An 80s arcade machine with physics simulation",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [],
@@ -9760,9 +9911,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-cinderwatch-a-tower-defense-in-a-single-html-fil",
+   "id": "beat-cinderwatch-a-tower-defense-in-a-single-html-file",
    "tier": "T3",
-   "title": "",
+   "title": "Cinderwatch: a tower defense in a single HTML file",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [],
@@ -9791,9 +9942,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini-4-2125706215699460335",
+   "id": "beat-a-tower-defense-game-playable-in-browser",
    "tier": "T3",
-   "title": "",
+   "title": "A tower defense game playable in browser",
    "model": "Gemini 4 Neon / Carbon",
    "category": "",
    "subtypes": [
@@ -10698,9 +10849,9 @@
    "quoteMethod": "html-text"
   },
   {
-   "id": "beat-astra-gpt-6-astra-one-shotted-this-game-in-43-minutes",
+   "id": "beat-gpt-6-astra-one-shotted-this-game-in-43-minutes",
    "tier": "T3",
-   "title": "",
+   "title": "GPT-6 ASTRA ONE-SHOTTED THIS GAME IN 43 MINUTES.",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -11093,9 +11244,9 @@
    "quoteMethod": "html-text"
   },
   {
-   "id": "beat-claude-opus-5-5-2103835273813496100",
+   "id": "beat-3d-scene-twoclipping-496100",
    "tier": "T3",
-   "title": "",
+   "title": "3D scene · @twoclipping · 496100",
    "model": "Claude Opus 5.5",
    "category": "",
    "subtypes": [
@@ -11874,9 +12025,9 @@
    "quoteMethod": "html-text"
   },
   {
-   "id": "beat-claude-opus-5-5-2103485566570369333",
+   "id": "beat-3d-scene-morse-369333",
    "tier": "T3",
-   "title": "",
+   "title": "3D scene · @__morse · 369333",
    "model": "Claude Opus 5.5",
    "category": "",
    "subtypes": [
@@ -12213,12 +12364,13 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-rooftop-rally-pickleball-in-unreal-5-9",
+   "id": "beat-rooftop-rally-pickleball-in-unreal-5-9",
    "tier": "T3",
-   "title": "",
+   "title": "Rooftop Rally — pickleball in Unreal 5.9",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
+    "racing",
     "asset-pipeline",
     "webgl-scene"
    ],
@@ -12416,9 +12568,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gpt-6-2-astra-2121651873430052967",
+   "id": "beat-game-placeholder-scene-created-from-scratch",
    "tier": "T3",
-   "title": "",
+   "title": "Game placeholder scene created from scratch",
    "model": "GPT-6.2 Astra",
    "category": "",
    "subtypes": [
@@ -12515,9 +12667,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-ve-had-a-bunch-of-people-ask-me-how-i-made-thi",
+   "id": "beat-i-ve-had-a-bunch-of-people-ask-me-how-i-made-this",
    "tier": "T3",
-   "title": "",
+   "title": "I've had a bunch of people ask me how I made this",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -12546,9 +12698,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-play-orbital-slingshot",
+   "id": "beat-orbital-slingshot-gravity-well-puzzle",
    "tier": "T3",
-   "title": "",
+   "title": "Orbital Slingshot — Gravity-Well Puzzle",
    "model": "Gemini 4 Carbon",
    "category": "",
    "subtypes": [],
@@ -12577,9 +12729,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini-4-2124568183902449764",
+   "id": "beat-first-person-mystery-game-set-in-golden-gai",
    "tier": "T3",
-   "title": "",
+   "title": "First-person mystery game set in Golden Gai",
    "model": "Gemini 4 Neon / Carbon",
    "category": "",
    "subtypes": [
@@ -12610,9 +12762,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-claude-opus-5-5-2102919394775220530",
+   "id": "beat-1990s-demoscene",
    "tier": "T3",
-   "title": "",
+   "title": "1990s demoscene",
    "model": "Claude Opus 5.5",
    "category": "",
    "subtypes": [
@@ -12676,9 +12828,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gpt-6-2-astra-2122755434758967623",
+   "id": "beat-interactive-webgpu-3d-graphics-demo",
    "tier": "T3",
-   "title": "",
+   "title": "Interactive WebGPU 3D graphics demo",
    "model": "GPT-6.2 Astra",
    "category": "",
    "subtypes": [
@@ -12709,9 +12861,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-play-voidlight-crypt",
+   "id": "beat-voidlight-crypt-torchlit-roguelike-dungeon",
    "tier": "T3",
-   "title": "",
+   "title": "Voidlight Crypt — Torchlit Roguelike Dungeon",
    "model": "Claude Opus 5.5",
    "category": "",
    "subtypes": [
@@ -12778,9 +12930,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-play-cyber-pinball",
+   "id": "beat-cyber-pinball-neon-2d-physics-table",
    "tier": "T3",
-   "title": "",
+   "title": "Cyber Pinball — Neon 2D Physics Table",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [
@@ -12811,9 +12963,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-play-aegis-tower-defense",
+   "id": "beat-aegis-grid-td-neon-tower-defense",
    "tier": "T3",
-   "title": "",
+   "title": "Aegis Grid TD — Neon Tower Defense",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [],
@@ -12842,9 +12994,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-play-warp-tunnel-3d",
+   "id": "beat-hyperdrive-3d-tunnel-warp-flight-dodger",
    "tier": "T3",
-   "title": "",
+   "title": "Hyperdrive 3D Tunnel — Warp Flight Dodger",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [],
@@ -12873,9 +13025,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-play-starlight-vanguard",
+   "id": "beat-starlight-vanguard-arcade-space-shooter",
    "tier": "T3",
-   "title": "",
+   "title": "Starlight Vanguard — Arcade Space Shooter",
    "model": "GPT-6.2 Astra",
    "category": "",
    "subtypes": [
@@ -12906,9 +13058,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-play-astro-golf-physics",
+   "id": "beat-astro-mini-golf-6-hole-2d-physics-course",
    "tier": "T3",
-   "title": "",
+   "title": "Astro Mini-Golf — 6-Hole 2D Physics Course",
    "model": "GPT-6.2 Astra",
    "category": "",
    "subtypes": [],
@@ -12937,9 +13089,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-play-voxel-sky-builder",
+   "id": "beat-voxel-sky-builder-isometric-3d-sandbox",
    "tier": "T3",
-   "title": "",
+   "title": "Voxel Sky Builder — Isometric 3D Sandbox",
    "model": "GPT-6.2 Astra",
    "category": "",
    "subtypes": [
@@ -12972,9 +13124,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-gpt-6-astra-with-unreal5-blender-one-shot-a-play",
+   "id": "beat-gpt-6-astra-with-unreal5-blender-one-shot-a-playable-8-ball-pool-in",
    "tier": "T3",
-   "title": "",
+   "title": "GPT-6 Astra with  + Unreal5 + Blender, One Shot a Playable 8 Ball Pool in",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -13039,9 +13191,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-play-neon-serpent-arena",
+   "id": "beat-neon-serpent-arena-cyber-grid-snake",
    "tier": "T3",
-   "title": "",
+   "title": "Neon Serpent Arena — Cyber Grid Snake",
    "model": "Gemini 4 Neon",
    "category": "",
    "subtypes": [],
@@ -13070,9 +13222,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-asked-gpt-6-astra-to-make-nuke-simulation",
+   "id": "beat-asked-gpt-6-astra-to-make-nuke-simulation",
    "tier": "T3",
-   "title": "",
+   "title": "ı asked GPT-6 Astra to make Nuke Simulation",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -13105,9 +13257,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-play-prism-breaker",
+   "id": "beat-prism-breaker-multiball-neon-arkanoid",
    "tier": "T3",
-   "title": "",
+   "title": "Prism Breaker — Multiball Neon Arkanoid",
    "model": "Claude Opus 5.5",
    "category": "",
    "subtypes": [
@@ -13138,9 +13290,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-play-pulse-rhythm-beat",
+   "id": "beat-pulse-beat-4k-webaudio-synth-rhythm",
    "tier": "T3",
-   "title": "",
+   "title": "Pulse Beat 4K — WebAudio Synth Rhythm",
    "model": "Gemini 4 Carbon",
    "category": "",
    "subtypes": [],
@@ -13266,16 +13418,16 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-goku-four-star-road",
+   "id": "beat-goku-four-star-road",
    "tier": "T3",
-   "title": "",
+   "title": "Goku: Four-Star Road",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
     "survival-building"
    ],
    "axes": {
-    "drive": false,
+    "drive": true,
     "city": false,
     "open": false,
     "crime": false,
@@ -13365,9 +13517,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-gpt-6-astra-is-bonkers-it-made-a-fully-playable",
+   "id": "beat-gpt-6-astra-is-bonkers-it-made-a-fully-playable-3d-browser-game-with-npcs-and-qu",
    "tier": "T3",
-   "title": "",
+   "title": "GPT-6 Astra is bonkers. It made a fully playable 3D browser game with NPCs and quests.",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -13934,9 +14086,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini-4-2123178088439959750",
+   "id": "beat-an-endless-expressionist-world-art-game",
    "tier": "T3",
-   "title": "",
+   "title": "An endless expressionist world art game",
    "model": "Gemini 4 Neon / Carbon",
    "category": "",
    "subtypes": [],
@@ -13965,9 +14117,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-end-to-end-game-prototyping-with-1-prompt-is-off",
+   "id": "beat-end-to-end-game-prototyping-with-1-prompt-is-officially-here",
    "tier": "T3",
-   "title": "",
+   "title": "⚡ End-to-end game prototyping with 1 prompt is officially here.",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -14031,9 +14183,42 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-gpt-6-astra-is-an-absolute-beast-at-building-3d",
+   "id": "beat-voidlight-depths-a-space-dungeon-crawler-in-one-html-file",
    "tier": "T3",
-   "title": "",
+   "title": "Voidlight Depths — a space dungeon crawler in one HTML file",
+   "model": "Claude Fable 5.2",
+   "category": "",
+   "subtypes": [
+    "asset-pipeline"
+   ],
+   "axes": {
+    "drive": false,
+    "city": false,
+    "open": false,
+    "crime": false,
+    "npc": false
+   },
+   "source": {
+    "kind": "social",
+    "channel": "BeatAPI awesome-ai-games (聚合自 X)",
+    "url": "https://x.com/kevin_t_ngo/status/2125982976483975534",
+    "xpost": "https://x.com/kevin_t_ngo/status/2125982976483975534",
+    "repo": "https://github.com/BeatAPI/awesome-ai-games",
+    "file": "prompts/fable52-voidlight-depths-a-space-dungeon-crawler-in-one.md",
+    "creator": "kevin_t_ngo",
+    "publishedAt": ""
+   },
+   "promptShape": "description",
+   "summary": "A space dungeon crawler that fits in a single 164 kB HTML file. No assets: every texture, model and sound is generated in code.",
+   "sourceText": "I asked Fable 5.2 to make a space dungeon crawler\n\nThe game fits on a 164kB HTML file. No assets. Every texture, model, and sound is generated in code\n\nPlay here:",
+   "sourceTextSha256": "880c504e5792e32fefd7fa2277b902cf161b9317fd710624cd31974edfefc2a3",
+   "sourceTextLen": 162,
+   "quoteMethod": "html-pre"
+  },
+  {
+   "id": "beat-gpt-6-astra-is-an-absolute-beast-at-building-3d-games",
+   "tier": "T3",
+   "title": "GPT-6 Astra is an absolute beast at building 3D games",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -14266,9 +14451,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-brushwild-a-procedural-open-world-rpg",
+   "id": "beat-brushwild-a-procedural-open-world-rpg",
    "tier": "T3",
-   "title": "",
+   "title": "Brushwild: a procedural open-world RPG",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -14435,9 +14620,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-one-prompt-gpt-6-astra-generated-a-complete-3d-u",
+   "id": "beat-one-prompt-gpt-6-astra-generated-a-complete-3d-underwater-exploration-game-swimm",
    "tier": "T3",
-   "title": "",
+   "title": "One prompt GPT-6 Astra Generated A complete 3D underwater exploration game: swimming, ruins, obj",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -14468,9 +14653,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-made-an-alien-stealth-game-inspired-by-games-l",
+   "id": "beat-i-made-an-alien-stealth-game-inspired-by-games-like-splinter-cell-the-batman-ark",
    "tier": "T3",
-   "title": "",
+   "title": "I made an alien stealth game inspired by games like Splinter Cell, the Batman: Arkham series, th",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -14534,9 +14719,9 @@
    "quoteMethod": "html-text（正文缩进块逐字）"
   },
   {
-   "id": "beat-astra-i-asked-gpt-6-astra-to-build-a-feature-complete",
+   "id": "beat-i-asked-gpt-6-astra-to-build-a-feature-complete-3d-game-from-scratch-with-no-oth",
    "tier": "T3",
-   "title": "",
+   "title": "I asked GPT-6 Astra to build a feature-complete 3D game from scratch with no other guidance, sug",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -14565,9 +14750,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-used-gpt-6-astra-to-finally-build-the-nerdy-de",
+   "id": "beat-i-used-gpt-6-astra-to-finally-build-the-nerdy-design-game-i-always-wanted-to-pla",
    "tier": "T3",
-   "title": "",
+   "title": "i used GPT-6 Astra to finally build the nerdy design game I always wanted to play: match the col",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -14596,9 +14781,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-asked-gpt-6-astra-to-create-a-fighting-game-ch",
+   "id": "beat-i-asked-gpt-6-astra-to-create-a-fighting-game-character-that-is-skillful-and-has",
    "tier": "T3",
-   "title": "",
+   "title": "I asked GPT-6 Astra to create a fighting game character that is 'skillful' and 'has to think abo",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -14627,9 +14812,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-claude-opus-5-5-2103808699466944604",
+   "id": "beat-pixel-wizard-in-one-html-file",
    "tier": "T3",
-   "title": "",
+   "title": "Pixel wizard in one HTML file",
    "model": "Claude Opus 5.5",
    "category": "",
    "subtypes": [],
@@ -14725,9 +14910,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gpt-6-2-astra-2116895719248536032",
+   "id": "beat-a-3d-rpg-game-generated-from-one-prompt",
    "tier": "T3",
-   "title": "",
+   "title": "A 3D RPG game generated from one prompt",
    "model": "GPT-6.2 Astra",
    "category": "",
    "subtypes": [
@@ -14759,9 +14944,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-built-this-flight-sim-where-i-can-fly-over-tbi",
+   "id": "beat-i-built-this-flight-sim-where-i-can-fly-over-tbilisi-and-95-of-this-game-was-bui",
    "tier": "T3",
-   "title": "",
+   "title": "I built this flight sim where I can fly over Tbilisi, and 95% of this game was built in a SINGLE",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -14790,9 +14975,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-asked-gpt-6-astra-to-recreate-les-invalides-in",
+   "id": "beat-i-asked-gpt-6-astra-to-recreate-les-invalides-in-paris-using-blender-then-bring-",
    "tier": "T3",
-   "title": "",
+   "title": "I asked GPT-6 Astra to recreate Les Invalides in Paris using Blender, then bring it into Unreal",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -14823,9 +15008,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini-4-2126145225965863286",
+   "id": "beat-game-spell-visual-effects-in-three-js",
    "tier": "T3",
-   "title": "",
+   "title": "Game spell visual effects in Three.js",
    "model": "Gemini 4 Neon / Carbon",
    "category": "",
    "subtypes": [
@@ -14856,9 +15041,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-ibrahim-says-he-simply-asked-astra-to-build-some",
+   "id": "beat-ibrahim-says-he-simply-asked-astra-to-build-something-like-crossover-specificall",
    "tier": "T3",
-   "title": "",
+   "title": "Ibrahim says he simply asked Astra to build something like CrossOver specifically to run AoE4 on",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -14887,9 +15072,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-asked-codex-gpt-6-astra-to-make-a-3d-version-o",
+   "id": "beat-i-asked-codex-gpt-6-astra-to-make-a-3d-version-of-my-2d-kart-racer-with-a-camera",
    "tier": "T3",
-   "title": "",
+   "title": "I asked Codex (GPT-6 Astra) to make a 3D version of my 2D kart racer, with a camera that follows",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -14920,9 +15105,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini-4-2125001629850345678",
+   "id": "beat-a-shader-rendered-game-in-html",
    "tier": "T3",
-   "title": "",
+   "title": "A shader rendered game in HTML",
    "model": "Gemini 4 Neon / Carbon",
    "category": "",
    "subtypes": [
@@ -14953,9 +15138,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-asked-openai-gpt-6-astra-to-make-an-ultra-real",
+   "id": "beat-i-asked-openai-gpt-6-astra-to-make-an-ultra-realistic-zombie-open-world-game-and",
    "tier": "T3",
-   "title": "",
+   "title": "I asked @OpenAI GPT-6 Astra to make an ultra realistic zombie open world game and this is all th",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -15020,9 +15205,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-built-this-zombie-survivor-style-game-with-end",
+   "id": "beat-i-built-this-zombie-survivor-style-game-with-endless-weapon-combinations-using-g",
    "tier": "T3",
-   "title": "",
+   "title": "I built this zombie survivor style game with endless weapon combinations using GPT6 Astra in jus",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -15053,9 +15238,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-gpt-6-astra-launched-the-white-house-shipped-an",
+   "id": "beat-gpt-6-astra-launched-the-white-house-shipped-an-arcade-same-week",
    "tier": "T3",
-   "title": "",
+   "title": "GPT-6 Astra launched. The White House shipped an arcade. Same week.",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15117,9 +15302,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gemini-4-2123226306351661099",
+   "id": "beat-fantasy-voxel-castle-scene",
    "tier": "T3",
-   "title": "",
+   "title": "Fantasy voxel castle scene",
    "model": "Gemini 4 Neon / Carbon",
    "category": "",
    "subtypes": [],
@@ -15148,9 +15333,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-ff14-3000-rpg-gpt-6-astra",
+   "id": "beat-ff14-3000-rpg-gpt-6-astra",
    "tier": "T3",
-   "title": "",
+   "title": "これは嬉しい...！泣きそう。FF14を3000時間超遊んだ自分、いずれ作れたらいいなと思ってた「オンラインRPGのタンクゲーム」をGPT-6 Astraが願いを叶えてくれました。",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -15181,9 +15366,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-asked-chat-gpt-6-astra-to-make-me-a-zelda-vide",
+   "id": "beat-i-asked-chat-gpt-6-astra-to-make-me-a-zelda-video-game-the-result-is-mesmerizing",
    "tier": "T3",
-   "title": "",
+   "title": "I asked Chat GPT 6 Astra to make me a Zelda video game, the result is mesmerizing, we are cooked…",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15212,9 +15397,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-gave-gpt-6-astra-ultra-and-gpt-5-6-sol-ultra-t",
+   "id": "beat-i-gave-gpt-6-astra-ultra-and-gpt-5-6-sol-ultra-the-exact-same-prompt-to-build-a-",
    "tier": "T3",
-   "title": "",
+   "title": "i gave GPT-6 Astra Ultra and GPT-5.6 Sol Ultra the exact same prompt to build a native macOS game",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15243,9 +15428,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-gpt-6-2-astra-2122354002373619755",
+   "id": "beat-a-pelican-riding-a-bicycle-by-the-sea",
    "tier": "T3",
-   "title": "",
+   "title": "A pelican riding a bicycle by the sea",
    "model": "GPT-6.2 Astra",
    "category": "",
    "subtypes": [
@@ -15276,9 +15461,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-asked-to-gpt-6-astra-build-a-racing-game-inspi",
+   "id": "beat-i-asked-to-gpt-6-astra-build-a-racing-game-inspired-on-slingshot-racing-and-this",
    "tier": "T3",
-   "title": "",
+   "title": "I asked to GPT-6 Astra build a racing game inspired on Slingshot Racing, and this was the result",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -15342,9 +15527,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-chat-gpt-6-astra-built-a-full-game-in-just-8-hou",
+   "id": "beat-chat-gpt-6-astra-built-a-full-game-in-just-8-hours",
    "tier": "T3",
-   "title": "",
+   "title": "Chat GPT-6 Astra built a full game in just 8 hours!",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15373,9 +15558,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-asked-gpt-6-astra-to-create-a-fighting-game-ch-2",
+   "id": "beat-i-asked-gpt-6-astra-to-create-a-fighting-game-character-using-computer-use-then-",
    "tier": "T3",
-   "title": "",
+   "title": "I asked GPT-6 Astra to create a fighting game character using computer use, then went to sleep.",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15404,9 +15589,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-told-gpt-6-astra-to-create-a-game-in-a-3d-worl",
+   "id": "beat-i-told-gpt-6-astra-to-create-a-game-in-a-3d-world-using-my-custom-rust-game-lib-",
    "tier": "T3",
-   "title": "",
+   "title": "I told GPT 6 Astra to create a game in a 3D world using my custom Rust game lib, and three.js",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15435,9 +15620,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-asked-gpt-6-astra-to-create-the-best-metal-gea",
+   "id": "beat-i-asked-gpt-6-astra-to-create-the-best-metal-gear-game-and-this-is-the-result-af",
    "tier": "T3",
-   "title": "",
+   "title": "I asked GPT-6 ASTRA to create the best Metal Gear game and this is the result after 24 hours!",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15466,9 +15651,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-gpt-6-astra-looks-ready-to-shake-up-the-game-ind",
+   "id": "beat-gpt-6-astra-looks-ready-to-shake-up-the-game-industry",
    "tier": "T3",
-   "title": "",
+   "title": "GPT-6 Astra looks ready to shake up the game industry.",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -15499,9 +15684,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-asked-gpt-6-astra-to-create-a-video-game-chara",
+   "id": "beat-i-asked-gpt-6-astra-to-create-a-video-game-character-using-computer-use-then-wen",
    "tier": "T3",
-   "title": "",
+   "title": "I asked GPT-6 Astra to create a video game character using computer use, then went to sleep.",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15530,9 +15715,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-gpt-6-astra-just-one-shotted-a-game-that-peaked",
+   "id": "beat-gpt-6-astra-just-one-shotted-a-game-that-peaked-at-338-million-arr",
    "tier": "T3",
-   "title": "",
+   "title": "GPT-6 Astra just ONE-SHOTTED a game that peaked at $338 million ARR",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15561,9 +15746,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-told-it-to-start-a-completely-new-game-figure",
+   "id": "beat-i-told-it-to-start-a-completely-new-game-figure-everything-out-on-its-own-and-ju",
    "tier": "T3",
-   "title": "",
+   "title": "I told it to start a completely new game, figure everything out on its own, and just play",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15592,9 +15777,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-asked-gpt-6-astra-to-create-a-fighting-game-us",
+   "id": "beat-i-asked-gpt-6-astra-to-create-a-fighting-game-using-computer-use-then-went-to-sl",
    "tier": "T3",
-   "title": "",
+   "title": "I asked GPT-6 Astra to create a fighting game using computer use, then went to sleep.",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15623,9 +15808,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-gpt-6-astra-is-actually-crazy-at-building-games",
+   "id": "beat-gpt-6-astra-is-actually-crazy-at-building-games",
    "tier": "T3",
-   "title": "",
+   "title": "GPT-6 Astra is actually crazy at building games",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -15657,9 +15842,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-just-asked-gpt-6-astra-to-write-a-full-game-an",
+   "id": "beat-i-just-asked-gpt-6-astra-to-write-a-full-game-and-it-made-this-all-in-one-shot",
    "tier": "T3",
-   "title": "",
+   "title": "I just asked gpt-6 astra to write a full game, and it made this all in one-shot!",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15688,9 +15873,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-crazy-gpt-6-astra-just-built-fully-a-playable-ta",
+   "id": "beat-crazy-gpt-6-astra-just-built-fully-a-playable-taxi-style-game-from-one-prompt",
    "tier": "T3",
-   "title": "",
+   "title": "Crazy, GPT-6 Astra just built fully a playable Taxi-style game from one prompt. 😭",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15719,9 +15904,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-gpt-6-astra-just-built-a-playable-pok-mon-tibia",
+   "id": "beat-gpt-6-astra-just-built-a-playable-pok-mon-tibia-in-the-browser-with-one-prompt",
    "tier": "T3",
-   "title": "",
+   "title": "GPT-6 Astra just built a playable Pokémon Tibia in the browser with ONE prompt",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15750,9 +15935,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-can-t-believe-gpt-6-astra-made-this-game-in-10-m",
+   "id": "beat-can-t-believe-gpt-6-astra-made-this-game-in-10-minutes-with-just-one-prompt",
    "tier": "T3",
-   "title": "",
+   "title": "Can’t believe GPT-6 Astra made this game in 10 minutes with just one prompt.",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15781,9 +15966,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-one-prompt-27-minutes-a-game-for-my-kid",
+   "id": "beat-one-prompt-27-minutes-a-game-for-my-kid",
    "tier": "T3",
-   "title": "",
+   "title": "One prompt. 27 minutes. A game for my kid",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15812,9 +15997,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-type-one-prompt-get-a-multiplayer-open-world-gam",
+   "id": "beat-type-one-prompt-get-a-multiplayer-open-world-game-you-can-actually-deploy",
    "tier": "T3",
-   "title": "",
+   "title": "Type one prompt, get a multiplayer open-world game you can actually deploy.",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -15845,9 +16030,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-asked-gpt-6-astra-to-create-a-mario-game-and-t",
+   "id": "beat-i-asked-gpt-6-astra-to-create-a-mario-game-and-the-results-are-stunning",
    "tier": "T3",
-   "title": "",
+   "title": "I asked GPT-6 Astra to create a Mario game, and the results are stunning!",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15876,9 +16061,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-asked-gpt-6-astra-to-create-a-sonic-game-and-t",
+   "id": "beat-i-asked-gpt-6-astra-to-create-a-sonic-game-and-the-results-are-horrible",
    "tier": "T3",
-   "title": "",
+   "title": "I asked GPT-6 Astra to create a sonic game, and the results are horrible!",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15907,9 +16092,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-jumped-on-the-bandwagon-for-making-a-gpt-6-ast",
+   "id": "beat-i-jumped-on-the-bandwagon-for-making-a-gpt-6-astra-game-using-three-js",
    "tier": "T3",
-   "title": "",
+   "title": "I jumped on the bandwagon for making a GPT-6 Astra game using three.JS",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -15938,9 +16123,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-asked-gpt-6-astra-to-build-goku-in-blender-and",
+   "id": "beat-i-asked-gpt-6-astra-to-build-goku-in-blender-and-bring-him-into-godot",
    "tier": "T3",
-   "title": "",
+   "title": "I asked GPT-6 Astra to build Goku in Blender and bring him into Godot. ⚡",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -15971,9 +16156,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-asked-gpt-6-astra-pro-to-build-a-cinematic-gam",
+   "id": "beat-i-asked-gpt-6-astra-pro-to-build-a-cinematic-game-of-thrones-journey",
    "tier": "T3",
-   "title": "",
+   "title": "I asked GPT-6 Astra Pro to build a cinematic Game of Thrones journey",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -16033,9 +16218,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-lukecb14-gpt-6-astra-just-made-a-destiny-3-game",
+   "id": "beat-lukecb14-gpt-6-astra-just-made-a-destiny-3-game-in-one-prompt",
    "tier": "T3",
-   "title": "",
+   "title": "@LukeCB14 GPT-6 Astra just made a Destiny 3 game in one prompt!",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -16064,9 +16249,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-holy-shit-i-asked-gpt-6-astra-to-make-a-simple-3",
+   "id": "beat-holy-shit-i-asked-gpt-6-astra-to-make-a-simple-3d-shooter-using-threejs-and-here",
    "tier": "T3",
-   "title": "",
+   "title": "HOLY SHIT! I asked GPT-6 Astra to make a simple 3D shooter using threejs. And here's the result",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -16095,9 +16280,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-omw-a-castle-valley-in-oil-brush-strokes",
+   "id": "beat-omw-a-castle-valley-in-oil-brush-strokes",
    "tier": "T3",
-   "title": "",
+   "title": "omw: a castle valley in oil brush strokes",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [],
@@ -18872,6 +19057,39 @@
    "quoteMethod": "html-pre"
   },
   {
+   "id": "vibe-code-games-ch03-project-skeleton-prompt",
+   "tier": "T3",
+   "title": "Checkpoint ch03-1 项目骨架搭建提示词（逐字）",
+   "model": "Claude Code（书中逐章复现）",
+   "category": "",
+   "subtypes": [
+    "asset-pipeline"
+   ],
+   "axes": {
+    "drive": false,
+    "city": false,
+    "open": false,
+    "crime": false,
+    "npc": false
+   },
+   "source": {
+    "kind": "repo-doc",
+    "channel": "charlesbalcony/vibe-code-games-companion",
+    "url": "https://github.com/charlesbalcony/vibe-code-games-companion/blob/HEAD/checkpoints/ch03-1-project-skeleton/README.md",
+    "xpost": "",
+    "repo": "https://github.com/charlesbalcony/vibe-code-games-companion",
+    "file": "checkpoints/ch03-1-project-skeleton/README.md",
+    "creator": "",
+    "publishedAt": ""
+   },
+   "promptShape": "description",
+   "summary": "《Vibe Code Video Games》第 3 章原书提示词：建 Godot 4 项目 / 目录结构 / CLAUDE.md house rules / run.bat / git 首次提交。**2D 平台跳跃主题**，价值在'如何驱动 AI 从零搭游戏工程'的方法。",
+   "sourceText": "Set up this folder as a Godot 4 project called \"Flush Rush\":\n\n1. Create project.godot for a 540x960 portrait game, and an empty\n   scenes/, scripts/, scripts/autoload/, and assets/ folder structure.\n2. Create a Main scene at scenes/Main.tscn — just a dark background\n   with a centered label that says \"IT'S ALIVE\" — and make it the\n   main scene.\n3. Create a CLAUDE.md with these house rules: Small changes, one\n   feature per request. Scenes in scenes/, scripts in scripts/,\n   persistent systems in scripts/autoload/. Signals between nodes.\n   Game-feel numbers in named constants. After changes, tell me to\n   run the game — never assume it works.\n4. Create run.bat that launches the game with my Godot at\n   [YOUR GODOT PATH from chapter 2].\n5. Initialize a git repository with a .gitignore appropriate for\n   Godot 4, and make a first commit called \"project skeleton\".\n\nTell me when it's ready to test, and don't add anything I didn't ask\nfor.\n\nThe game runs and shows IT'S ALIVE. Commit this as \"smoke test\npasses\".",
+   "sourceTextSha256": "c84d2ede4670ea8d85b6adcead503bc88027e93cc2cd10ce96ecea67f50d6cb9",
+   "sourceTextLen": 1022,
+   "quoteMethod": "repo-file（README 引用块逐字）"
+  },
+  {
    "id": "tripo-rigged-mech-from-multiple-reference-images",
    "tier": "T3",
    "title": "Rigged Mech from Multiple Reference Images",
@@ -19107,6 +19325,39 @@
    "sourceTextSha256": "5d1a9d522e6625d3e145cc47e10b5425a3331651bad1c2b82b3e64ce7e82ba1c",
    "sourceTextLen": 667,
    "quoteMethod": "html-text"
+  },
+  {
+   "id": "vibe-code-games-claude-md-house-rules",
+   "tier": "T3",
+   "title": "游戏项目 CLAUDE.md house rules 模板（Godot 4 / GDScript）",
+   "model": "Claude Code（CLAUDE.md 为其项目级规则文件）",
+   "category": "",
+   "subtypes": [
+    "asset-pipeline"
+   ],
+   "axes": {
+    "drive": false,
+    "city": false,
+    "open": false,
+    "crime": false,
+    "npc": false
+   },
+   "source": {
+    "kind": "repo-doc",
+    "channel": "charlesbalcony/vibe-code-games-companion",
+    "url": "https://github.com/charlesbalcony/vibe-code-games-companion/blob/HEAD/templates/CLAUDE.md",
+    "xpost": "",
+    "repo": "https://github.com/charlesbalcony/vibe-code-games-companion",
+    "file": "templates/CLAUDE.md",
+    "creator": "",
+    "publishedAt": ""
+   },
+   "promptShape": "description",
+   "summary": "《Vibe Code Video Games》配套模板：小型改动、目录约定、信号通信、游戏手感数值常量化、'改完让我自己跑，别假设能用'。**主题为 2D Godot 平台跳跃，非 GTA 类**，但作为 agent 规则模板通用。",
+   "sourceText": "# [GAME NAME] — house rules\n\nGodot 4.x project, GDScript. This is a learning project:\nclarity beats cleverness.\n\n- Small changes. One feature or fix per request. Don't refactor\n  neighboring code unless asked.\n- Scenes in scenes/, scripts in scripts/, always-alive systems in\n  scripts/autoload/, art in assets/ (empty until later, on purpose).\n- Use signals for communication between nodes; explain any new\n  pattern in one sentence when you introduce it.\n- Game-feel numbers (speeds, gravity, spawn rates) go in named\n  constants at the top of the script so we can tune them by name.\n- After changes, tell me to run the game — never assume it works.",
+   "sourceTextSha256": "6b9a2ee001db42cd728a69a6c2bb3341dd034d0c5fa95b56a0a64d25874922d8",
+   "sourceTextLen": 651,
+   "quoteMethod": "repo-file（templates/CLAUDE.md 逐字）"
   },
   {
    "id": "tripo-animated-floating-mine-mini-world",
@@ -19641,9 +19892,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-small-magic-wizard-sandbox",
+   "id": "beat-small-magic-wizard-sandbox",
    "tier": "T3",
-   "title": "",
+   "title": "Small Magic — wizard sandbox",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -19676,9 +19927,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac",
+   "id": "beat-uno-com-escada-a-fiat-uno-with-a-ladder-on-a-race-circuit",
    "tier": "T3",
-   "title": "",
+   "title": "Uno com Escada: a Fiat Uno with a ladder on a race circuit",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -20101,9 +20352,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-ramayana-the-sacred-fires",
+   "id": "beat-ramayana-the-sacred-fires",
    "tier": "T3",
-   "title": "",
+   "title": "Ramayana: The Sacred Fires",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -20971,9 +21222,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-using-gpt-6-astra-with-blender-i-just-made-somet",
+   "id": "beat-using-gpt-6-astra-with-blender-i-just-made-something-that-made-me-very-emotional",
    "tier": "T3",
-   "title": "",
+   "title": "Using GPT-6 Astra with Blender, I just made something that made me very emotional: a Mac app sim",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -21635,9 +21886,9 @@
    "quoteMethod": "html-text"
   },
   {
-   "id": "beat-astra-i-gave-myself-a-simple-challenge-take-an-ai-buil",
+   "id": "beat-i-gave-myself-a-simple-challenge-take-an-ai-built-clay-model-and-turn-it-into-fi",
    "tier": "T3",
-   "title": "",
+   "title": "I gave myself a simple challenge: take an AI-built clay model and turn it into finished footage.",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -22160,9 +22411,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-oil-paint-hand-painted-game",
+   "id": "beat-oil-paint-hand-painted-game",
    "tier": "T3",
-   "title": "",
+   "title": "Oil Paint — hand-painted game",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [],
@@ -22422,9 +22673,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-told-gpt-6-astra-that-i-was-working-on-a-train",
+   "id": "beat-i-told-gpt-6-astra-that-i-was-working-on-a-train-video-game-in-unreal-engine-and",
    "tier": "T3",
-   "title": "",
+   "title": "I told GPT-6 Astra that I was working on a train video game in Unreal Engine and needed it to cr",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -22781,39 +23032,6 @@
    "summary": "",
    "sourceText": "Create a procedurally generated Three.js world with varied terrain, biomes, points of interest, ambient life and smooth exploration controls from a single prompt.",
    "sourceTextSha256": "0a80ed947d48e4baa9537abc63f61586744fe6a9e06a0a2ec952ce1d84b06b08",
-   "sourceTextLen": 162,
-   "quoteMethod": "html-pre"
-  },
-  {
-   "id": "beat-fable52-voidlight-depths-a-space-dungeon-crawler-in-one",
-   "tier": "T3",
-   "title": "",
-   "model": "Claude Fable 5.2",
-   "category": "",
-   "subtypes": [
-    "asset-pipeline"
-   ],
-   "axes": {
-    "drive": false,
-    "city": false,
-    "open": false,
-    "crime": false,
-    "npc": false
-   },
-   "source": {
-    "kind": "social",
-    "channel": "BeatAPI awesome-ai-games (聚合自 X)",
-    "url": "https://x.com/kevin_t_ngo/status/2125982976483975534",
-    "xpost": "https://x.com/kevin_t_ngo/status/2125982976483975534",
-    "repo": "https://github.com/BeatAPI/awesome-ai-games",
-    "file": "prompts/fable52-voidlight-depths-a-space-dungeon-crawler-in-one.md",
-    "creator": "kevin_t_ngo",
-    "publishedAt": ""
-   },
-   "promptShape": "description",
-   "summary": "A space dungeon crawler that fits in a single 164 kB HTML file. No assets: every texture, model and sound is generated in code.",
-   "sourceText": "I asked Fable 5.2 to make a space dungeon crawler\n\nThe game fits on a 164kB HTML file. No assets. Every texture, model, and sound is generated in code\n\nPlay here:",
-   "sourceTextSha256": "880c504e5792e32fefd7fa2277b902cf161b9317fd710624cd31974edfefc2a3",
    "sourceTextLen": 162,
    "quoteMethod": "html-pre"
   },
@@ -24169,9 +24387,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-mist-locked-mountain-gate-3d-action-game",
+   "id": "beat-mist-locked-mountain-gate-3d-action-game",
    "tier": "T3",
-   "title": "",
+   "title": "Mist-Locked Mountain Gate — 3D action game",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -24364,9 +24582,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-gave-it-one-photo-of-the-houses-of-parliament",
+   "id": "beat-i-gave-it-one-photo-of-the-houses-of-parliament-and-a-simple-prompt-and-10-minut",
    "tier": "T3",
-   "title": "",
+   "title": "I gave it one photo of the Houses of Parliament and a simple prompt, and 10 minutes later it pro",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -24431,9 +24649,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-used-gpt-6-astra-to-turn-photos-videos-into-a",
+   "id": "beat-i-used-gpt-6-astra-to-turn-photos-videos-into-a-blender-layout-for-the-tire-shop",
    "tier": "T3",
-   "title": "",
+   "title": "I used GPT-6 Astra to turn photos + videos into a Blender layout for the tire shop my dad and I",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -24497,9 +24715,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-what-the-water-keeps",
+   "id": "beat-what-the-water-keeps",
    "tier": "T3",
-   "title": "",
+   "title": "What the Water Keeps",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [],
@@ -24528,9 +24746,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-evensong",
+   "id": "beat-evensong",
    "tier": "T3",
-   "title": "",
+   "title": "Evensong",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -24625,9 +24843,9 @@
    "quoteMethod": "html-text"
   },
   {
-   "id": "beat-astra-i-recreated-toronto-s-nathan-phillips-square-and",
+   "id": "beat-i-recreated-toronto-s-nathan-phillips-square-and-made-a-bmx-game-in-it-using-gpt",
    "tier": "T3",
-   "title": "",
+   "title": "I recreated Toronto's Nathan Phillips Square and made a BMX game in it using GPT 6 Astra + Blender",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -25044,9 +25262,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-build-an-f1-game-with-online-multiplayer-make-th",
+   "id": "beat-build-an-f1-game-with-online-multiplayer-make-the-models-in-blender",
    "tier": "T3",
-   "title": "",
+   "title": "Build an F1 game with online multiplayer. Make the models in Blender",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -25077,9 +25295,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-i-asked-it-to-render-a-lightcycle-battle-from-tr",
+   "id": "beat-i-asked-it-to-render-a-lightcycle-battle-from-tron-legacy-in-blender",
    "tier": "T3",
-   "title": "",
+   "title": "I asked it to render a lightcycle battle from Tron Legacy in Blender",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
@@ -27354,9 +27572,9 @@
    "quoteMethod": "html-text"
   },
   {
-   "id": "beat-fable52-gta-shenzhen",
+   "id": "beat-gta-shenzhen",
    "tier": "T3",
-   "title": "",
+   "title": "GTA Shenzhen",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -28099,9 +28317,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-lanternfall",
+   "id": "beat-lanternfall",
    "tier": "T3",
-   "title": "",
+   "title": "LANTERNFALL",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -28165,9 +28383,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-saltline-first-person-shooter",
+   "id": "beat-saltline-first-person-shooter",
    "tier": "T3",
-   "title": "",
+   "title": "Saltline — first-person shooter",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -28198,9 +28416,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-solar-a-tiny-solar-system-you-can-fly-around",
+   "id": "beat-solar-a-tiny-solar-system-you-can-fly-around",
    "tier": "T3",
-   "title": "",
+   "title": "Solar: a tiny solar system you can fly around",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [],
@@ -28423,9 +28641,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-portals-endless-worlds",
+   "id": "beat-portals-endless-worlds",
    "tier": "T3",
-   "title": "",
+   "title": "Portals: Endless Worlds",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -29843,9 +30061,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-hakm-built-an-attack-on-titan-game-tim-jayas-bui",
+   "id": "beat-hakm-built-an-attack-on-titan-game-tim-jayas-built-a-colossus-battle-game-and-an",
    "tier": "T3",
-   "title": "",
+   "title": "Hakm built an Attack on Titan game, Tim Jayas built a colossus battle game, and Aniket J used As",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [],
@@ -30554,9 +30772,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-fable52-mirror-earth",
+   "id": "beat-mirror-earth",
    "tier": "T3",
-   "title": "",
+   "title": "Mirror Earth",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [
@@ -31166,9 +31384,9 @@
    "quoteMethod": "html-text"
   },
   {
-   "id": "beat-fable52-starry-nightrider",
+   "id": "beat-starry-nightrider",
    "tier": "T3",
-   "title": "",
+   "title": "Starry Nightrider",
    "model": "Claude Fable 5.2",
    "category": "",
    "subtypes": [],
@@ -31705,9 +31923,9 @@
    "quoteMethod": "html-pre"
   },
   {
-   "id": "beat-astra-we-asked-gpt-6-astra-to-explain-aerodynamics-of",
+   "id": "beat-we-asked-gpt-6-astra-to-explain-aerodynamics-of-a-racing-car",
    "tier": "T3",
-   "title": "",
+   "title": "We asked GPT-6 Astra to explain 'aerodynamics' of a racing car.",
    "model": "GPT-6 Astra",
    "category": "",
    "subtypes": [
