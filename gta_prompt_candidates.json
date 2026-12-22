@@ -63,6 +63,38 @@
   {
    "name": "GitHub REST API (tree/blob)",
    "reason": "60 次/小时配额耗尽；改用 codeload / git clone / raw 绕过"
+  },
+  {
+   "name": "x.com / www.tripo3d.ai",
+   "reason": "出口网络不可达 (http=000)；链接本身来自聚合器原始记录，外部可达"
+  },
+  {
+   "name": "zhihu.com",
+   "reason": "HTTP 403；Patchright Chromium 打开仍为「安全验证」(403)"
+  },
+  {
+   "name": "微信公众号（搜狗）",
+   "reason": "HTTP 200 但 0 字节（反爬静默拦截）；无直链无法取正文"
+  },
+  {
+   "name": "p*-byteimg.com 图片 CDN",
+   "reason": "全变体 403（去签名段 / 去 :q75.awebp / 换 host）；改用 Playwright 元素截图绕过"
+  },
+  {
+   "name": "openai.com/docs · cookbook.openai.com",
+   "reason": "HTTP 403；Cookbook 另走 GitHub 仓库"
+  },
+  {
+   "name": "aippt.cn / promptchainer / snacknarrows / prompthero / flowgpt",
+   "reason": "可达但与 GTA 类主题无关（PPT 站 / 空壳页 / http=000）"
+  },
+  {
+   "name": "SuboptimalEng/gamedex",
+   "reason": "可达但无提示词（纯代码仓：井字棋 / 水模拟 / 太阳系）"
+  },
+  {
+   "name": "nexu-io/opengame",
+   "reason": "可达但主题为营销素材生成平台，非开放世界游戏"
   }
  ],
  "candidates": [

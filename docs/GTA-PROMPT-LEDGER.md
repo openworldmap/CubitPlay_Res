@@ -6,11 +6,14 @@
 
 | 通道 | 条数 | 说明 |
 |---|---:|---|
-| [TripoGrowthLab/awesome-3d-prompts](https://github.com/TripoGrowthLab/awesome-3d-prompts) | 492 | 496 条官方聚合，含 GPT-6 Astra / Claude Opus 5.5 / Claude Fable 5.1 / Kimi K3 |
-| [BeatAPI/awesome-ai-games](https://github.com/BeatAPI/awesome-ai-games) | 249 | 278 个 prompts/ 文件，聚合自 X，含 Claude Fable 5.2 / Gemini 4 Neon / GPT-6.2 Astra |
-| [agent skill 集合](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | 157 | Claude Code / Codex 的 3D 游戏开发指令集（含 threejs-* / web-game-playtest / godot-3d-essentials） |
-| [astra3d.app](https://astra3d.app/prompts) | 41 | 229 条可抓，去重后保留 41 条独立原文 |
-| [掘金 juejin.cn](https://juejin.cn/post/7647052363697831986) | 1 | 中文完整提示词五段式（功能/技术约束/视觉/UI/实现） |
+| [TripoGrowthLab](https://github.com/TripoGrowthLab/awesome-3d-prompts) | 492 | 官方聚合，含 GPT-6 Astra / Claude Opus 5.5 / Claude Fable 5.1 / Kimi K3 |
+| [BeatAPI](https://github.com/BeatAPI/awesome-ai-games) | 270 | 聚合自 X，含 Claude Fable 5.2 / Gemini 4 Neon / GPT-6.2 Astra |
+| [agent skill](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | 157 | Claude Code / Codex 的 3D 游戏开发指令集 |
+| [astra3d.app](https://astra3d.app/prompts) | 41 | 229 条可抓，去重后保留独立原文 |
+| [掘金](https://juejin.cn/) | 14 | 中文完整提示词（A1-A5 流水线 / 五段式 / image-ocr 复原） |
+| [sumitaich1998](https://github.com/sumitaich1998/ai-game-engine) | 2 | VICE —— Three.js「GTA Vice City 风格」游戏内 AI Game Master 系统提示词（逐字） |
+| [Cryptopiy](https://github.com/Cryptopiy/Vecta-Sonnet-5.5-vs-Opus-5.5-AI-Games) | 2 | Vecta 3 迷你开放世界原版提示词（Opus 5.5 与 Sonnet 5.5 同题两版） |
+| [charlesbalcony](https://github.com/charlesbalcony/vibe-code-games-companion) | 2 | 《Vibe Code Video Games》逐章可复制提示词 + CLAUDE.md 模板 |
 
 ## 不可达通道（已实测）
 
@@ -22,6 +25,14 @@
 | r.jina.ai reader | http=000 不可达 |
 | promptbase.com | HTTP 403 Cloudflare 拦截 |
 | GitHub REST API (tree/blob) | 60 次/小时配额耗尽；改用 codeload / git clone / raw 绕过 |
+| x.com / www.tripo3d.ai | 出口网络不可达 (http=000)；链接本身来自聚合器原始记录，外部可达 |
+| zhihu.com | HTTP 403；Patchright Chromium 打开仍为「安全验证」(403) |
+| 微信公众号（搜狗） | HTTP 200 但 0 字节（反爬静默拦截）；无直链无法取正文 |
+| p*-byteimg.com 图片 CDN | 全变体 403（去签名段 / 去 :q75.awebp / 换 host）；改用 Playwright 元素截图绕过 |
+| openai.com/docs · cookbook.openai.com | HTTP 403；Cookbook 另走 GitHub 仓库 |
+| aippt.cn / promptchainer / snacknarrows / prompthero / flowgpt | 可达但与 GTA 类主题无关（PPT 站 / 空壳页 / http=000） |
+| SuboptimalEng/gamedex | 可达但无提示词（纯代码仓：井字棋 / 水模拟 / 太阳系） |
+| nexu-io/opengame | 可达但主题为营销素材生成平台，非开放世界游戏 |
 
 ## 分级说明
 
