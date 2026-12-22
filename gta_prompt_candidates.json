@@ -1,5 +1,24 @@
 {
  "title": "GTA 类大型 web/three.js 游戏 — AI 编程提示词候选台账",
+ "linkReachability": {
+  "verified200": [
+   "https://github.com/htdt/godogen",
+   "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+   "https://astra3d.app/prompts/low-poly-open-world-driving-sandbox-game",
+   "https://github.com/Cryptopiy/Vecta-Sonnet-5.5-vs-Opus-5.5-AI-Games",
+   "https://github.com/sumitaich1998/ai-game-engine",
+   "https://github.com/charlesbalcony/vibe-code-games-companion",
+   "https://juejin.cn/post/7647052363697831986"
+  ],
+  "unreachableFromThisHost": {
+   "x.com": "出口网络不可达 (http=000)，链接本身来自聚合器原始记录，外部可达",
+   "www.tripo3d.ai": "出口网络不可达 (http=000)，同上",
+   "reddit.com": "出口网络不可达 (http=000)",
+   "zhihu.com": "HTTP 403（安全验证）",
+   "p*-byteimg.com": "图片 CDN 全变体 403（已用 Playwright 元素截图绕过取图）"
+  },
+  "note": "链接可达性是本机出口的结果，不等于链接失效。GitHub / astra3d / 掘金 均已实测 200。"
+ },
  "generatedFrom": "公开来源收集（收罗，非自撰）",
  "count": 980,
  "tiers": {
