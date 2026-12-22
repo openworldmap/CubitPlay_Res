@@ -1,0 +1,390 @@
+{
+ "schemaVersion": "1.0",
+ "checkedAt": "2026-12-22",
+ "mode": "sampled",
+ "samplePerGroup": 3,
+ "results": [
+  {
+   "id": "beat-fable52-poke-dodge",
+   "group": "github/BeatAPI/awesome-ai-games",
+   "url": "https://github.com/BeatAPI/awesome-ai-games/blob/main/prompts/fable52-poke-dodge.md",
+   "probeUrl": "https://github.com/BeatAPI/awesome-ai-games/blob/main/prompts/fable52-poke-dodge.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "beat-astra-one-shot-mini-world-game-with-gpt-6-astra-extra",
+   "group": "github/BeatAPI/awesome-ai-games",
+   "url": "https://github.com/BeatAPI/awesome-ai-games/blob/main/prompts/astra-one-shot-mini-world-game-with-gpt-6-astra-extra.md",
+   "probeUrl": "https://github.com/BeatAPI/awesome-ai-games/blob/main/prompts/astra-one-shot-mini-world-game-with-gpt-6-astra-extra.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "beat-fable52-valle-morta",
+   "group": "github/BeatAPI/awesome-ai-games",
+   "url": "https://github.com/BeatAPI/awesome-ai-games/blob/main/prompts/fable52-valle-morta.md",
+   "probeUrl": "https://github.com/BeatAPI/awesome-ai-games/blob/main/prompts/fable52-valle-morta.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "vecta-mini-open-world-prompt",
+   "group": "github/Cryptopiy/Vecta-Sonnet-5.5-vs-Opus-5.5-AI-Games",
+   "url": "https://github.com/Cryptopiy/Vecta-Sonnet-5.5-vs-Opus-5.5-AI-Games/blob/HEAD/prompts/01_mini_open_world.md",
+   "probeUrl": "https://raw.githubusercontent.com/Cryptopiy/Vecta-Sonnet-5.5-vs-Opus-5.5-AI-Games/HEAD/prompts/01_mini_open_world.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "vecta-voxel-sandbox-prompt",
+   "group": "github/Cryptopiy/Vecta-Sonnet-5.5-vs-Opus-5.5-AI-Games",
+   "url": "https://github.com/Cryptopiy/Vecta-Sonnet-5.5-vs-Opus-5.5-AI-Games/blob/HEAD/prompts/02_voxel_sandbox.md",
+   "probeUrl": "https://github.com/Cryptopiy/Vecta-Sonnet-5.5-vs-Opus-5.5-AI-Games/blob/HEAD/prompts/02_voxel_sandbox.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "pg-local-20260909-body-variants",
+   "group": "github/PlevanTem/awesome-game-prompt",
+   "url": "https://github.com/PlevanTem/awesome-game-prompt/blob/master/src/generated/prompts.json",
+   "probeUrl": "https://raw.githubusercontent.com/PlevanTem/awesome-game-prompt/master/src/generated/prompts.json",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "pg-recvs8jqvd2val",
+   "group": "github/PlevanTem/awesome-game-prompt",
+   "url": "https://github.com/PlevanTem/awesome-game-prompt/blob/master/src/generated/prompts.json",
+   "probeUrl": "https://raw.githubusercontent.com/PlevanTem/awesome-game-prompt/master/src/generated/prompts.json",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "pg-recvqrkL5PyhF1",
+   "group": "github/PlevanTem/awesome-game-prompt",
+   "url": "https://github.com/PlevanTem/awesome-game-prompt/blob/master/src/generated/prompts.json",
+   "probeUrl": "https://raw.githubusercontent.com/PlevanTem/awesome-game-prompt/master/src/generated/prompts.json",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "gdsk-abagames-agentic-gamedev-skills-main-plugins-one-button-game-builder-skills-eva",
+   "group": "github/abagames/agentic-gamedev-skills",
+   "url": "https://github.com/abagames/agentic-gamedev-skills/blob/main/agentic-gamedev-skills-main/plugins/one-button-game-builder/skills/evaluating-gameplay-balance/references/simulation-harness.md",
+   "probeUrl": "https://github.com/abagames/agentic-gamedev-skills/blob/main/agentic-gamedev-skills-main/plugins/one-button-game-builder/skills/evaluating-gameplay-balance/references/simulation-harness.md",
+   "code": "404",
+   "reachable": false
+  },
+  {
+   "id": "gdsk-abagames-agentic-gamedev-skills-main-plugins-gameplay-debugging-toolkit-skills-",
+   "group": "github/abagames/agentic-gamedev-skills",
+   "url": "https://github.com/abagames/agentic-gamedev-skills/blob/main/agentic-gamedev-skills-main/plugins/gameplay-debugging-toolkit/skills/adversarially-validating-game-repairs/references/patch-evidence.md",
+   "probeUrl": "https://github.com/abagames/agentic-gamedev-skills/blob/main/agentic-gamedev-skills-main/plugins/gameplay-debugging-toolkit/skills/adversarially-validating-game-repairs/references/patch-evidence.md",
+   "code": "404",
+   "reachable": false
+  },
+  {
+   "id": "gdsk-abagames-agentic-gamedev-skills-main-plugins-agent-workflow-engineering-skills-",
+   "group": "github/abagames/agentic-gamedev-skills",
+   "url": "https://github.com/abagames/agentic-gamedev-skills/blob/main/agentic-gamedev-skills-main/plugins/agent-workflow-engineering/skills/dispatching-agent-work/references/codex-app.md",
+   "probeUrl": "https://github.com/abagames/agentic-gamedev-skills/blob/main/agentic-gamedev-skills-main/plugins/agent-workflow-engineering/skills/dispatching-agent-work/references/codex-app.md",
+   "code": "404",
+   "reachable": false
+  },
+  {
+   "id": "gdsk-bindaksu-skills-gamedev-analytics-engineer-skill-md",
+   "group": "github/bindaksu/gamedev-skills",
+   "url": "https://github.com/bindaksu/gamedev-skills/blob/master/skills/gamedev-analytics-engineer/SKILL.md",
+   "probeUrl": "https://raw.githubusercontent.com/bindaksu/gamedev-skills/master/skills/gamedev-analytics-engineer/SKILL.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "gdsk-bindaksu-skills-gamedev-liveops-designer-references-event-templates-md",
+   "group": "github/bindaksu/gamedev-skills",
+   "url": "https://github.com/bindaksu/gamedev-skills/blob/master/skills/gamedev-liveops-designer/references/event-templates.md",
+   "probeUrl": "https://raw.githubusercontent.com/bindaksu/gamedev-skills/master/skills/gamedev-liveops-designer/references/event-templates.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "gdsk-bindaksu-skills-gamedev-liveops-designer-skill-md",
+   "group": "github/bindaksu/gamedev-skills",
+   "url": "https://github.com/bindaksu/gamedev-skills/blob/master/skills/gamedev-liveops-designer/SKILL.md",
+   "probeUrl": "https://raw.githubusercontent.com/bindaksu/gamedev-skills/master/skills/gamedev-liveops-designer/SKILL.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "vibe-code-games-ch03-project-skeleton-prompt",
+   "group": "github/charlesbalcony/vibe-code-games-companion",
+   "url": "https://github.com/charlesbalcony/vibe-code-games-companion/blob/HEAD/checkpoints/ch03-1-project-skeleton/README.md",
+   "probeUrl": "https://raw.githubusercontent.com/charlesbalcony/vibe-code-games-companion/HEAD/checkpoints/ch03-1-project-skeleton/README.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "vibe-code-games-claude-md-house-rules",
+   "group": "github/charlesbalcony/vibe-code-games-companion",
+   "url": "https://github.com/charlesbalcony/vibe-code-games-companion/blob/HEAD/templates/CLAUDE.md",
+   "probeUrl": "https://raw.githubusercontent.com/charlesbalcony/vibe-code-games-companion/HEAD/templates/CLAUDE.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "astra63-p2-017",
+   "group": "github/momozi1996/awesome-gpt-6.3-astra-games",
+   "url": "https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/main/02-GPT-6.3-Astra-%E6%8F%90%E7%A4%BA%E8%AF%8D.md",
+   "probeUrl": "https://raw.githubusercontent.com/momozi1996/awesome-gpt-6.3-astra-games/main/02-GPT-6.3-Astra-%E6%8F%90%E7%A4%BA%E8%AF%8D.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "astra63-p2-007",
+   "group": "github/momozi1996/awesome-gpt-6.3-astra-games",
+   "url": "https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/main/02-GPT-6.3-Astra-%E6%8F%90%E7%A4%BA%E8%AF%8D.md",
+   "probeUrl": "https://raw.githubusercontent.com/momozi1996/awesome-gpt-6.3-astra-games/main/02-GPT-6.3-Astra-%E6%8F%90%E7%A4%BA%E8%AF%8D.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "astra63-p3-008",
+   "group": "github/momozi1996/awesome-gpt-6.3-astra-games",
+   "url": "https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/main/02-GPT-6.3-Astra-%E6%8F%90%E7%A4%BA%E8%AF%8D.md",
+   "probeUrl": "https://raw.githubusercontent.com/momozi1996/awesome-gpt-6.3-astra-games/main/02-GPT-6.3-Astra-%E6%8F%90%E7%A4%BA%E8%AF%8D.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "gdsk-ndragun92-skills-gamedev-craft-level-design-skill-md",
+   "group": "github/ndragun92/gamedev-craft",
+   "url": "https://github.com/ndragun92/gamedev-craft/blob/main/skills/gamedev-craft-level-design/SKILL.md",
+   "probeUrl": "https://github.com/ndragun92/gamedev-craft/blob/main/skills/gamedev-craft-level-design/SKILL.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "gdsk-ndragun92-readme-md",
+   "group": "github/ndragun92/gamedev-craft",
+   "url": "https://github.com/ndragun92/gamedev-craft/blob/main/README.md",
+   "probeUrl": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/README.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "gdsk-ndragun92-docs-evaluations-md",
+   "group": "github/ndragun92/gamedev-craft",
+   "url": "https://github.com/ndragun92/gamedev-craft/blob/main/docs/evaluations.md",
+   "probeUrl": "https://raw.githubusercontent.com/ndragun92/gamedev-craft/main/docs/evaluations.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "opengame-keyframe-prompting-negative-constraints",
+   "group": "github/nexu-io/opengame",
+   "url": "https://github.com/nexu-io/opengame/blob/HEAD/library/design/skills/oil-motion/references/prompting.md",
+   "probeUrl": "https://raw.githubusercontent.com/nexu-io/opengame/HEAD/library/design/skills/oil-motion/references/prompting.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "opengame-original-remake-skill",
+   "group": "github/nexu-io/opengame",
+   "url": "https://github.com/nexu-io/opengame/blob/HEAD/.agents/skills/opengame-original-remake/SKILL.md",
+   "probeUrl": "https://raw.githubusercontent.com/nexu-io/opengame/HEAD/.agents/skills/opengame-original-remake/SKILL.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "tjs-threejs-temporal-stability-references-temporal-stability-and-aa-md",
+   "group": "github/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+   "url": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/main/skills/threejs-temporal-stability/references/temporal-stability-and-aa.md",
+   "probeUrl": "https://raw.githubusercontent.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/main/skills/threejs-temporal-stability/references/temporal-stability-and-aa.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "tjs-threejs-spectral-ocean-skill-md",
+   "group": "github/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+   "url": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/main/skills/threejs-spectral-ocean/SKILL.md",
+   "probeUrl": "https://raw.githubusercontent.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/main/skills/threejs-spectral-ocean/SKILL.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "tjs-threejs-camera-direction-references-camera-solve-and-real-scale-md",
+   "group": "github/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+   "url": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/main/skills/threejs-camera-direction/references/camera-solve-and-real-scale.md",
+   "probeUrl": "https://raw.githubusercontent.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/main/skills/threejs-camera-direction/references/camera-solve-and-real-scale.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "vice-npc-brain-system-prompt",
+   "group": "github/sumitaich1998/ai-game-engine",
+   "url": "https://github.com/sumitaich1998/ai-game-engine/blob/HEAD/AGENT_PROTOCOL.md",
+   "probeUrl": "https://raw.githubusercontent.com/sumitaich1998/ai-game-engine/HEAD/AGENT_PROTOCOL.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "vice-ingame-ai-gamemaster-system-prompt",
+   "group": "github/sumitaich1998/ai-game-engine",
+   "url": "https://github.com/sumitaich1998/ai-game-engine/blob/HEAD/AGENT_PROTOCOL.md",
+   "probeUrl": "https://raw.githubusercontent.com/sumitaich1998/ai-game-engine/HEAD/AGENT_PROTOCOL.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "yg-06-3d-drei-md",
+   "group": "github/ygstudio-game/awesome-cinematic-web-dev",
+   "url": "https://github.com/ygstudio-game/awesome-cinematic-web-dev/blob/main/06-3D/Drei.md",
+   "probeUrl": "https://raw.githubusercontent.com/ygstudio-game/awesome-cinematic-web-dev/main/06-3D/Drei.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "yg-01-setup-tailwind-md",
+   "group": "github/ygstudio-game/awesome-cinematic-web-dev",
+   "url": "https://github.com/ygstudio-game/awesome-cinematic-web-dev/blob/main/01-Setup/Tailwind.md",
+   "probeUrl": "https://raw.githubusercontent.com/ygstudio-game/awesome-cinematic-web-dev/main/01-Setup/Tailwind.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "yg-resources-md",
+   "group": "github/ygstudio-game/awesome-cinematic-web-dev",
+   "url": "https://github.com/ygstudio-game/awesome-cinematic-web-dev/blob/main/Resources.md",
+   "probeUrl": "https://raw.githubusercontent.com/ygstudio-game/awesome-cinematic-web-dev/main/Resources.md",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "astra-character-concept-to-rigged-3d-model-and-cartoon",
+   "group": "host/astra3d.app",
+   "url": "https://astra3d.app/prompts/character-concept-to-rigged-3d-model-and-cartoon",
+   "probeUrl": "https://astra3d.app/prompts/character-concept-to-rigged-3d-model-and-cartoon",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "astra-interactive-realistic-3d-highway-car-scene",
+   "group": "host/astra3d.app",
+   "url": "https://astra3d.app/prompts/interactive-realistic-3d-highway-car-scene",
+   "probeUrl": "https://astra3d.app/prompts/interactive-realistic-3d-highway-car-scene",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "astra-plush-penguin-webgpu-material-study",
+   "group": "host/astra3d.app",
+   "url": "https://astra3d.app/prompts/plush-penguin-webgpu-material-study",
+   "probeUrl": "https://astra3d.app/prompts/plush-penguin-webgpu-material-study",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "skill-awesome-gamedev-agent-skills-renderers-md",
+   "group": "host/github.com",
+   "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+   "probeUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "skill-awesome-gamedev-agent-skills-skill-md",
+   "group": "host/github.com",
+   "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+   "probeUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "skill-awesome-gamedev-agent-skills-skill-md",
+   "group": "host/github.com",
+   "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+   "probeUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "zh-juejin-7570260758061891619-ocr-img006-battle-rules",
+   "group": "host/juejin.cn",
+   "url": "https://juejin.cn/post/7570260758061891619",
+   "probeUrl": "https://juejin.cn/post/7570260758061891619",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "zh-juejin-7697075251927253030-a4",
+   "group": "host/juejin.cn",
+   "url": "https://juejin.cn/post/7697075251927253030",
+   "probeUrl": "https://juejin.cn/post/7697075251927253030",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "zh-juejin-7570260758061891619-ocr-img004-game-design",
+   "group": "host/juejin.cn",
+   "url": "https://juejin.cn/post/7570260758061891619",
+   "probeUrl": "https://juejin.cn/post/7570260758061891619",
+   "code": "200",
+   "reachable": true
+  },
+  {
+   "id": "tripo-complete-unity-tennis-game",
+   "group": "host/www.tripo3d.ai",
+   "url": "https://www.tripo3d.ai/3d-prompts/complete-unity-tennis-game-2095021275236495408",
+   "probeUrl": "https://www.tripo3d.ai/3d-prompts/complete-unity-tennis-game-2095021275236495408",
+   "code": "000",
+   "reachable": false
+  },
+  {
+   "id": "tripo-floor-plan-to-complete-3d-walkthrough",
+   "group": "host/www.tripo3d.ai",
+   "url": "https://www.tripo3d.ai/3d-prompts/floor-plan-to-complete-3d-walkthrough-2095725404883476661",
+   "probeUrl": "https://www.tripo3d.ai/3d-prompts/floor-plan-to-complete-3d-walkthrough-2095725404883476661",
+   "code": "000",
+   "reachable": false
+  },
+  {
+   "id": "tripo-interactive-volcanic-island-with-fleeing-boats",
+   "group": "host/www.tripo3d.ai",
+   "url": "https://www.tripo3d.ai/3d-prompts/gpt-6-astra-2099643231659012553",
+   "probeUrl": "https://www.tripo3d.ai/3d-prompts/gpt-6-astra-2099643231659012553",
+   "code": "000",
+   "reachable": false
+  },
+  {
+   "id": "astra63-p1-017",
+   "group": "host/x.com",
+   "url": "https://x.com/EvoLinkAi/status/2131749181270159557",
+   "probeUrl": "https://x.com/EvoLinkAi/status/2131749181270159557",
+   "code": "000",
+   "reachable": false
+  },
+  {
+   "id": "astra63-p5-033",
+   "group": "host/x.com",
+   "url": "https://x.com/noahduck283/status/2132820058644836663",
+   "probeUrl": "https://x.com/noahduck283/status/2132820058644836663",
+   "code": "000",
+   "reachable": false
+  },
+  {
+   "id": "astra63-p5-032",
+   "group": "host/x.com",
+   "url": "https://x.com/noahduck283/status/2132820058644836663",
+   "probeUrl": "https://x.com/noahduck283/status/2132820058644836663",
+   "code": "000",
+   "reachable": false
+  }
+ ],
+ "summary": {
+  "total": 47,
+  "ok": 38,
+  "failed": 9,
+  "groups": 17
+ }
+}

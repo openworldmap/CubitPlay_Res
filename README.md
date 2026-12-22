@@ -75,6 +75,35 @@ python3 tools/bundle_prompts.py --out /path/to/cubitplay_prompts.tar.gz
 
 ---
 
+## GTA 类公开提示词候选台账（Candidates）
+
+面向 **GTA-like 开放世界 / 驾驶 / 犯罪玩法** 的公开提示词与工程指令集**候选台账**。
+
+它与上面的正式提示词库是**两个不同层次**：正式库是手工策展、逐条测试的可用条目；
+候选台账是全量收罗、按主题分级、供人工筛选的原材料池。
+
+| | 数量 | 定位 |
+|---|---:|---|
+| 候选台账 | 1,648 | 全量收罗，分级待筛 |
+| 其中 T1 | 41 | 强主题 + 形态可投喂 + 通过可玩性门槛 |
+| 正式提示词库 | 47 | 逐条策展并测试 |
+
+```bash
+# 列出 T1 条目
+python3 tools/build_gta_prompt_ledger.py --list --tier T1
+
+# 取全文（按 id 或 sha256）
+python3 tools/build_gta_prompt_ledger.py --show vecta-prompt-mini-open-world
+
+# 来源链接抽样自检
+python3 tools/check_gta_prompt_links.py --sample 8 --write-back
+```
+
+去重键是正文 SHA-256；`promptShape`（内容形态）与 `tier`（主题相关度）严格解耦。
+详见 [`docs/GTA-PROMPT-CANDIDATES.md`](docs/GTA-PROMPT-CANDIDATES.md)。
+
+---
+
 ## Live2D 模型（2D）
 
 Live2D 是**多文件模型包**，不是单文件 —— 它的治理与 3D/VRM **共用契约但不共用实现**。
@@ -205,6 +234,8 @@ CubitPlay_Res/
 │   ├── AI-3D-ASSET-ECOSYSTEM.md   # AI 助手 3D/VRM 资产生态调研（含实测数据）
 │   ├── LIVE2D-ASSETS.md           # Live2D（Cubism 2D）子系统：独立解析器 / 三种清单形态 / 引用闭合
 │   ├── PROMPT-LIBRARY.md          # 提示词库：手绘 / 游戏画面提示词集（用法 + 数据模型）
+│   ├── GTA-PROMPT-CANDIDATES.md   # GTA 类公开提示词候选台账（分级 / 去重 / 工具链）
+│   ├── GTA-PROMPT-LEDGER.md       # 候选台账可读索引（自动生成）
 │   ├── DOWNLOAD-LINKS.md          # 上游直链清单（自动生成）
 │   └── VERIFIED-DOWNLOADS.md      # 本轮实测下载记录与 SHA-256
 ├── prompts/

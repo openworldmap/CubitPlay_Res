@@ -245,6 +245,36 @@ jobs:
           sys.exit(1 if bad else 0)
           PY
 
+  gta-prompt-ledger:
+    name: GTA 候选台账一致性
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 台账与候选池同步（构建必须幂等）
+        run: |
+          python3 tools/build_gta_prompt_ledger.py --check
+
+      - name: 重新生成台账并确认无漂移
+        run: |
+          python3 tools/build_gta_prompt_ledger.py
+          if [ -n "$(git status --porcelain gta_prompt_candidates.json docs/GTA-PROMPT-LEDGER.md)" ]; then
+            echo "::error::GTA 台账与候选池不一致，请重新运行构建器"
+            git diff gta_prompt_candidates.json | head -50
+            exit 1
+          fi
+          echo "GTA 台账与候选池一致 ✅"
+
+      - name: GTA 台账测试（含变异测试）
+        run: |
+          python3 tools/test_gta_prompt_ledger.py
+
   json-lint:
     name: JSON 语法检查
     runs-on: ubuntu-latest

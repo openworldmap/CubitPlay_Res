@@ -29,7 +29,9 @@ CubitPlay_Res/
 ├── docs/
 │   ├── ARCHITECTURE.md           # 本文件
 │   ├── ASSET_CONVENTION.md       # 资产目录约定 + manifest 字段语义
-│   └── LICENSING.md              # 许可分级与合规流程
+│   ├── LICENSING.md              # 许可分级与合规流程
+│   ├── GTA-PROMPT-CANDIDATES.md  # GTA 类公开提示词候选台账（数据模型 / 工具链）
+│   └── GTA-PROMPT-LEDGER.md      # 候选台账可读索引（自动生成）
 │
 ├── assets/
 │   └── <asset-slug>/             # 一个资产一个目录
@@ -42,13 +44,19 @@ CubitPlay_Res/
 │
 ├── catalog/
 │   ├── index.json                # 全量资产索引（由 tools/build_catalog.py 生成）
+│   ├── gta_prompt_pool.json.gz   # GTA 候选池：抓取原文 + 元数据（唯一事实源）
+│   ├── gta_prompt_link_check.json# 来源链接抽样探测报告
 │   └── schemas/
-│       └── asset-manifest.schema.json   # manifest 契约的机器可读定义
+│       ├── asset-manifest.schema.json       # manifest 契约的机器可读定义
+│       └── gta-prompt-candidate.schema.json  # GTA 候选项契约
 │
 ├── tools/
 │   ├── build_catalog.py          # 扫描 assets/ 生成 catalog/index.json
 │   ├── validate.py               # 校验器：7 组检查（结构/Schema/引用/校验和/LFS/许可/卫生）
 │   ├── test_mutations.py         # 校验器的变异测试 —— 证明断言不是恒真
+│   ├── build_gta_prompt_ledger.py  # GTA 候选台账构建器（幂等，可复现）
+│   ├── check_gta_prompt_links.py  # GTA 候选来源链接抽样自检
+│   ├── test_gta_prompt_ledger.py   # GTA 台账测试（41 项，含变异测试）
 │   └── requirements.txt          # 空依赖声明（工具链刻意零第三方依赖）
 │
 └── .github/workflows/
